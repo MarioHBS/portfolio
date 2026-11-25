@@ -1,0 +1,39 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out -l 3000",
+    "lint": "eslint . --max-warnings 0",
+    "lint:md": "markdownlint-cli2",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:build": "vitest run --config vitest.build.config.mts",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run lint:md && npm run typecheck && npm test && npm run build && npm run test:build && npm run test:e2e"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "next-intl": "^4.16.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
+    "markdownlint-cli2": "^0.24.2",
+    "serve": "^14.2.8",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

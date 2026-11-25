@@ -1,0 +1,71 @@
+/*
+ * Tokens de design: única fonte dos valores (ADR-005, direção C).
+ * Padrão de tema: claro em :root; o escuro aparece duas vezes, com as mesmas
+ * declarações (preferência do sistema e escolha explícita), e é testado.
+ */
+
+:root {
+  --bg: #ffffff;
+  --surface: #f1f4f8;
+  --ink: #0f1b2d;
+  --muted: #475569;
+  --accent: #1f3a5f;
+  --on-accent: #ffffff;
+  --line: #d5dce6;
+  --band: #1f3a5f;
+  --band-ink: #ffffff;
+  --band-muted: #c7d4e6;
+
+  --radius: 12px;
+  --radius-pill: 999px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.2rem + 3.4vw, 3.625rem);
+
+  --font-display: var(--font-space-grotesk, system-ui), system-ui, sans-serif;
+  --font-body: var(--font-inter, system-ui), system-ui, sans-serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a1220;
+    --surface: #111c2e;
+    --ink: #e7ecf4;
+    --muted: #9db0c8;
+    --accent: #7fa3db;
+    --on-accent: #0a1220;
+    --line: #223049;
+    --band: #16294a;
+    --band-ink: #ffffff;
+    --band-muted: #c7d4e6;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a1220;
+  --surface: #111c2e;
+  --ink: #e7ecf4;
+  --muted: #9db0c8;
+  --accent: #7fa3db;
+  --on-accent: #0a1220;
+  --line: #223049;
+  --band: #16294a;
+  --band-ink: #ffffff;
+  --band-muted: #c7d4e6;
+
+  color-scheme: dark;
+}

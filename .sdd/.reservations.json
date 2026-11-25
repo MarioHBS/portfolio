@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "sequences": {
+    "adr": [
+      {
+        "number": "001",
+        "track": null
+      },
+      {
+        "number": "002",
+        "track": null
+      },
+      {
+        "number": "003",
+        "track": null
+      },
+      {
+        "number": "004",
+        "track": null
+      },
+      {
+        "number": "005",
+        "track": null
+      },
+      {
+        "number": "006",
+        "track": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "Metadata": {
+    "title": "Mário Henrique Braga Santos · Desenvolvedor Full-Stack / Backend"
+  },
+  "Common": {
+    "siteName": "Mário Santos",
+    "skipToContent": "Pular para o conteúdo",
+    "nav": {
+      "label": "Principal",
+      "projects": "Projetos"
+    },
+    "language": {
+      "label": "Idioma"
+    },
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Escuro"
+    }
+  },
+  "Home": {
+    "title": "Mário Henrique Braga Santos",
+    "role": "Desenvolvedor Full-Stack / Backend",
+    "status": "Site em construção."
+  },
+  "Projects": {
+    "title": "Projetos",
+    "status": "Em construção."
+  },
+  "NotFound": {
+    "title": "Página não encontrada",
+    "body": "O endereço que você abriu não existe neste site.",
+    "home": "Ir para o início"
+  }
+}

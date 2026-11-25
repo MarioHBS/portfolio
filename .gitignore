@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.vercel/
+
+# Evidência local do kit SDD e backup de correções
+/.sdd/kit-evaluation/
+/.sdd/.pre-fix-backup/

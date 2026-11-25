@@ -1,0 +1,52 @@
+{
+  "kit_version": "v4.10.0",
+  "language": "pt-BR",
+  "providers": [
+    "claude",
+    "kilo",
+    "copilot"
+  ],
+  "features": {
+    "estimation": false,
+    "documentation": true,
+    "tracks": false,
+    "edd": true
+  },
+  "managed_files": {
+    ".sdd/README.md": "5f790d9ae4920979",
+    ".sdd/skills/sdd-audit/SKILL.md": "979be801a38c594a",
+    ".sdd/skills/sdd-close/SKILL.md": "466d7d908b096bb5",
+    ".sdd/skills/sdd-decide/SKILL.md": "900ea46ed77da298",
+    ".sdd/skills/sdd-discover/SKILL.md": "83b839c72a2e5a77",
+    ".sdd/skills/sdd-document/SKILL.md": "c2199bc8b8473ff3",
+    ".sdd/skills/sdd-implement/SKILL.md": "5ad52dc7d9d38ca4",
+    ".sdd/skills/sdd-init/SKILL.md": "e999bfe88021967a",
+    ".sdd/skills/sdd-reconcile/SKILL.md": "10db89c36294dd2a",
+    ".sdd/skills/sdd-roadmap/SKILL.md": "4fe35e137ab1b7d3",
+    ".sdd/skills/sdd-specify/SKILL.md": "0f10c45c1223ef52",
+    ".sdd/skills/sdd-track/SKILL.md": "db2ceaa131ca27d7",
+    ".sdd/templates/adr.template.md": "3db4908ac9773561",
+    ".sdd/templates/audit.template.md": "f441054e277773ff",
+    ".sdd/templates/avaliacao-desempenho.template.md": "0a80d146ec02fa1e",
+    ".sdd/templates/backlog.template.md": "efa844cef8067716",
+    ".sdd/templates/CHANGELOG.template.md": "d0fd0db9b503fb11",
+    ".sdd/templates/checklist.template.md": "bd08a21ce4fc46f5",
+    ".sdd/templates/cross-cutting.template.md": "7440999be6cd5099",
+    ".sdd/templates/estimates.template.md": "342c5945218e0bb0",
+    ".sdd/templates/evals.template.md": "16cddb78847ca0e1",
+    ".sdd/templates/kit-evaluation.template.md": "79a168ecddde37b1",
+    ".sdd/templates/milestone-avaliacao.template.md": "5697f783b2af839b",
+    ".sdd/templates/report.template.md": "c22fe9360a80ac7d",
+    ".sdd/templates/roadmap.template.md": "002277b0a13a87d1",
+    ".sdd/templates/spec.template.md": "ff2f5950132eac82",
+    ".sdd/templates/todo.template.md": "ccae20ec333abab6",
+    ".sdd/templates/track-state.template.md": "42dcacde49ca06c1",
+    ".claude/commands/sdd.md": "099c3e013d7dfe36",
+    ".claude/agents/sdd-audit.md": "c25e78a3bb64f9b4",
+    ".kilo/commands/sdd.md": "f647b36ba6d81fb7",
+    ".github/prompts/sdd.prompt.md": "8406aa42af83b2c8"
+  },
+  "created_at": "2026-11-25",
+  "dashboard_renderer": "static",
+  "updated_at": "2026-11-25"
+}

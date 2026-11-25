@@ -1,0 +1,26 @@
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const config = [
+  ...nextVitals,
+  ...nextTs,
+  {
+    // Texto visível vem dos catálogos (messages/), nunca fixo no JSX.
+    files: ["src/**/*.tsx"],
+    rules: {
+      "react/jsx-no-literals": ["error", { allowedStrings: ["·", "/"] }],
+    },
+  },
+  {
+    ignores: [
+      ".next/**",
+      "out/**",
+      "node_modules/**",
+      "next-env.d.ts",
+      "playwright-report/**",
+      "test-results/**",
+    ],
+  },
+];
+
+export default config;
