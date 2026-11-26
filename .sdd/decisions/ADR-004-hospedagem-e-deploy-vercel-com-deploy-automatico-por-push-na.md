@@ -35,3 +35,14 @@ Rationale: Gratuito, permite configurar de verdade os cabeçalhos HTTP exigidos 
 ## Consequences
 
 [What gets easier, what gets harder, and what must be revisited if the premise stops holding.]
+
+## Amendment 1 — 2026-11-26
+
+Preenche a seção `Consequences`, que ficou com o texto do modelo na criação do registro. A decisão não muda. Este registro ainda não foi implementado por completo: em 2026-11-26 não existe `vercel.json`, o projeto na Vercel não está ligado ao repositório GitHub e o primeiro deploy, feito pela CLI, virou produção (divergência registrada na etapa 001).
+
+**Consequências.**
+
+- Fica mais fácil: o deploy de um site estático é publicar `out/`; `vercel.json` permite cabeçalhos HTTP de verdade (CSP, `X-Content-Type-Options`, `Referrer-Policy`), o que o GitHub Pages não permite; deploy por push e preview por branch dispensam publicar à mão, depois que o projeto for ligado ao repositório.
+- Fica mais difícil: a CSP precisa conviver com os scripts inline que o Next.js gera por página, com conteúdo diferente em cada uma, então hash não serve e a etapa seo-a11y-desempenho decide entre `script-src 'self' 'unsafe-inline'` (com as demais diretivas rígidas) e um passo de build que gere os cabeçalhos; o primeiro deploy de um projeto na Vercel vira produção, então um preview exige o projeto ligado ao Git antes de qualquer deploy; a versão do Node do projeto na Vercel precisa ser fixada em 24.x (o `engines` do `package.json` já pede 24.x).
+- Fica dependente de um serviço de terceiros: preview, domínio e cabeçalhos vivem na configuração da Vercel, fora do repositório; a configuração do projeto precisa ser conferida, não presumida.
+- Rever se: o plano gratuito da Vercel deixar de servir ou mudar as regras para repositório privado e uso pessoal (reavaliar Netlify e Cloudflare Pages, que não foram avaliados), ou se o domínio próprio (Q-002) pedir outro provedor de DNS.

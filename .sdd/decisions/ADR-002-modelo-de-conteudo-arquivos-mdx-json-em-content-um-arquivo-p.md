@@ -34,3 +34,14 @@ Rationale: Atende o requisito de manutenção (novo projeto = novos arquivos de 
 ## Consequences
 
 [What gets easier, what gets harder, and what must be revisited if the premise stops holding.]
+
+## Amendment 1 — 2026-11-26
+
+Preenche a seção `Consequences`, que ficou com o texto do modelo na criação do registro. A decisão não muda. Este registro ainda não foi implementado: o diretório `content/` e a leitura de MDX nascem na etapa modelo-de-conteudo.
+
+**Consequências.**
+
+- Fica mais fácil: adicionar um projeto é criar `content/projects/<slug>/pt-BR.mdx` e `en.mdx`, sem mexer em código; o conteúdo é versionado no git e pode ser validado por teste, como as mensagens já são (`tests/unit/messages-parity.test.ts` compara as chaves de `pt-BR.json` e `en.json`); não há backend nem serviço de terceiros.
+- Fica mais difícil: cada projeto são dois arquivos que precisam ficar em paridade (campos obrigatórios, seções, idioma), e só um teste garante isso; MDX com exportação estática e i18n exige escolher a biblioteca de leitura (`@next/mdx`, `next-mdx-remote` ou outra), decisão que fica local à etapa modelo-de-conteudo; qualquer mudança de texto exige novo build e deploy; sem interface de edição, quem edita precisa de git e editor de texto.
+- Atenção: o conteúdo vive no repositório e no histórico git; capturas e textos de clientes só entram com autorização (Q-003) e depois da checklist de segurança, pois o histórico é varrido antes de o repositório ficar público (D-009).
+- Rever se: alguém sem conhecimento técnico precisar editar o conteúdo, ou o volume de projetos crescer a ponto de a paridade manual não escalar (então considerar um CMS com novo registro `--supersedes ADR-002`).

@@ -35,3 +35,13 @@ Rationale: Escolhida pelo dono entre três direções prototipadas no Claude Des
 ## Consequences
 
 [What gets easier, what gets harder, and what must be revisited if the premise stops holding.]
+
+## Amendment 1 — 2026-11-26
+
+Preenche a seção `Consequences`, que ficou com o texto do modelo na criação do registro. A decisão não muda.
+
+**Consequências.**
+
+- Fica mais fácil: paletas e tipografia estão em `src/styles/tokens.css`, e dois testes protegem a direção: `tokens-contrast` (todos os pares com contraste ≥ 4,5 nos dois temas) e `css-tokens-only` (nenhum valor visual fora dos tokens); as fontes são autohospedadas pelo `next/font` no build, e o teste do `out/` falha se houver referência a `fonts.googleapis.com` ou `fonts.gstatic.com`.
+- Fica mais difícil: duas famílias de fonte somam peso de carregamento e entram na conta do Lighthouse ≥ 90; os valores hexadecimais estão duplicados neste registro e em `tokens.css`, e qualquer ajuste de cor exige mudar os dois lugares (este por emenda, já que o corpo é imutável) e passar pelo teste de contraste; a faixa azul cheia no topo do Início é o elemento de destaque, então páginas novas que a ignorarem destoam; o protótipo de referência fica numa URL externa que pode sair do ar, e a fonte de verdade passa a ser o código.
+- Rever se: a etapa vitrine-dinamica pedir um visual mais chamativo (previsto na D-011), o que provavelmente vira um novo registro `--supersedes ADR-005`, ou se o contraste de uma cor nova não passar em AA nos dois temas.
