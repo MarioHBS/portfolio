@@ -7,6 +7,7 @@
 - **Status:** locked
 - **Created:** 2026-11-26
 - **Locked-by-audit:** round 4 · 2026-11-26 · fixed 2/4 · dismissed 0
+- **Amendment 1:** 2026-11-26 · Origin: mudanca-do-cliente · o dono informou o LinkedIn e o e-mail públicos (Q-009 resolvida); ver "Emenda 1" no fim. Critérios afetados: E-006, E-008, E-011, E-012, E-021
 - **Origin:** escopo-original
 - **Depends on:** 001-fundacao, 002-modelo-de-conteudo · **Enables:** projetos, conteudo-destaques, curriculo-e-github, seo-a11y-desempenho
 - **Supersedes (partially):** 002-modelo-de-conteudo — `src/content/` ganha, sem quebrar nada: a opção `conservative` dos carregadores, o campo opcional `hideWhenConservative` do projeto, a validação mais estrita de `contact.email`, a variável `SITE_CONTENT_DIR`, e a fixture ganha um projeto. O que permanece: o contrato de `loadProject`, `loadProjects`, `listProjectSlugs` e `loadSite`, o formato dos arquivos e a D-003. Os testes da 002 que contam projetos são ajustados.
@@ -80,7 +81,7 @@ with its own `Origin` — never a silent expansion.
 - Lista de projetos, filtros e página de estudo de caso `/[locale]/projetos/<slug>/` (etapa projetos): o título do cartão aponta para essa rota, que **ainda não existe**; por isso a seção de destaques só aparece quando houver projeto em destaque, e o e2e não clica nesses links.
 - Botão "Baixar currículo" e os PDFs (etapa curriculo-e-github, RF-05).
 - Metadados Open Graph, `canonical`, `hreflang`, `sitemap`, `robots`, cabeçalhos de segurança, Lighthouse (etapa seo-a11y-desempenho). Cada página só ganha um `<title>` próprio (§4.8).
-- Conteúdo real de projetos, e-mail e LinkedIn reais (dependem do dono: Q-009), linha do tempo com datas (Q-005) e stack por evidência (precisa de projetos).
+- Conteúdo real de projetos, linha do tempo com datas (Q-005) e stack por evidência (precisa de projetos). (O e-mail e o LinkedIn reais entraram pela Emenda 1.)
 - Alterar `src/app/not-found.tsx` (o 404 já atende o RF-08 e tem e2e) e `src/app/(root)/*`.
 - Animação decorativa, carrossel, script ou fonte de terceiros, formulário de contato, ação externa de qualquer tipo (inclui definir a variável na Vercel).
 
@@ -239,7 +240,7 @@ Títulos de página (`<title>` via `generateMetadata`, com o template do layout)
 
 ### 4.9 Conteúdo real de `content/site/` (rascunho a partir do briefing; o dono revisa)
 
-`home.facts` passa de `[]` para 6 pares (`label`: `value`), e `about.method.aiStatement` é acrescentado, nos dois idiomas. `linkedin` e `email` **continuam ausentes** (Q-009).
+`home.facts` passa de `[]` para 6 pares (`label`: `value`), e `about.method.aiStatement` é acrescentado, nos dois idiomas. `contact.linkedin` e `contact.email` entram com os valores da Emenda 1 (Q-009 resolvida).
 
 | Campo | pt-BR | en |
 |---|---|---|
@@ -251,7 +252,7 @@ Títulos de página (`<title>` via `generateMetadata`, com o template do layout)
 | `facts[5]` | Vaga: Desenvolvedor júnior | Role: Junior developer |
 | `method.aiStatement` | Uso assistentes de IA no desenvolvimento: a especificação e os registros de decisão são meus, a IA implementa em etapas pequenas, e a revisão e os testes também são meus. | I use AI assistants in development: the specification and decision records are mine, the AI implements in small steps, and the review and tests are mine too. |
 
-(`label` e `value` são campos separados no JSON; a tabela mostra o par.) Nada de e-mail, telefone nem endereço residencial.
+(`label` e `value` são campos separados no JSON; a tabela mostra o par.) Nada de telefone nem endereço residencial; o e-mail só aparece dividido em `user` e `domain`.
 
 ### 4.10 Builds de variante (`scripts/build-variant.mjs`)
 
@@ -282,11 +283,11 @@ O script apaga a pasta de saída antes, roda `node node_modules/next/dist/bin/ne
 
 **Build (`npm run test:build`, `tests/build/pages.test.ts`):**
 
-- `out/`: existem `pt/sobre/index.html`, `en/sobre/index.html`, `pt/contato/index.html`, `en/contato/index.html`; `pt/sobre/` contém o `aiStatement` real em pt e `en/sobre/` o de en; nenhum `mailto:` em `pt/contato/` e `en/contato/` (não há e-mail real); o rodapé (`<footer`) aparece nas páginas novas e no Início; links externos do GitHub têm `rel="noopener noreferrer"`.
+- `out/`: existem `pt/sobre/index.html`, `en/sobre/index.html`, `pt/contato/index.html`, `en/contato/index.html`; `pt/sobre/` contém o `aiStatement` real em pt e `en/sobre/` o de en; nenhum `mailto:` em `pt/contato/` e `en/contato/`, e o endereço completo do dono (`user@domain` da Emenda 1) **não** aparece em nenhum `.html`, `.txt` nem `.js` de `out/`; o rodapé (`<footer`) aparece nas páginas novas e no Início; links externos do GitHub têm `rel="noopener noreferrer"`.
 - `out-fixture/`: `pt/index.html` traz os slugs `exemplo-destaque` e `exemplo-ia` (e **não** `exemplo-secundario`, que não é destaque); `pt/sobre/` traz o `aiStatement` da fixture e a evidência `exemplo-ia`; nenhum `.html`, `.txt` ou `.js` da saída contém o texto `nome@example.com` (o `user` `nome`, `@` e o `domain` `example.com` da fixture, juntos), e os `.html` e `.txt` de `pt/contato/` e `en/contato/` **não contêm `mailto:`** (os `.js` de cliente podem conter o literal `mailto:`, esperado no `EmailLink`; quem prova o DOM sem JavaScript é o e2e).
 - `out-fixture-conservative/`: nenhum arquivo `.html`, `.txt` ou `.js` contém `exemplo-ia`, "Projeto de Exemplo de IA" nem o `aiStatement` da fixture; `pt/index.html` ainda traz `exemplo-destaque`; `pt/sobre/` ainda traz o item `TypeScript` e o item `Python` com a evidência `exemplo-secundario`.
 
-**e2e real (`tests/e2e/pages.spec.ts`, porta 3200):** navegação (Header com Projetos, Sobre e Contato; o link da página atual com `aria-current="page"`; clicar em cada um chega à rota); troca de idioma em `/pt/sobre/` e `/pt/contato/` preserva a rota e leva a `/en/sobre/` e `/en/contato/`; Início (o `h1` do nome na `.band`, título, posicionamento, `dl` da Ficha com 6 `dt` e 6 `dd` na ordem, botão GitHub com `href` do conteúdo, `rel` e `target`, **sem** botão de currículo e **sem** seção de destaques); Sobre (`h1`, resumo, método com a frase sobre IA visível, sem seção de linha do tempo nem de stack); Contato (`h1`, disponibilidade, link do GitHub, **sem** item de e-mail); rodapé nas três páginas com o link do GitHub; em 360 × 740, sem rolagem horizontal em `/pt/sobre/`, `/en/sobre/`, `/pt/contato/` e `/en/contato/`, e os links do `NavLinks` com ≥ 44 px de altura; o link "pular para o conteúdo" segue funcionando em `/pt/sobre/`.
+**e2e real (`tests/e2e/pages.spec.ts`, porta 3200):** navegação (Header com Projetos, Sobre e Contato; o link da página atual com `aria-current="page"`; clicar em cada um chega à rota); troca de idioma em `/pt/sobre/` e `/pt/contato/` preserva a rota e leva a `/en/sobre/` e `/en/contato/`; Início (o `h1` do nome na `.band`, título, posicionamento, `dl` da Ficha com 6 `dt` e 6 `dd` na ordem, botões GitHub e LinkedIn com `href` do conteúdo, `rel` e `target`, **sem** botão de currículo e **sem** seção de destaques); Sobre (`h1`, resumo, método com a frase sobre IA visível, sem seção de linha do tempo nem de stack); Contato (`h1`, disponibilidade, links do GitHub e do LinkedIn e, com JavaScript, o link `mailto:` com o endereço do dono; com JavaScript desligado, só o texto de `Contact.email.hidden` e nenhum `mailto:`); rodapé nas três páginas com o link do GitHub; em 360 × 740, sem rolagem horizontal em `/pt/sobre/`, `/en/sobre/`, `/pt/contato/` e `/en/contato/`, e os links do `NavLinks` com ≥ 44 px de altura; o link "pular para o conteúdo" segue funcionando em `/pt/sobre/`.
 
 **e2e de variantes:** `fixture.spec.ts` (3201): o Início mostra 2 cartões (`exemplo-destaque` antes de `exemplo-ia`), cada um com `img` de `alt` não vazio, `loading="lazy"` e `width`/`height`, título como link para `/pt/projetos/<slug>/`, e não mostra `exemplo-secundario`; Contato: sem `pageerror` nem `console.error` na hidratação, e com JavaScript aparece o link `mailto:nome@example.com` (e o texto do endereço), e **com JavaScript desligado** (`javaScriptEnabled: false`) aparece o texto de `Contact.email.hidden` e nenhum `mailto:`; Sobre: mostra o `aiStatement` e as evidências (o item `Python` com os títulos dos dois projetos; o de `exemplo-ia` (destaque) é link para `/pt/projetos/exemplo-ia/`, o de `exemplo-secundario` (não destaque) é texto). `fixture-conservative.spec.ts` (3202): o Início mostra 1 cartão (`exemplo-destaque`); nenhuma página (`/pt/`, `/en/`, `/pt/sobre/`, `/pt/contato/`) contém o título do projeto oculto nem o `aiStatement`; o item `Python` mostra só a evidência `exemplo-secundario`.
 
@@ -318,10 +319,22 @@ See evals.md.
 - **Rodapé com o ano do build.** `new Date().getFullYear()` muda o HTML na virada do ano; os testes só conferem o padrão `© \d{4}`.
 - **Proteção do e-mail é só contra coleta ingênua** (base64 invertido no HTML; qualquer um decodifica). Quem precisar de mais, é outra decisão.
 - **Texto real é rascunho.** A Ficha e a frase sobre IA saem do briefing e o dono revisa; o modo conservador existe justamente para o caso de ele não querer a frase.
-- **Q-009 (nova, não bloqueia esta etapa):** e-mail público e URL do LinkedIn ainda não existem no repositório; o Contato e o rodapé tratam a ausência, e a etapa publicacao só fecha com eles.
+- **Q-009 foi resolvida pela Emenda 1:** o e-mail e o LinkedIn do dono entram no conteúdo real. O código continua tratando a ausência de ambos (campos opcionais).
 - **As capturas de um projeto oculto continuam em `public/projects/<slug>/` e são copiadas para a saída do modo conservador**: a URL do arquivo continua acessível, só não há link para ela. Limitação aceita; os testes de build procuram o conteúdo, não os nomes de arquivo. Se isso importar, a conteudo-destaques deve manter as capturas do `sddkit` fora de `public/` ou o dono aceitar o risco.
 - **O `verify` assume o modo desligado.** O Vitest e o e2e do Sobre real esperam o `aiStatement`; se `SITE_CONSERVATIVE_MODE` estiver `true` em `.env.local` ou no shell, `npm run build` gera `out/` conservador e o `verify` falha. O E-019 manda devolver `.env.local` a `false`, e os testes de unidade usam `vi.stubEnv("SITE_CONSERVATIVE_MODE", "false")` onde dependem disso.
 - **Quem marca o `sddkit`:** o efeito que a D-012 pede (omitir o destaque do `sddkit`) só acontece se o projeto real tiver `hideWhenConservative: true`. Registrado no `backlog.md` das etapas curriculo-e-github e conteudo-destaques, que cadastram esse projeto.
 - **A medir antes de implementar** (não verificado no protótipo), numa cópia descartável do site fora do repositório: `next/image` com `unoptimized` para SVG (o protótipo já provou isso; repetir com `ProjectCard` só no e2e da variante), três `webServer` do Playwright no Windows e `spawnSync` do Next num `.mjs`. O `distDir` já foi verificado e é conferido no build real (tarefa 7). Se algo falhar, parar e relatar com o erro, não contornar.
 - **Fixture da 002 muda** (mais um projeto, outra ordem): qualquer teste da 002 esquecido vai falhar no `npm test`; ajustar, não apagar.
 - **Aviso para a etapa projetos:** descobrir slugs por `loadProjects` (nunca por `listProjectSlugs`) e gerar `generateStaticParams` só com o que ele devolve, senão uma página de projeto oculto sai no modo conservador.
+
+---
+
+## Emenda 1 — 2026-11-26
+
+- **Origin:** mudanca-do-cliente. **Motivo:** o dono informou, ao liberar a implementação, o LinkedIn e o e-mail públicos que a Q-009 pedia. O mecanismo da spec não muda; só o conteúdo real e cinco critérios que supunham a ausência desses dados.
+- **Conteúdo real (`content/site/{pt-BR,en}.json`):** `contact.linkedin` = `https://www.linkedin.com/in/m%C3%A1rio-henrique-braga-79993927/` e `contact.email` = `{ "user": "developer.mario.santos", "domain": "gmail.com" }`, iguais nos dois idiomas. O endereço **nunca** aparece em claro no repositório de conteúdo (só dividido) nem no site construído (só codificado por `encodeEmail`).
+- **Efeito nas páginas reais:** o Início mostra os botões GitHub **e** LinkedIn; o rodapé e o Contato mostram GitHub **e** LinkedIn; o Contato mostra o item de e-mail ofuscado (`EmailLink`).
+- **Critérios ajustados (valem os textos abaixo no lugar dos de `evals.md`):** E-006 (o conteúdo real tem `linkedin` e `email` com esses valores, e o endereço completo não aparece em claro em `content`, `src`, `messages`, `docs` nem `tests`); E-008 (o endereço completo não aparece em nenhum arquivo de `out/`, e `contato/` segue sem `mailto:` no HTML); E-011 (o Início real tem os botões GitHub **e** LinkedIn); E-012 (o Contato real tem LinkedIn e, com JavaScript, o link `mailto:` do dono, e sem JavaScript só o texto de `Contact.email.hidden`); E-021 (o endereço do dono aparece só dividido em `content/site/*.json`: o `grep` do endereço completo em `content`, `docs`, `tests`, `messages`, `src` e `out` dá 0, e os exemplos da documentação seguem `usuario@dominio`).
+- **Backlog:** a tarefa de preencher e-mail e LinkedIn da etapa publicacao sai (feita aqui); a etapa só confere os valores.
+- **Sem nova rodada de auditoria:** a emenda não cria mecanismo novo; ela troca ausência de dado por dado e ajusta cinco critérios na mesma direção (provar o que antes só era tratado como ausente). Fica registrado no relatório de fechamento.
+

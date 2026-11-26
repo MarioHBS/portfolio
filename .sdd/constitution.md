@@ -142,7 +142,7 @@
 | Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | resolved (D-012) |
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | open |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
-| Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? Ainda não estão no repositório; a página Contato e o rodapé tratam a ausência. | no | open |
+| Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? | no | resolved (informados pelo dono em 2026-11-26; Emenda 1 da 003) |
 
 ---
 
