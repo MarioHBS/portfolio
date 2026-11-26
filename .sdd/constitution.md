@@ -43,9 +43,9 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** SPECIFYING
+- **State:** IMPLEMENTING
 - **Active stage:** 003-paginas-base
-- **Next action:** load the sdd-specify skill and specify stage 003-paginas-base
+- **Next action:** implement the active stage following stages/003-paginas-base/spec.md
 - **Last updated:** 2026-11-26
 
 > States and flow are in `README.md`. No production code while the state is
@@ -130,7 +130,7 @@
 > questions block; local/business questions are recorded so they are not lost.
 > Append-only; display in ascending ID order.
 >
-> **Numeração:** os IDs desta tabela são os canônicos. O `BRIEFING.md` (§ de questões abertas), o `discovery.md` e o `discovery.json` usam a numeração original do briefing, que difere desta. Correspondência (briefing → constitution): Q-001 → Q-002, Q-003 → Q-003, Q-005 → Q-004, Q-006 → Q-005, Q-007 → Q-006, Q-008 → Q-007. As questões Q-002 (framework), Q-004 (formulário de contato) e Q-009 (visibilidade do repositório) do briefing já estão resolvidas (ADR-001, D-008, D-009) e não têm ID aqui; a Q-001 e a Q-008 desta tabela nasceram depois (vitrine dinâmica e métrica de acesso). Em qualquer outro arquivo, "Q-NNN" sem qualificação significa o ID desta tabela.
+> **Numeração:** os IDs desta tabela são os canônicos. O `BRIEFING.md` (§ de questões abertas), o `discovery.md` e o `discovery.json` usam a numeração original do briefing, que difere desta. Correspondência (briefing → constitution): Q-001 → Q-002, Q-003 → Q-003, Q-005 → Q-004, Q-006 → Q-005, Q-007 → Q-006, Q-008 → Q-007. As questões Q-002 (framework), Q-004 (formulário de contato) e Q-009 (visibilidade do repositório) do briefing já estão resolvidas (ADR-001, D-008, D-009) e não têm ID aqui; a Q-001, a Q-008 e a Q-009 desta tabela nasceram depois (vitrine dinâmica, métrica de acesso, e-mail e LinkedIn); a Q-009 desta tabela **não** é a Q-009 do briefing (visibilidade do repositório, resolvida na D-009). Em qualquer outro arquivo, "Q-NNN" sem qualificação significa o ID desta tabela.
 
 | ID    | Question                     | Blocks the gate? | Status |
 |-------|------------------------------|------------------|--------|
@@ -142,6 +142,7 @@
 | Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | resolved (D-012) |
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | open |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
+| Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? Ainda não estão no repositório; a página Contato e o rodapé tratam a ausência. | no | open |
 
 ---
 
@@ -199,7 +200,7 @@
 |-------|--------|------------------------------|------------|
 | 001 | fundacao | done | — |
 | 002 | modelo-de-conteudo | done | — |
-| 003 | paginas-base | pending | — |
+| 003 | paginas-base | in progress | — |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.

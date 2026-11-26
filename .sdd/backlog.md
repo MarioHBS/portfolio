@@ -2,21 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## paginas-base
-
-**Origin.** escopo-original
-**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A Q-006 está resolvida pela D-012 (ADR-007): o site não é conservador por padrão e a variável de ambiente `SITE_CONSERVATIVE_MODE=true` (Vercel, lida no build) liga o modo conservador, que omite a frase sobre IA (`about.method.aiStatement`) e o destaque do sddkit.
-**Footprints.** src/app/**, src/components/**, messages/**, content/site/**, tests/e2e/**
-
-**Tasks.**
-
-- [ ] Construir o layout, a navegação e o rodapé, com seletor de idioma e de tema
-- [ ] Construir Início (nome, título, posicionamento, 3 destaques, botões de currículo/GitHub/LinkedIn, disponibilidade)
-- [ ] Construir Sobre (resumo, linha do tempo, método SDD/ADR com a frase sobre IA, stack por força de evidência)
-- [ ] Implementar o modo conservador da D-012: ler `SITE_CONSERVATIVE_MODE` no build (sem `NEXT_PUBLIC_`), definir o mecanismo que marca o que é omitido (frase sobre IA e destaque do sddkit), usar o `.env.example` e o `.env.local` que já existem (criados em 2026-11-26), e testar os dois builds. Definir a variável na Vercel é ação externa do dono (constitution §8)
-- [ ] Construir Contato com e-mail ofuscado e links, e a página 404 amigável (RF-08)
-- [ ] Testar a navegação nos dois idiomas com Playwright
-
 ## projetos
 
 **Origin.** escopo-original
@@ -43,6 +28,7 @@
 - [ ] Escrever o estudo de caso de cada um dos 5 destaques em pt-BR e en, com decisões técnicas e alternativas descartadas
 - [ ] Preparar capturas com dados fictícios ou desfocados e diagramas SVG (modelo de dados e controle de acesso)
 - [ ] Revisar cada texto e imagem contra a checklist de segurança da seção 10 do briefing
+- [ ] Modo conservador (D-012): marcar com `hideWhenConservative: true` todo projeto que destaque IA ou o sddkit e conferir que somem no build com `SITE_CONSERVATIVE_MODE=true`; as capturas ficam em `public/` e continuam acessíveis por URL (limitação registrada na spec da 003)
 
 ## curriculo-e-github
 
@@ -53,7 +39,7 @@
 **Tasks.**
 
 - [ ] Publicar os PDFs em pt-BR e en e o botão de download no idioma ativo (RF-05)
-- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código
+- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código; o Protocolo-SDD/sddkit leva `hideWhenConservative: true` (D-012, modo conservador omite o destaque do sddkit)
 - [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas
 - [ ] Aplicar as regras de curadoria (EBAC em uma linha na formação, nada sob sigilo)
 
@@ -79,10 +65,11 @@
 
 **Origin.** escopo-original
 **Context.** Checklist de segurança da seção 10 do briefing, domínio e produção; o repositório continua privado até aqui.
-**Footprints.** docs/**, .github/**, README.md
+**Footprints.** docs/**, .github/**, README.md, content/site/**
 
 **Tasks.**
 
+- [ ] Preencher o e-mail público (`contact.email`) e a URL do LinkedIn (`contact.linkedin`) em `content/site/{pt-BR,en}.json` com os valores que o dono decidir (Q-009), e conferir Contato e rodapé
 - [ ] Varrer todo o histórico em busca de segredos (.env, google-services.json, local.properties, keystores, chaves) com gitleaks
 - [ ] Confirmar que não há dado pessoal de terceiros, telefone nem endereço residencial no site
 - [ ] Conferir os links externos com rel="noopener noreferrer"

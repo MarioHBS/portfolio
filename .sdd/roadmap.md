@@ -20,7 +20,7 @@
 |-------|--------------------|---------|------------|----------|
 | 001   | fundacao           | done    | —          | Next.js estático com TypeScript estrito, i18n pt/en, tema claro/escuro, `npm run verify` e workflow de CI (sem execução: conta do GitHub) |
 | 002   | modelo-de-conteudo | done    | —          | Esquema dos arquivos de `content/` (projetos e site), carregamento tipado por idioma e `checkContent` (mesmos projetos e campos nos dois idiomas) |
-| 003   | paginas-base       | pending | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 resolvida (D-012): modo conservador por variável de ambiente. See backlog.md#paginas-base |
+| 003   | paginas-base       | in progress | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 resolvida (D-012): modo conservador por variável de ambiente. See backlog.md#paginas-base |
 
 ---
 
@@ -44,7 +44,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 2    | 0           | 7       | 9     |
+| 2    | 1           | 6       | 9     |
 
 **Last updated:** 2026-11-26 (regenerated from section 5).
 
