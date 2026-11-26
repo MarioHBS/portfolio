@@ -1,12 +1,12 @@
 ---
 id: ADR-007
-status: aceita
+status: implementada
 date: 2026-11-26
 stage: 003-paginas-base
 decision: D-012
 supersedes: []
 superseded_by: []
-implemented_in:
+implemented_in: 003-paginas-base
 reconstructed: false
 source:
 ---

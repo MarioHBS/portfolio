@@ -20,7 +20,8 @@
 |-------|--------------------|---------|------------|----------|
 | 001   | fundacao           | done    | —          | Next.js estático com TypeScript estrito, i18n pt/en, tema claro/escuro, `npm run verify` e workflow de CI (sem execução: conta do GitHub) |
 | 002   | modelo-de-conteudo | done    | —          | Esquema dos arquivos de `content/` (projetos e site), carregamento tipado por idioma e `checkContent` (mesmos projetos e campos nos dois idiomas) |
-| 003   | paginas-base       | in progress | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 resolvida (D-012): modo conservador por variável de ambiente. See backlog.md#paginas-base |
+| 003   | paginas-base       | done    | —          | Início (faixa azul, Ficha, destaques), Sobre, Contato com e-mail ofuscado, navegação, rodapé e o modo conservador (`SITE_CONSERVATIVE_MODE`, D-012); builds de variante para provar os dois modos |
+| 004   | projetos           | pending | —          | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
 
 ---
 
@@ -31,7 +32,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| projetos            | pending | —          | Lista com filtros e estudo de caso. See backlog.md#projetos |
 | conteudo-destaques  | pending | —          | 5 estudos de caso. Q-003, Q-004, Q-005, Q-007. See backlog.md#conteudo-destaques |
 | curriculo-e-github  | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
 | seo-a11y-desempenho | pending | —          | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
@@ -44,7 +44,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 2    | 1           | 6       | 9     |
+| 3    | 0           | 6       | 9     |
 
 **Last updated:** 2026-11-26 (regenerated from section 5).
 

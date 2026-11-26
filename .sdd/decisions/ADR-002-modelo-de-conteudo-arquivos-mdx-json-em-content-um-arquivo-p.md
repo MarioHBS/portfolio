@@ -55,3 +55,13 @@ A decisão D-003 não muda. Este aditamento registra as escolhas locais da etapa
 - **Convenções:** a pasta do projeto é o slug; `featured: true` significa estudo de caso com exatamente 7 seções `##` e ao menos uma captura; `featured: false` significa só linha ou cartão, com corpo vazio; o corpo não tem `import` nem `export`.
 - **Projeto de exemplo:** fictício e em `tests/fixtures/content-valid/`, não em `content/`, para que o site não exiba um projeto falso. `content/projects/` começa vazio.
 - **Onde está:** `src/content/` (`schema`, `frontmatter`, `load`, `shape`, `check`), `tests/unit/content-*.test.ts` e `docs/modelo-de-conteudo.md`.
+
+## Amendment 3 — 2026-11-26
+
+A decisão D-003 não muda. A etapa paginas-base acrescentou ao modelo de conteúdo, sem quebrar o que existia:
+
+- **`hideWhenConservative`** (campo opcional e booleano do front matter, igual nos dois idiomas): `loadProjects` omite o projeto quando o modo conservador está ligado (D-012, ADR-007). `loadProject` e `listProjectSlugs` não filtram; quem gera páginas e listas descobre os slugs por `loadProjects`.
+- **Opções dos carregadores:** `conservative` (padrão: `SITE_CONSERVATIVE_MODE`) e `SITE_CONTENT_DIR` (só para os builds de variante e testes). No modo conservador, `loadSite` também remove `about.method.aiStatement` e retira os slugs ocultos das listas `evidence`.
+- **`contact.email`** passa a exigir `user` e `domain` em ASCII (`user` com `[A-Za-z0-9._%+-]`, `domain` com TLD), para a ofuscação por base64 funcionar.
+- **Fixture:** ganhou o projeto `exemplo-ia` (oculto no modo conservador) e um segundo grupo em `about.stack`.
+

@@ -43,9 +43,9 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 003-paginas-base
-- **Next action:** implement the active stage following stages/003-paginas-base/spec.md
+- **State:** SPECIFYING
+- **Active stage:** 004-projetos
+- **Next action:** load the sdd-specify skill and specify stage 004-projetos
 - **Last updated:** 2026-11-26
 
 > States and flow are in `README.md`. No production code while the state is
@@ -200,7 +200,8 @@
 |-------|--------|------------------------------|------------|
 | 001 | fundacao | done | — |
 | 002 | modelo-de-conteudo | done | — |
-| 003 | paginas-base | in progress | — |
+| 003 | paginas-base | done | — |
+| 004 | projetos | pending | — |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -224,7 +225,6 @@
 
 | Slug   | Status  | Depends on | Notes |
 |--------|---------|------------|-------|
-| projetos | pending | — | Projetos: lista e estudo de caso; Origin: escopo-original |
 | conteudo-destaques | pending | — | Conteúdo dos destaques; Origin: escopo-original |
 | curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original |
 | seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original |
