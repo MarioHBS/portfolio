@@ -24,4 +24,6 @@ npm run verify
 
 O site construído fica em `out/` e é servido por `npm start`.
 
-O conteúdo (projetos e textos do site) vive em `content/`; veja [docs/modelo-de-conteudo.md](docs/modelo-de-conteudo.md) para adicionar um projeto.
+O conteúdo (projetos e textos do site) vive em `content/`; veja [docs/modelo-de-conteudo.md](docs/modelo-de-conteudo.md) para adicionar um projeto e para o **modo conservador** (`SITE_CONSERVATIVE_MODE`, modelo em `.env.example`; lido no build, então mudar exige novo deploy).
+
+O e2e precisa dos três sites construídos: rode `npm run build && npm run build:variants` antes de `npm run test:e2e`.

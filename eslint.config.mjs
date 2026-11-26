@@ -15,6 +15,8 @@ const config = [
     ignores: [
       ".next/**",
       "out/**",
+      "out-fixture/**",
+      "out-fixture-conservative/**",
       "node_modules/**",
       "next-env.d.ts",
       "playwright-report/**",

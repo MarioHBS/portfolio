@@ -14,9 +14,10 @@
     "lint:md": "markdownlint-cli2",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "build:variants": "node scripts/build-variant.mjs fixture && node scripts/build-variant.mjs fixture-conservative",
     "test:build": "vitest run --config vitest.build.config.mts",
     "test:e2e": "playwright test",
-    "verify": "npm run lint && npm run lint:md && npm run typecheck && npm test && npm run build && npm run test:build && npm run test:e2e"
+    "verify": "npm run lint && npm run lint:md && npm run typecheck && npm test && npm run build && npm run build:variants && npm run test:build && npm run test:e2e"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",

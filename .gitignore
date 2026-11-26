@@ -1,6 +1,8 @@
 node_modules/
 .next/
 out/
+out-fixture/
+out-fixture-conservative/
 test-results/
 playwright-report/
 *.tsbuildinfo
