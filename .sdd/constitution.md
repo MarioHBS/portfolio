@@ -44,8 +44,8 @@
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
 - **State:** SPECIFYING
-- **Active stage:** 002-modelo-de-conteudo
-- **Next action:** load the sdd-specify skill and specify stage 002-modelo-de-conteudo
+- **Active stage:** 003-paginas-base
+- **Next action:** load the sdd-specify skill and specify stage 003-paginas-base
 - **Last updated:** 2026-11-26
 
 > States and flow are in `README.md`. No production code while the state is
@@ -197,7 +197,8 @@
 | Stage | Slug   | Status                       | Depends on |
 |-------|--------|------------------------------|------------|
 | 001 | fundacao | done | — |
-| 002 | modelo-de-conteudo | pending | — |
+| 002 | modelo-de-conteudo | done | — |
+| 003 | paginas-base | pending | — |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -221,7 +222,6 @@
 
 | Slug   | Status  | Depends on | Notes |
 |--------|---------|------------|-------|
-| paginas-base | pending | — | Páginas base; Origin: escopo-original |
 | projetos | pending | — | Projetos: lista e estudo de caso; Origin: escopo-original |
 | conteudo-destaques | pending | — | Conteúdo dos destaques; Origin: escopo-original |
 | curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original |
