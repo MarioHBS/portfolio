@@ -13,7 +13,7 @@
 - [ ] Construir o layout, a navegação e o rodapé, com seletor de idioma e de tema
 - [ ] Construir Início (nome, título, posicionamento, 3 destaques, botões de currículo/GitHub/LinkedIn, disponibilidade)
 - [ ] Construir Sobre (resumo, linha do tempo, método SDD/ADR com a frase sobre IA, stack por força de evidência)
-- [ ] Implementar o modo conservador da D-012: ler `SITE_CONSERVATIVE_MODE` no build (sem `NEXT_PUBLIC_`), definir o mecanismo que marca o que é omitido (frase sobre IA e destaque do sddkit), criar `.env.example`, e testar os dois builds. Definir a variável na Vercel é ação externa do dono (constitution §8)
+- [ ] Implementar o modo conservador da D-012: ler `SITE_CONSERVATIVE_MODE` no build (sem `NEXT_PUBLIC_`), definir o mecanismo que marca o que é omitido (frase sobre IA e destaque do sddkit), usar o `.env.example` e o `.env.local` que já existem (criados em 2026-11-26), e testar os dois builds. Definir a variável na Vercel é ação externa do dono (constitution §8)
 - [ ] Construir Contato com e-mail ofuscado e links, e a página 404 amigável (RF-08)
 - [ ] Testar a navegação nos dois idiomas com Playwright
 
