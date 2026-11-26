@@ -1,12 +1,12 @@
 ---
 id: ADR-001
-status: aceita
+status: implementada
 date: 2026-11-25
 stage:
 decision: D-001
 supersedes: []
 superseded_by: []
-implemented_in:
+implemented_in: 001
 reconstructed: false
 source: discovery.json
 ---
@@ -34,3 +34,13 @@ Rationale: Reaproveita a stack e a configuração de testes do Hub de Gestão de
 ## Consequences
 
 [What gets easier, what gets harder, and what must be revisited if the premise stops holding.]
+
+## Amendment 1 — 2026-11-26
+
+Preenche a seção `Consequences`, que ficou com o texto do modelo na criação do registro. A decisão não muda.
+
+**Consequências.**
+
+- Fica mais fácil: o site é só arquivos estáticos em `out/` (`output: "export"`, `trailingSlash: true`), sem servidor para manter, e a mesma stack, o mesmo ESLint e o mesmo Vitest do Hub de Gestão de Projetos valem aqui; o TypeScript estrito (`strict: true`) pega erro de chave e de rota antes do build.
+- Fica mais difícil: não há middleware, rotas de API, imagens otimizadas em tempo de execução nem renderização no servidor, então tudo que for dinâmico (redirecionamento da raiz, tema, filtros da lista de projetos) roda no cliente; cada página exportada traz scripts inline do Next com conteúdo diferente, o que limita a CSP (ver ADR-004); o e2e precisa do site construído e de um servidor próprio (porta 3200), então `npm run verify` é mais lento que um teste de unidade.
+- Rever se: a etapa vitrine-dinamica exigir dados em tempo de execução ou renderização no servidor (então reavaliar `output: "export"` com um novo registro `--supersedes ADR-001`), ou se o Next.js mudar o suporte à exportação estática; o Astro continua a alternativa mais barata se o JavaScript no cliente pesar no Lighthouse ≥ 90.

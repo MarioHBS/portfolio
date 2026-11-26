@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 001-fundacao
-- **Next action:** implement the active stage following stages/001-fundacao/spec.md
-- **Last updated:** 2026-11-25
+- **State:** SPECIFYING
+- **Active stage:** 002-modelo-de-conteudo
+- **Next action:** load the sdd-specify skill and specify stage 002-modelo-de-conteudo
+- **Last updated:** 2026-11-26
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -91,7 +91,7 @@
 - **Authentication / authorization:** não se aplica; não há login nem área privada (D-011).
 - **Error handling and logging:** não se aplica no servidor (site estático); a página 404 é amigável e não há log de acesso com dado pessoal (D-011).
 - **Testing — minimum policy:** Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), Lighthouse no CI com ≥ 90 nas quatro categorias no celular, ESLint e markdownlint (D-010).
-- **External constraints (budget, deadlines, compliance, locale):** hospedagem gratuita na Vercel (D-005); sem cookies de rastreio nem scripts ou fontes de terceiros por padrão; WCAG 2.2 AA nos dois temas; layout a partir de 360 px; repositório privado até a etapa 008 (D-009); sem prazo nem orçamento definidos.
+- **External constraints (budget, deadlines, compliance, locale):** hospedagem gratuita na Vercel (D-005); sem cookies de rastreio nem scripts ou fontes de terceiros por padrão; WCAG 2.2 AA nos dois temas; layout a partir de 360 px; repositório privado até a etapa publicacao (D-009); sem prazo nem orçamento definidos.
 
 ---
 
@@ -115,11 +115,11 @@
 | D-004 | Estilo (CSS) | CSS Modules, com variáveis CSS (custom properties) para os tokens de tema | Sem runtime e nativo no App Router com exportação estática, o que ajuda o Lighthouse ≥ 90; os temas claro e escuro ficam como troca de variáveis. | 2026-11-25 | [ADR-003](decisions/ADR-003-estilo-css-css-modules-com-variaveis-css-custom-properties-p.md) |
 | D-005 | Hospedagem e deploy | Vercel, com deploy automático por push na branch principal, preview por branch e cabeçalhos de segurança (CSP, X-Content-Type-Options, Referrer-Policy) em vercel.json | Gratuito, com cabeçalhos HTTP configuráveis, preview por branch e repositório privado; mesmo provedor do Hub (alternativas no ADR-004). | 2026-11-25 | [ADR-004](decisions/ADR-004-hospedagem-e-deploy-vercel-com-deploy-automatico-por-push-na.md) |
 | D-006 | Tema claro e escuro | Segue a preferência do sistema na primeira visita, com botão para alternar entre claro, escuro e sistema, e escolha lembrada; sem flash de tema errado no carregamento; contraste WCAG AA conferido nos dois temas; paleta, tipografia e layout vêm da direção C (decisão de direção visual) | Cumpre o RF-07 (respeitar o sistema) e dá controle ao visitante. | 2026-11-25 |  |
-| D-007 | Direção visual do MVP (design system) | Direção C, Faixa azul: faixa azul cheia no topo do Início com o posicionamento e a Ficha resumida ao lado; resto neutro, botões em pílula, cantos de 12 px; Space Grotesk e Inter autohospedadas (next/font). Paletas clara e escura e demais valores no ADR-005 | Escolhida pelo dono entre três direções prototipadas; mantém o azul do currículo, é sóbria para recrutadores e a Ficha dá a leitura em 10 segundos. Contraste AA nos dois temas. | 2026-11-25 | [ADR-005](decisions/ADR-005-direcao-visual-do-mvp-design-system-direcao-c-faixa-azul-fai.md) |
-| D-008 | Contato | Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio | Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve Q-004. | 2026-11-25 |  |
-| D-009 | Visibilidade do repositório | Repositório privado até a etapa 008 (Publicação); só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve Q-009. | 2026-11-25 |  |
+| D-007 | Direção visual do MVP (design system) | Direção C, faixa azul: faixa azul cheia no topo do Início com posicionamento e Ficha resumida ao lado; resto neutro, botões em pílula, cantos de 12 px; Space Grotesk e Inter autohospedadas. Paletas e valores completos no ADR-005 | Escolhida entre três direções prototipadas; mantém o azul do currículo, é sóbria para recrutadores; contraste AA nos dois temas. | 2026-11-25 | [ADR-005](decisions/ADR-005-direcao-visual-do-mvp-design-system-direcao-c-faixa-azul-fai.md) |
+| D-008 | Contato | Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio | Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve a questão do formulário de contato (Q-004 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
+| D-009 | Visibilidade do repositório | Repositório privado até a etapa publicacao; só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
 | D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação bilíngue, Lighthouse ≥ 90). | 2026-11-25 |  |
-| D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa 008, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
+| D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
 
 ---
 
@@ -128,6 +128,8 @@
 > What is still undecided. Mark whether it blocks the gate. Only **structural**
 > questions block; local/business questions are recorded so they are not lost.
 > Append-only; display in ascending ID order.
+>
+> **Numeração:** os IDs desta tabela são os canônicos. O `BRIEFING.md` (§ de questões abertas), o `discovery.md` e o `discovery.json` usam a numeração original do briefing, que difere desta. Correspondência (briefing → constitution): Q-001 → Q-002, Q-003 → Q-003, Q-005 → Q-004, Q-006 → Q-005, Q-007 → Q-006, Q-008 → Q-007. As questões Q-002 (framework), Q-004 (formulário de contato) e Q-009 (visibilidade do repositório) do briefing já estão resolvidas (ADR-001, D-008, D-009) e não têm ID aqui; a Q-001 e a Q-008 desta tabela nasceram depois (vitrine dinâmica e métrica de acesso). Em qualquer outro arquivo, "Q-NNN" sem qualificação significa o ID desta tabela.
 
 | ID    | Question                     | Blocks the gate? | Status |
 |-------|------------------------------|------------------|--------|
@@ -189,10 +191,13 @@
 > Declared by `sdd-roadmap` when the fork/join shape is planned, checked by
 > `sdd-track` when incorporating a track's last stage, and enforced as a
 > MUST-NOT-start rule by `sdd-specify`/`sdd-implement`.
+>
+> **Números do plano original (legado, não são IDs canônicos):** 002 modelo-de-conteudo, 003 paginas-base, 004 projetos, 005 conteudo-destaques, 006 curriculo-e-github, 007 seo-a11y-desempenho, 008 publicacao, 009 vitrine-dinamica. Aparecem no `BRIEFING.md`, em `discovery.*` e no corpo imutável de ADR-003, ADR-004 e ADR-006. O `NNN` canônico só nasce na promoção e pode não coincidir.
 
 | Stage | Slug   | Status                       | Depends on |
 |-------|--------|------------------------------|------------|
-| 001 | fundacao | in progress | — |
+| 001 | fundacao | done | — |
+| 002 | modelo-de-conteudo | pending | — |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -216,7 +221,6 @@
 
 | Slug   | Status  | Depends on | Notes |
 |--------|---------|------------|-------|
-| modelo-de-conteudo | pending | — | Modelo de conteúdo; Origin: escopo-original |
 | paginas-base | pending | — | Páginas base; Origin: escopo-original |
 | projetos | pending | — | Projetos: lista e estudo de caso; Origin: escopo-original |
 | conteudo-destaques | pending | — | Conteúdo dos destaques; Origin: escopo-original |
@@ -238,6 +242,7 @@
 | Entries            | Period       | Theme   | Link            |
 |--------------------|--------------|---------|-----------------|
 | 2026-11-25         | 2026-11-25   | Gate aberto: decisões D-001 a D-011 travadas após auditoria | `CHANGELOG.md`  |
+| 2026-11-26         | 2026-11-26   | Fecho da 001 com divergências; referências Q/etapa reconciliadas; ações externas | `CHANGELOG.md`  |
 
 ---
 
@@ -254,4 +259,17 @@
 - **Sequences:** none
   <!-- Numbers that parallel tracks share and `sddkit seq next` hands out, declared as
        `name` = `dir/NNNN_*.ext` — e.g. `migration` = `db/migrations/NNNN_*.sql`. -->
-- **Validation environment:** CI (Vitest, Playwright, Lighthouse) e deploy de preview na Vercel; produção só na etapa publicacao.
+- **Validation environment:** `npm run verify` local em Node 24 (via fnm; o Node padrão da máquina é 25) é hoje a única barreira, porque o CI do GitHub está bloqueado na conta; alvo: CI (Vitest, Playwright, Lighthouse) e preview na Vercel; produção só na etapa publicacao.
+
+---
+
+## 8. External actions
+
+> Ação externa é qualquer mudança de estado fora deste diretório: deploy, mudança de configuração ou de proteção na Vercel, criação ou remoção de projeto ou deployment, push, criação ou mudança de visibilidade de repositório, DNS, publicação de pacote, envio de e-mail ou mensagem. Registrada após o primeiro deploy da Vercel virar produção pública contra a §7 (ver `stages/001-fundacao/report.md` §7).
+
+- O executor só faz uma ação externa com autorização explícita do dono, dada na hora e para aquela ação. Autorização anterior não se estende a outra ação.
+- Antes de pedir a autorização, o executor escreve: (1) o comando ou passo exato; (2) o **efeito real conhecido**, inclusive os efeitos colaterais da plataforma (ex.: o primeiro deploy de um projeto Vercel é de produção e a Standard Protection não protege o domínio de produção); (3) o que fica público e para quem; (4) o plano de reversão, ou a declaração de que a ação é irreversível.
+- Toda tarefa externa da spec traz esses quatro itens. Sem eles, a spec não pode ser travada.
+- Até a etapa publicacao, todo projeto Vercel fica com Deployment Protection em "All Deployments"; voltar para "Standard Protection" é um passo da etapa publicacao.
+- Ações irreversíveis (remover projeto, deployment ou repositório, tornar repositório público, mudar DNS) exigem confirmação separada.
+- Depois de cada ação externa, o executor mede o efeito (ex.: `curl -sI`) e registra a evidência no `todo.md`.

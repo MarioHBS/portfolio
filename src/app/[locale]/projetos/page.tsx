@@ -3,7 +3,7 @@ import styles from "./page.module.css";
 
 type Props = { params: Promise<{ locale: string }> };
 
-// Placeholder: a etapa 004 substitui esta página pela lista de projetos.
+// Placeholder: a etapa projetos substitui esta página pela lista de projetos.
 export default async function ProjectsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);

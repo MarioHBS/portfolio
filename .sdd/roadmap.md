@@ -4,10 +4,10 @@
 
      This file is YOURS: the sddkit CLI creates it once and never overwrites it. -->
 
-# Roadmap — <PROJECT NAME>
+# Roadmap — Portfólio
 
-**Goal:** <1–2 sentences: what the project delivers and for whom.>
-**Delivery mode:** ( ) MVP first  ( ) straight to final product
+**Goal:** Site público estático e bilíngue (pt-BR e en) que prova com projetos reais o que o currículo de Mário Henrique Braga Santos afirma, para quem avalia candidatos a desenvolvedor júnior (recrutadores, líderes técnicos e clientes de freela).
+**Delivery mode:** (x) MVP first  ( ) straight to final product
 
 > Source of truth: `constitution.md` section 5. A stage is done only if
 > `stages/NNN-<slug>/report.md` exists on disk.
@@ -16,19 +16,27 @@
 
 ## Stages
 
-| Stage | Slug   | Status  | Depends on | Delivers |
-|-------|--------|---------|------------|----------|
-| 001   | <slug> | pending | —          | <what comes into existence> |
+| Stage | Slug               | Status  | Depends on | Delivers |
+|-------|--------------------|---------|------------|----------|
+| 001   | fundacao           | done    | —          | Next.js estático com TypeScript estrito, i18n pt/en, tema claro/escuro, `npm run verify` e workflow de CI (sem execução: conta do GitHub) |
+| 002   | modelo-de-conteudo | pending | —          | Esquema dos arquivos de `content/` e teste de chaves iguais nos dois idiomas |
 
 ---
 
 ## Provisional stages (not yet numbered)
 
 > Future stages not yet reached — no canonical `NNN` yet. See constitution §5.
+> MVP: de modelo-de-conteudo até publicacao. vitrine-dinamica é pós-MVP.
 
-| Slug   | Status  | Depends on | Notes |
-|--------|---------|------------|-------|
-| <slug> | pending | —          | —     |
+| Slug                | Status  | Depends on | Notes |
+|---------------------|---------|------------|-------|
+| paginas-base        | pending | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 antes do texto de Sobre. See backlog.md#paginas-base |
+| projetos            | pending | —          | Lista com filtros e estudo de caso. See backlog.md#projetos |
+| conteudo-destaques  | pending | —          | 5 estudos de caso. Q-003, Q-004, Q-005, Q-007. See backlog.md#conteudo-destaques |
+| curriculo-e-github  | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
+| seo-a11y-desempenho | pending | —          | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
+| publicacao          | pending | —          | Checklist de segurança, domínio, produção. Q-002. See backlog.md#publicacao |
+| vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
 
 ---
 
@@ -36,9 +44,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 0    | 0           | 0       | 0     |
+| 1    | 0           | 8       | 9     |
 
-**Last updated:** <date> (regenerated from section 5).
+**Last updated:** 2026-11-26 (regenerated from section 5).
 
 ## Legend
 

@@ -18,7 +18,7 @@
 ## paginas-base
 
 **Origin.** escopo-original
-**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-007 (versão conservadora) precisa estar resolvida antes do texto de Sobre.
+**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-006 (versão conservadora) precisa estar resolvida antes do texto de Sobre.
 **Footprints.** src/app/**, src/components/**, messages/**, content/site/**, tests/e2e/**
 
 **Tasks.**
@@ -46,7 +46,7 @@
 ## conteudo-destaques
 
 **Origin.** escopo-original
-**Context.** Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-005), das datas (Q-006) e das demonstrações ao vivo (Q-008).
+**Context.** Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-004), das datas (Q-005) e das demonstrações ao vivo (Q-007).
 **Footprints.** content/projects/**, public/projects/**
 
 **Tasks.**
@@ -84,6 +84,8 @@
 - [ ] Configurar os cabeçalhos de segurança em vercel.json (CSP, X-Content-Type-Options, Referrer-Policy). O export estático do Next gera 3 scripts inline diferentes por página (verificado na etapa 001), então decidir entre `script-src 'self' 'unsafe-inline'` com as demais diretivas rígidas e um passo de build que gere hashes por rota; o tema usa public/theme-init.js, arquivo próprio
 - [ ] Gerar canonical e hreflang já com a barra final (`/pt/`, `/en/`), pois a etapa 001 usa `trailingSlash: true`; a raiz `/` é só um redirecionamento no cliente (hreflang x-default)
 - [ ] Rodar Lighthouse no CI (lhci) e atingir ≥ 90 nas quatro categorias no celular; D-010 prevê o Lighthouse no CI e a etapa 001 não o inclui
+- [ ] Herdado da 001 (E-020): conseguir o CI verde no GitHub; hoje as Actions estão bloqueadas na conta (HTTP 422) e há 0 execuções do workflow `ci.yml`. Pré-requisito: o dono regularizar a conta
+- [ ] Herdado da 001 (E-021): ligar o projeto da Vercel ao repositório `MarioHBS/portfolio`, fixar Node 24.x no projeto, ter preview por branch e a confirmação visual do dono em `/pt/` e `/en/`; manter Deployment Protection em "All Deployments" até a etapa publicacao (constitution §8)
 
 ## publicacao
 

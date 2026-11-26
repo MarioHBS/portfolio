@@ -16,6 +16,7 @@
 - **Call / action:** `node -v`; `cat .nvmrc`; `npm ci`; `npm run build`, na cópia limpa
 - **Expected:** v24.x; `24`; instalação sem erro; build com código 0 e `out/` gerado
 - **Obtained:** `node -v` = v24.22.3; `.nvmrc` = `24`; `engines.node` = `24.x`; cópia limpa (`git ls-files -co --exclude-standard`, sem `node_modules`, `.next`, `out`, `next-env.d.ts`): `npm ci` sem erro, `npm run build` código 0 com 7 páginas estáticas e `out/` gerado. Os avisos `install-scripts` (`@parcel/watcher`, `@swc/core`) ficaram sem aprovação, e nada falhou por isso.
+- **Reverified 2026-11-26 (fechamento):** `node -v` = v24.22.3 (fnm), `.nvmrc` = `24`, `engines.node` = `24.x`. O Node padrão da máquina é v25.2.0; só o `fnm use 24` dá o 24.
 - **Verdict:** pass
 
 ## Scenario 2 — Estática, lint e markdown (E-003, E-004, E-016)
@@ -47,13 +48,14 @@
 - **Executed:** 2026-11-25 / manual (`git check-ignore`, leitura do `ci.yml`)
 - **Call / action:** `git check-ignore -v ...`; revisão do `ci.yml`; push autorizado pelo dono e execução no GitHub
 - **Expected:** caminhos ignorados; mesmos passos de `verify`; CI verde
-- **Obtained:** Branch `main`; `git check-ignore -v` confirma `node_modules/`, `.next/`, `out/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo`, `.env*`, `.vercel/`, `next-env.d.ts`, `.sdd/kit-evaluation/` e `.sdd/.pre-fix-backup/`; nenhum arquivo de segredo em `git ls-files -co --exclude-standard`. `ci.yml` executa lint, lint:md, typecheck, test, build, test:build e e2e em Node 24 (`.nvmrc`), com `permissions: contents: read` e tags `@v7` (checkout 7.0.1, setup-node 7.1.0, upload-artifact 7.0.2). **CI no GitHub: pendente**, depende de remoto autorizado (E-020).
-- **Verdict:** partial: E-017 e E-019 passam; E-020 pendente
+- **Obtained:** Branch `main`; `git check-ignore -v` confirma `node_modules/`, `.next/`, `out/`, `test-results/`, `playwright-report/`, `*.tsbuildinfo`, `.env*`, `.vercel/`, `next-env.d.ts`, `.sdd/kit-evaluation/` e `.sdd/.pre-fix-backup/`; nenhum arquivo de segredo em `git ls-files -co --exclude-standard`. `ci.yml` executa lint, lint:md, typecheck, test, build, test:build e e2e em Node 24 (`.nvmrc`), com `permissions: contents: read` e tags `@v7` (checkout 7.0.1, setup-node 7.1.0, upload-artifact 7.0.2). **CI no GitHub: bloqueado.** Com autorização do dono, criei o repositório privado `MarioHBS/portfolio` (visibilidade conferida como PRIVATE antes do push), commitei (`a966efd`, `aa20933`, este com `workflow_dispatch` no CI) e enviei a `main`; nenhuma execução foi criada em ~8 min e `gh workflow run ci.yml` devolveu HTTP 422 "Actions has been disabled for this user". É restrição da conta do GitHub (E-020 aberta).
+- **Verdict:** partial: E-017 e E-019 passam; E-020 bloqueada (Actions desabilitado na conta)
 
 ## Scenario 6 — Verificação completa e preview (E-018, E-021)
 
 - **Executed:** 2026-11-25 / `npm run verify`
 - **Call / action:** `npm run verify`; abrir o preview da Vercel em `/pt/` e `/en/`
 - **Expected:** código 0 do começo ao fim; preview com tema e fontes corretos
-- **Obtained:** `npm run verify` termina com código 0 numa única execução, em Node 24.22.3, na cópia limpa e na pasta de trabalho (46 testes de unidade, 6 de build, 19 e2e). **Preview na Vercel: pendente**, depende de o dono ligar o projeto (E-021).
-- **Verdict:** partial: E-018 passa; E-021 pendente
+- **Obtained:** `npm run verify` termina com código 0 numa única execução, em Node 24.22.3, na cópia limpa e na pasta de trabalho (46 testes de unidade, 6 de build, 19 e2e). **Vercel (E-021):** a pedido do dono, a CLI criou o projeto `mariohbs-projects/portfolio` e fez o deploy a partir de uma cópia só com o código (sem `.sdd/`, `BRIEFING.md`, `discovery.*`; confirmado 404 em `/.sdd/constitution.md`, `/BRIEFING.md`, `/discovery.json`, `/package.json`). Esse primeiro deploy virou produção (`https://portfolio-steel-omega-94.vercel.app`, público); o endereço do deploy responde 302 (protegido). Chromium sobre o endereço de produção: `/` com `en-US` → `/en/`; troca de idioma em `/pt/projetos/` → `/en/projetos/`; `lang=en`; fontes Inter e Space Grotesk carregadas; fundo `rgb(10, 18, 32)` com sistema escuro; botão de tema vira "Tema · Claro"; `/xx/` → 404 com um `html`, `lang=pt-BR` e só o erro de console "Failed to load resource".
+- **Reverified 2026-11-26 (fechamento):** `npm run verify` em Node v24.22.3 e npm 11.19.1, exit 0 do começo ao fim: lint 0 avisos, lint:md 0 problemas, typecheck ok, 46 testes de unidade, 6 de build e 19 e2e passam (log local do executor, não versionado). Também passou em Git Bash com cwd `/p/...`.
+- **Verdict:** partial: E-018 passa; E-021 divergente (deploy de produção, sem ligação ao GitHub, Node 26.x no projeto da Vercel e sem confirmação visual do dono; ver `report.md` §7)

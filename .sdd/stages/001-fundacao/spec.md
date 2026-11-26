@@ -8,7 +8,7 @@
 - **Created:** 2026-11-25
 - **Locked-by-audit:** round 4 · 2026-11-25 · fixed 3/8 · dismissed 0
 - **Origin:** escopo-original
-- **Depends on:** nenhuma (primeira etapa) · **Enables:** 002 a 009
+- **Depends on:** nenhuma (primeira etapa) · **Enables:** todas as etapas da fila provisória (constitution §5)
 - **Touches:**
   - paths: `package.json`, `package-lock.json`, `.nvmrc`, `.gitignore`, `README.md`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.mts`, `vitest.build.config.mts`, `playwright.config.ts`, `.markdownlint-cli2.jsonc`, `.github/**`, `src/**`, `messages/**`, `public/**`, `tests/**`; gerados e ignorados pelo git: `next-env.d.ts`, `.next/**`, `out/**`, `test-results/**`, `playwright-report/**`, `tsconfig.tsbuildinfo`
   - sequences: nenhuma
@@ -26,11 +26,11 @@
 - **D-001:** Next.js (App Router), exportação estática (`output: "export"`), TypeScript estrito, Node 24 (`.nvmrc`). Aqui define o projeto inteiro.
 - **D-002:** `next-intl`, rotas `/pt` e `/en`, rótulos em `messages/pt-BR.json` e `messages/en.json` com as mesmas chaves (teste); pt-BR é o padrão; a raiz `/` redireciona no cliente, sem middleware, e os caminhos são os mesmos nos dois idiomas (`/pt/projetos/`, `/en/projetos/`), conforme o ADR-006 e o Amendment 1 dele, registrado na auditoria desta spec.
 - **D-004:** CSS Modules, com variáveis CSS (custom properties) para os tokens de tema. Sem styled-components, sem Tailwind.
-- **D-005:** Vercel (deploy por push na branch principal, preview por branch). Os cabeçalhos de segurança em `vercel.json` ficam para a etapa 007.
+- **D-005:** Vercel (deploy por push na branch principal, preview por branch). Os cabeçalhos de segurança em `vercel.json` ficam para a etapa seo-a11y-desempenho.
 - **D-006:** tema segue o sistema na primeira visita, com botão para alternar entre claro, escuro e sistema, escolha lembrada, sem flash de tema errado e contraste AA nos dois temas.
 - **D-007 / ADR-005:** direção C (Faixa azul): paletas, Space Grotesk nos títulos e Inter no texto, autohospedadas no build (`next/font`), sem requisição ao Google Fonts em tempo de execução; botões em pílula, cantos de 12 px.
-- **D-009:** repositório privado até a etapa 008. Esta etapa cria o repositório local e, com autorização do dono, o remoto privado.
-- **D-010:** Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), ESLint, TypeScript estrito, markdownlint. Lighthouse no CI **não** entra aqui: fica na etapa 007.
+- **D-009:** repositório privado até a etapa publicacao. Esta etapa cria o repositório local e, com autorização do dono, o remoto privado.
+- **D-010:** Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), ESLint, TypeScript estrito, markdownlint. Lighthouse no CI **não** entra aqui: fica na etapa seo-a11y-desempenho.
 - **D-011:** MVP sóbrio e estático; sem backend, sem scripts nem fontes de terceiros, sem cookies de rastreio.
 
 **What already exists:**
@@ -41,7 +41,7 @@
 **Logical links:**
 
 - Consumes from other stages: nada.
-- Delivers to future stages: estrutura de rotas `/[locale]/...`; catálogos `messages/`; tokens e fontes (`src/styles/tokens.css`, `--font-display`, `--font-body`); componentes `Header`, `LanguageSwitcher`, `ThemeToggle`; helpers `src/i18n/*`; scripts `npm run verify`; CI; deploy de preview. A etapa 003 constrói as páginas reais sobre isso; a 004 substitui o placeholder `/[locale]/projetos/`; a 007 acrescenta cabeçalhos, Lighthouse CI e SEO.
+- Delivers to future stages: estrutura de rotas `/[locale]/...`; catálogos `messages/`; tokens e fontes (`src/styles/tokens.css`, `--font-display`, `--font-body`); componentes `Header`, `LanguageSwitcher`, `ThemeToggle`; helpers `src/i18n/*`; scripts `npm run verify`; CI; deploy de preview. A etapa paginas-base constrói as páginas reais sobre isso; a etapa projetos substitui o placeholder `/[locale]/projetos/`; a etapa seo-a11y-desempenho acrescenta cabeçalhos, Lighthouse CI e SEO.
 
 ---
 
@@ -71,10 +71,10 @@ with its own `Origin` — never a silent expansion.
 
 **Explicitly out of scope (do not do in this stage):**
 
-- Conteúdo real de Início, Sobre e Contato, Ficha resumida, página 404 definitiva, rodapé e navegação completa (etapa 003).
-- Modelo de conteúdo `content/`, MDX, lista e estudo de caso de projetos (etapas 002 e 004).
-- Cabeçalhos de segurança (`vercel.json`), CSP, Lighthouse CI, Open Graph, `canonical`/`hreflang`, `sitemap.xml`, `robots.txt` (etapa 007).
-- PDFs do currículo (etapa 006); domínio próprio (etapa 008).
+- Conteúdo real de Início, Sobre e Contato, Ficha resumida, página 404 definitiva, rodapé e navegação completa (etapa paginas-base).
+- Modelo de conteúdo `content/`, MDX, lista e estudo de caso de projetos (etapas modelo-de-conteudo e projetos).
+- Cabeçalhos de segurança (`vercel.json`), CSP, Lighthouse CI, Open Graph, `canonical`/`hreflang`, `sitemap.xml`, `robots.txt` (etapa seo-a11y-desempenho).
+- PDFs do currículo (etapa curriculo-e-github); domínio próprio (etapa publicacao).
 - Métrica de acesso, formulário de contato e qualquer script de terceiros.
 
 ---
@@ -86,7 +86,7 @@ with its own `Origin` — never a silent expansion.
 > **Verificado no protótipo:**
 >
 > - O build exporta `out/pt/index.html`, `out/en/index.html`, `out/index.html`, `out/404.html` e `out/theme-init.js`; `next/font/google` (Inter e Space Grotesk com `variable`) gera `.woff2` em `out/_next/static/media`, sem referência a `googleapis` ou `gstatic` no HTML e no CSS; `<script src="/theme-init.js">` sai síncrono no `<head>`; `serve out` responde 200 em `/pt/`, `/pt` e `/en/` e 404 em `/xx/`.
-> - Cada página exportada traz 3 `<script>` inline do Next com conteúdo diferente por página: CSP com hash não é viável (vai para a etapa 007, ver §6).
+> - Cada página exportada traz 3 `<script>` inline do Next com conteúdo diferente por página: CSP com hash não é viável (vai para a etapa seo-a11y-desempenho, ver §6).
 > - No Chromium: `/` com `en-US` termina em `/en/`; com a escolha de tema salva oposta ao sistema e todo o JavaScript abortado, o fundo já sai correto (sem flash); `Tab` foca o primeiro link e, com `tabIndex={-1}` no `main`, `Enter` leva o foco a `main#conteudo` (sem o `tabIndex` o foco fica no `body`); o `404.html` completo (com `<script src="/theme-init.js">` no `<head>` do `<html>` aninhado, `global.css`, os dois JSON importados, `next/link` com `prefetch={false}` e `LANGUAGE_NAMES`) carrega com um único `<html lang="pt-BR">` no DOM, sem `pageerror`, aplica o tema salvo (`data-theme="dark"` e fundo `rgb(10, 18, 32)`, mesmo com sistema claro) e só registra no console o 404 do próprio documento.
 > - `eslint . --max-warnings 0` com `core-web-vitals` falhou em três pontos, todos resolvidos na spec: `no-sync-scripts` no `<script src="/theme-init.js">` (usar `eslint-disable-next-line` com justificativa), `no-html-link-for-pages` em `<a href="/pt/">` (usar `next/link`) e aviso `no-unused-vars` em `catch (e)` no `theme-init.js` (usar `catch {}`). O padrão `useSyncExternalStore` no `ThemeToggle` passou sem erro, e a regra `react/jsx-no-literals` (texto literal em JSX) funciona e acusa texto fixo.
 > - `tsc --noEmit` passou numa cópia sem `next-env.d.ts` e sem `.next`, mas só porque `next.config.ts` (e o layout) importam tipos de `"next"` e o `include` traz `**/*.ts`; num teste, `ThemeToggle.tsx` com `next/link`, `next-intl/navigation` e `next-intl/routing` e sem nenhum `import ... from "next"` deu TS2307 em `*.module.css`; por segurança o script `typecheck` roda `next typegen` antes (gera `next-env.d.ts` e os tipos de rota).
@@ -172,7 +172,7 @@ const nextConfig: NextConfig = { output: "export", trailingSlash: true };
 export default withNextIntl(nextConfig);
 ```
 
-`trailingSlash: true` faz as URLs terminarem em barra (`/pt/`) e cada rota virar `pasta/index.html`, que funciona em qualquer hospedagem estática. A etapa 007 deve gerar `canonical` e `hreflang` já com a barra final.
+`trailingSlash: true` faz as URLs terminarem em barra (`/pt/`) e cada rota virar `pasta/index.html`, que funciona em qualquer hospedagem estática. A etapa seo-a11y-desempenho deve gerar `canonical` e `hreflang` já com a barra final.
 
 `tsconfig.json` (igual ao do Hub): `strict`, `target ES2022`, `moduleResolution bundler`, `jsx react-jsx`, alias `@/*` para `./src/*`, `include` literal `["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", ".next/dev/types/**/*.ts"]` (com o `next-env.d.ts` e o `next.config.ts` importando tipos de `next`, os `*.module.css` são reconhecidos; por isso `typecheck` roda `next typegen` antes).
 
@@ -335,11 +335,11 @@ See evals.md.
 - **Node:** a máquina tem Node 25.2.0 e o `fnm` só lista `system`. O executor instala e usa o Node 24 (`fnm install 24` e `fnm use`) antes de `npm ci`. **Não há plano B no Node 25:** o Vitest 5.1.2 não o aceita (`engines`), e a D-001 manda Node 24. Se o Node 24 não puder ser instalado, parar e avisar o dono.
 - **Cópia limpa:** `npm run verify` (E-002, E-018) é provado numa cópia sem artefatos gerados: copiar para um diretório temporário a saída de `git ls-files -co --exclude-standard` (sem `node_modules`, `.next`, `out`, `next-env.d.ts`), rodar `npm ci` e `npm run verify` lá. Só rodar na pasta de trabalho pode esconder dependência de arquivo gerado.
 - **Prefetch no 404:** o `next/link` pede `__next.*.txt` que o `serve` não encontra (404 no console, sem efeito na navegação). Não testar "console sem erros" de forma genérica; os testes filtram esse caso (spec §4.9). Os links da raiz e do `not-found` já usam `prefetch={false}`; o filtro do teste cobre o caso residual. Na Vercel o comportamento não foi medido: registrar se aparecer.
-- **CSP:** o export estático gera scripts inline diferentes por página; hash não serve. A etapa 007 decide entre `script-src 'self' 'unsafe-inline'` (com as demais diretivas rígidas) e um passo de build que gere hashes por rota. Por isso `theme-init.js` é um arquivo próprio.
+- **CSP:** o export estático gera scripts inline diferentes por página; hash não serve. A etapa seo-a11y-desempenho decide entre `script-src 'self' 'unsafe-inline'` (com as demais diretivas rígidas) e um passo de build que gere hashes por rota. Por isso `theme-init.js` é um arquivo próprio.
 - **Hidratação:** `data-theme` é alterado antes do React hidratar; por isso `<html suppressHydrationWarning>`. O rótulo do `ThemeToggle` só reflete o estado depois de montar.
 - **`next/font/google` precisa de rede no build.** Sem rede o build falha ou usa fonte de fallback; registrar se ocorrer. O Vercel e o GitHub Actions têm rede.
 - **npm `allowScripts`:** não aprovar scripts de instalação; se o build exigir algum, registrar qual e por quê.
-- **Placeholders:** `/[locale]/projetos/` e o texto de Início são provisórios e serão substituídos nas etapas 003 e 004; não investir em acabamento.
+- **Placeholders:** `/[locale]/projetos/` e o texto de Início são provisórios e serão substituídos nas etapas paginas-base e projetos; não investir em acabamento.
 - **Segredos:** nenhum arquivo `.env` ou chave é criado; não copiar nada do Hub além de configuração pública.
 - **Ações externas:** criar o repositório remoto (privado, conta `MarioHBS`), fazer push e ligar a Vercel dependem do dono. O executor só faz com autorização explícita na hora, e não faz commit sem pedido.
 

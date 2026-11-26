@@ -11,3 +11,6 @@ next-env.d.ts
 # Evidência local do kit SDD e backup de correções
 /.sdd/kit-evaluation/
 /.sdd/.pre-fix-backup/
+
+# Estado local da sessão do kit (muda a cada sync/resume)
+/.sdd/.session.json
