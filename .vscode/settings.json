@@ -1,0 +1,26 @@
+{
+  "workbench.colorTheme": "Visual Studio Dark",
+  "window.zoomLevel": -1,
+
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.fontSize": 12,
+  "chat.fontSize": 12,
+
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/out": true,
+    "**/build": true
+  },
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/out/**": true,
+    "**/build/**": true
+  },
+}
