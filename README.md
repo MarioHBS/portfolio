@@ -6,12 +6,14 @@ O projeto segue Spec-Driven Development: a especificação e as decisões ficam 
 
 ## Como rodar
 
-Requer Node 24 (`.nvmrc`).
+Requer Node 24 (`.nvmrc`). O Node padrão da máquina pode ser outro (hoje o 25); com o fnm, rode `fnm use 24` antes e confira com `node -v`.
 
 ```text
 npm ci
 npm run dev
 ```
+
+Rode os testes sempre pelos scripts do `package.json` (`npm test`, `npm run test:build`, `npm run test:e2e`, `npm run verify`), e não chamando o Vitest por um caminho absoluto, `--root` ou extensão do editor.
 
 Para a verificação completa (lint, tipos, testes, build e e2e):
 
