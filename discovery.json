@@ -70,14 +70,14 @@
     {
       "decision": "Contato",
       "choice": "Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio",
-      "rationale": "Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve Q-004.",
+      "rationale": "Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve Q-004 do briefing.",
       "locked_on": "2026-11-25",
       "adr": false
     },
     {
       "decision": "Visibilidade do repositório",
       "choice": "Repositório privado até a etapa 008 (Publicação); só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos",
-      "rationale": "Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve Q-009.",
+      "rationale": "Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve Q-009 do briefing.",
       "locked_on": "2026-11-25",
       "adr": false
     },
@@ -98,12 +98,12 @@
   ],
   "open_questions": [
     {"question": "Pós-MVP: qual será o conjunto de recursos dinâmicos da vitrine (animações de entrada, interações, demonstrações vivas dos projetos)? Fica para a etapa vitrine-dinamica, depois do MVP, e precisa respeitar prefers-reduced-motion, Lighthouse ≥ 90 e WCAG AA.", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-001: Domínio próprio (ex.: nome.dev) ou o subdomínio da Vercel?", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-003: Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?)", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-005: Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado.", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-006: Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro.", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-007: Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo?", "blocks_gate": "no", "status": "open"},
-    {"question": "Q-008: Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló?", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-001 do briefing: Domínio próprio (ex.: nome.dev) ou o subdomínio da Vercel?", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-003 do briefing: Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?)", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-005 do briefing: Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado.", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-006 do briefing: Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro.", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-007 do briefing: Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo?", "blocks_gate": "no", "status": "open"},
+    {"question": "Q-008 do briefing: Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló?", "blocks_gate": "no", "status": "open"},
     {"question": "Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página?", "blocks_gate": "no", "status": "open"}
   ],
   "backlog": [],
@@ -141,7 +141,7 @@
       "title": "Páginas base",
       "origin": "escopo-original",
       "footprints": ["src/app/**", "src/components/**", "messages/**", "content/site/**", "tests/e2e/**"],
-      "context": "Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-007 (versão conservadora) precisa estar resolvida antes do texto de Sobre.",
+      "context": "Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-007 do briefing (versão conservadora) precisa estar resolvida antes do texto de Sobre.",
       "tasks": [
         "Construir o layout, a navegação e o rodapé, com seletor de idioma e de tema",
         "Construir Início (nome, título, posicionamento, 3 destaques, botões de currículo/GitHub/LinkedIn, disponibilidade)",
@@ -169,7 +169,7 @@
       "title": "Conteúdo dos destaques",
       "origin": "escopo-original",
       "footprints": ["content/projects/**", "public/projects/**"],
-      "context": "Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-005), das datas (Q-006) e das demonstrações ao vivo (Q-008).",
+      "context": "Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-005), das datas (Q-006) e das demonstrações ao vivo (Q-008), todos com a numeração do briefing.",
       "tasks": [
         "Obter ou confirmar a autorização dos clientes dos projetos exibidos (Biló e demais)",
         "Escrever o estudo de caso de cada um dos 5 destaques em pt-BR e en, com decisões técnicas e alternativas descartadas",

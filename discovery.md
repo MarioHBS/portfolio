@@ -49,11 +49,11 @@ Os booleanos também estão em `discovery.json > features`; os flags `--docs` e 
 | i18n | `next-intl`, rotas `/pt` e `/en`, mesmas chaves nos dois catálogos (teste) | não |
 | Conteúdo | MDX/JSON em `content/`, um arquivo por projeto e idioma | sim (alternativa: CMS) |
 | Contato | só `mailto` ofuscado + GitHub + LinkedIn, sem formulário (Q-004) | não |
-| Repositório | privado até a etapa 008 (Q-009) | não |
+| Repositório | privado até a etapa publicacao (Q-009 do briefing) | não |
 | Testes e qualidade | Vitest, Playwright, Lighthouse no CI, ESLint, markdownlint | não |
-| Fronteira do MVP | MVP sóbrio, sem login, backend, blog, analytics invasivo, formulário nem área privada; a vitrine dinâmica é pós-MVP (etapa 009) | não |
+| Fronteira do MVP | MVP sóbrio, sem login, backend, blog, analytics invasivo, formulário nem área privada; a vitrine dinâmica é pós-MVP (etapa vitrine-dinamica) | não |
 
-Q-002, Q-004 e Q-009 estão resolvidas por estas decisões.
+Q-002, Q-004 e Q-009 (numeração do briefing) estão resolvidas por estas decisões.
 
 ## 4. Direção visual (travada: C · Faixa azul)
 
@@ -71,7 +71,7 @@ Valores travados, para a etapa 001 criar os tokens:
 | Faixa do topo | `#1F3A5F` | `#16294A` |
 | Linha | `#D5DCE6` | `#223049` |
 
-Space Grotesk nos títulos, Inter no texto, botões em pílula, cantos de 12 px. A Ficha traz Foco, Stack, Mobile, Método, Local e Vaga; o conteúdo final dela é decidido na etapa 003.
+Space Grotesk nos títulos, Inter no texto, botões em pílula, cantos de 12 px. A Ficha traz Foco, Stack, Mobile, Método, Local e Vaga; o conteúdo final dela é decidido na etapa paginas-base.
 
 | Direção | Ideia | Tipografia |
 |---|---|---|
@@ -87,20 +87,22 @@ As capturas são espaços reservados, e os três destaques do protótipo são K 
 
 **Não bloqueiam o gate (bloqueiam etapas específicas):**
 
+> Nota: os IDs abaixo seguem o `BRIEFING.md`. Os IDs canônicos estão em `.sdd/constitution.md` §4, que traz a tabela de correspondência (briefing Q-001 → Q-002, Q-005 → Q-004, Q-006 → Q-005, Q-007 → Q-006, Q-008 → Q-007; Q-003 não muda). Os números de etapa (003, 005, 007, 008, 009) também são os do plano original; valem os slugs da constitution §5.
+
 | Questão | Bloqueia |
 |---|---|
-| Q-001 Domínio próprio ou subdomínio da Vercel | 008 |
-| Q-003 Projetos de cliente autorizados (Biló? App 60+?) | 005 |
-| Q-005 Entram os trabalhos de ML/dados? | 005 |
-| Q-006 Anos de PIBIC, App 60+ e vínculo com a Smart Mobile Pro | 005 |
-| Q-007 Versão conservadora (sem destaque a IA/`sddkit`) ou só no currículo | 003 |
-| Q-008 Demonstrações ao vivo (APK, site no ar) | 005 |
-| Métrica de acesso: nenhuma ou sem cookies declarada | 007 |
-| Quais recursos dinâmicos a vitrine pós-MVP vai demonstrar | 009 |
+| Q-001 Domínio próprio ou subdomínio da Vercel | publicacao |
+| Q-003 Projetos de cliente autorizados (Biló? App 60+?) | conteudo-destaques |
+| Q-005 Entram os trabalhos de ML/dados? | conteudo-destaques |
+| Q-006 Anos de PIBIC, App 60+ e vínculo com a Smart Mobile Pro | conteudo-destaques |
+| Q-007 Versão conservadora (sem destaque a IA/`sddkit`) ou só no currículo | paginas-base |
+| Q-008 Demonstrações ao vivo (APK, site no ar) | conteudo-destaques |
+| Métrica de acesso: nenhuma ou sem cookies declarada | seo-a11y-desempenho |
+| Quais recursos dinâmicos a vitrine pós-MVP vai demonstrar | vitrine-dinamica |
 
 ## 6. Ordem das etapas
 
-| # | Slug | Resultado |
+| Ordem no plano original | Slug | Resultado |
 |---|---|---|
 | 001 (ativa) | `fundacao` | Next.js estático, TS, i18n, tema, CI, deploy de preview |
 | 002 | `modelo-de-conteudo` | Esquema dos arquivos e validação de chaves iguais |
@@ -112,17 +114,17 @@ As capturas são espaços reservados, e os três destaques do protótipo são K 
 | 008 | `publicacao` | Checklist de segurança, domínio, produção |
 | 009 (pós-MVP) | `vitrine-dinamica` | Visual mais chamativo, em que o próprio site demonstra os recursos dinâmicos de desenvolvimento web do dono |
 
-As etapas 001 a 008 têm origem `escopo-original`; a 009 tem `mudanca-do-cliente`, porque nasceu de um pedido do dono depois do briefing. Mudei os slugs para kebab-case e mantive a ordem sugerida no briefing.
+As etapas de 001 a publicacao têm origem `escopo-original`; a vitrine-dinamica tem `mudanca-do-cliente`, porque nasceu de um pedido do dono depois do briefing. Mudei os slugs para kebab-case e mantive a ordem sugerida no briefing.
 
-**Sobre a 009:** o briefing pede visual sóbrio, sem carrossel nem animação decorativa, e o MVP segue assim. A 009 é a exceção planejada: começa com um protótipo e uma nova decisão de design (com ADR), e mantém Lighthouse ≥ 90, WCAG AA, `prefers-reduced-motion` e nenhum script de terceiros.
+**Sobre a vitrine-dinamica:** o briefing pede visual sóbrio, sem carrossel nem animação decorativa, e o MVP segue assim. A vitrine-dinamica é a exceção planejada: começa com um protótipo e uma nova decisão de design (com ADR), e mantém Lighthouse ≥ 90, WCAG AA, `prefers-reduced-motion` e nenhum script de terceiros.
 
 ## 7. Riscos
 
-1. **Etapa 005 depende de terceiros.** Autorização de clientes (Q-003) e dados fictícios nas capturas podem atrasar tudo. Sugestão: pedir as autorizações agora, em paralelo às etapas 001 a 004.
-2. **Vazamento em capturas e histórico.** Mitigado por repositório privado até a 008 e pela checklist da seção 10.
-3. **Lighthouse ≥ 90 no celular** com Next.js: exige disciplina com JS no cliente e imagens. Avaliado na 001 (CI) e fechado na 007. Se não fechar, Astro volta a ser opção via nova decisão.
+1. **A etapa conteudo-destaques depende de terceiros.** Autorização de clientes (Q-003) e dados fictícios nas capturas podem atrasar tudo. Sugestão: pedir as autorizações agora, em paralelo às quatro primeiras etapas (fundacao, modelo-de-conteudo, paginas-base e projetos).
+2. **Vazamento em capturas e histórico.** Mitigado por repositório privado até a publicacao e pela checklist da seção 10.
+3. **Lighthouse ≥ 90 no celular** com Next.js: exige disciplina com JS no cliente e imagens. Avaliado na 001 (CI) e fechado na etapa seo-a11y-desempenho. Se não fechar, Astro volta a ser opção via nova decisão.
 4. **Conteúdo sem data confirmada** fica de fora (regra de curadoria), o que pode esvaziar a seção de secundários.
-5. **Tratamento de IA no texto de Sobre** (Q-007) tem que ser resolvido antes da 003.
+5. **Tratamento de IA no texto de Sobre** (Q-007 do briefing; Q-006 na constitution) tem que ser resolvido antes da etapa paginas-base.
 
 ## 8. Referências externas
 
