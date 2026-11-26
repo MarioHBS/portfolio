@@ -24,24 +24,6 @@
   text-decoration: none;
 }
 
-.nav {
-  display: flex;
-  gap: var(--space-4);
-}
-
-.link {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--ink);
-  font-size: var(--text-sm);
-  text-decoration: none;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
 .controls {
   display: flex;
   flex-wrap: wrap;

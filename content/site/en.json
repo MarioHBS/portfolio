@@ -4,18 +4,49 @@
     "title": "Full-Stack / Backend Developer",
     "positioning": "Junior Full-Stack / Backend developer with TypeScript and PostgreSQL, and mobile (Flutter/Android) as a second axis.",
     "availability": "Remote, São Luís (MA), open to junior roles.",
-    "facts": []
+    "facts": [
+      {
+        "label": "Focus",
+        "value": "Full-Stack and Backend"
+      },
+      {
+        "label": "Stack",
+        "value": "TypeScript and PostgreSQL"
+      },
+      {
+        "label": "Mobile",
+        "value": "Flutter and Android"
+      },
+      {
+        "label": "Method",
+        "value": "SDD, ADRs and tests"
+      },
+      {
+        "label": "Location",
+        "value": "São Luís (MA), remote"
+      },
+      {
+        "label": "Role",
+        "value": "Junior developer"
+      }
+    ]
   },
   "about": {
     "summary": "Junior Full-Stack / Backend developer with a Computer Science degree from UFMA (2018).",
     "timeline": [],
     "method": {
-      "text": "I work with specifications (SDD), decision records (ADR) and tests."
+      "text": "I work with specifications (SDD), decision records (ADR) and tests.",
+      "aiStatement": "I use AI assistants in development: the specification and decision records are mine, the AI implements in small steps, and the review and tests are mine too."
     },
     "stack": []
   },
   "contact": {
     "availability": "Remote (Brazil or abroad) and on-site in São Luís (MA); open to junior developer roles.",
-    "github": "https://github.com/MarioHBS"
+    "github": "https://github.com/MarioHBS",
+    "linkedin": "https://www.linkedin.com/in/m%C3%A1rio-henrique-braga-79993927/",
+    "email": {
+      "user": "developer.mario.santos",
+      "domain": "gmail.com"
+    }
   }
 }

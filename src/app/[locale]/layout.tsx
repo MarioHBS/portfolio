@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
 import { HTML_LANG, routing } from "@/i18n/routing";
 import "@/styles/global.css";
@@ -29,7 +30,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { title: t("title") };
+  const common = await getTranslations({ locale, namespace: "Common" });
+  return { title: { default: t("title"), template: `%s · ${common("siteName")}` } };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -57,6 +59,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <main id="conteudo" tabIndex={-1}>
             {children}
           </main>
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
