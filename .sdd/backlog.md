@@ -5,7 +5,7 @@
 ## paginas-base
 
 **Origin.** escopo-original
-**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-006 (versão conservadora) precisa estar resolvida antes do texto de Sobre.
+**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A Q-006 está resolvida pela D-012 (ADR-007): o site não é conservador por padrão e a variável de ambiente `SITE_CONSERVATIVE_MODE=true` (Vercel, lida no build) liga o modo conservador, que omite a frase sobre IA (`about.method.aiStatement`) e o destaque do sddkit.
 **Footprints.** src/app/**, src/components/**, messages/**, content/site/**, tests/e2e/**
 
 **Tasks.**
@@ -13,6 +13,7 @@
 - [ ] Construir o layout, a navegação e o rodapé, com seletor de idioma e de tema
 - [ ] Construir Início (nome, título, posicionamento, 3 destaques, botões de currículo/GitHub/LinkedIn, disponibilidade)
 - [ ] Construir Sobre (resumo, linha do tempo, método SDD/ADR com a frase sobre IA, stack por força de evidência)
+- [ ] Implementar o modo conservador da D-012: ler `SITE_CONSERVATIVE_MODE` no build (sem `NEXT_PUBLIC_`), definir o mecanismo que marca o que é omitido (frase sobre IA e destaque do sddkit), criar `.env.example`, e testar os dois builds. Definir a variável na Vercel é ação externa do dono (constitution §8)
 - [ ] Construir Contato com e-mail ofuscado e links, e a página 404 amigável (RF-08)
 - [ ] Testar a navegação nos dois idiomas com Playwright
 

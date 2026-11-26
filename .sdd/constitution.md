@@ -120,6 +120,7 @@
 | D-009 | Visibilidade do repositório | Repositório privado até a etapa publicacao; só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
 | D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação bilíngue, Lighthouse ≥ 90). | 2026-11-25 |  |
 | D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
+| D-012 | Modo conservador do site | Padrão: não conservador (frase sobre IA na página Sobre e sddkit em destaque). A variável de ambiente `SITE_CONSERVATIVE_MODE=true`, definida na Vercel e lida no build, omite a frase sobre IA e o destaque do sddkit; mudar exige redeploy (detalhe no ADR-007) | O dono quer poder ligar e desligar a versão conservadora sem mexer no código, mantendo o site estático; resolve a Q-006. | 2026-11-26 | [ADR-007](decisions/ADR-007-modo-conservador-do-site-por-variavel-de-ambiente-site-conse.md) |
 
 ---
 
@@ -138,7 +139,7 @@
 | Q-003 | (bloqueia a etapa conteudo-destaques) Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?) | no | open |
 | Q-004 | (bloqueia a etapa conteudo-destaques) Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado. | no | open |
 | Q-005 | (bloqueia a etapa conteudo-destaques) Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro. | no | open |
-| Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | open |
+| Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | resolved (D-012) |
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | open |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
 
