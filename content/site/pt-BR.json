@@ -1,0 +1,21 @@
+{
+  "home": {
+    "name": "Mário Henrique Braga Santos",
+    "title": "Desenvolvedor Full-Stack / Backend",
+    "positioning": "Desenvolvedor Full-Stack / Backend júnior com TypeScript e PostgreSQL e mobile (Flutter/Android) como segundo eixo.",
+    "availability": "Remoto, São Luís (MA), aberto a vagas júnior.",
+    "facts": []
+  },
+  "about": {
+    "summary": "Desenvolvedor Full-Stack / Backend júnior, formado em Ciência da Computação pela UFMA em 2018.",
+    "timeline": [],
+    "method": {
+      "text": "Trabalho com especificação (SDD), registros de decisão (ADR) e testes."
+    },
+    "stack": []
+  },
+  "contact": {
+    "availability": "Remoto (Brasil ou exterior) e presencial em São Luís (MA); aberto a vagas de desenvolvedor júnior.",
+    "github": "https://github.com/MarioHBS"
+  }
+}
