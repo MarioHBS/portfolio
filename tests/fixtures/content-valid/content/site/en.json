@@ -4,21 +4,59 @@
     "title": "Full-Stack / Backend Developer",
     "positioning": "Junior Full-Stack / Backend developer with TypeScript and PostgreSQL, and mobile (Flutter/Android) as a second axis.",
     "availability": "Remote, São Luís (MA), open to junior roles.",
-    "facts": [{ "label": "Focus", "value": "Backend and data" }]
+    "facts": [
+      {
+        "label": "Focus",
+        "value": "Backend and data"
+      }
+    ]
   },
   "about": {
     "summary": "Junior Full-Stack / Backend developer with a Computer Science degree from UFMA (2018).",
-    "timeline": [{ "period": "2024", "title": "Example milestone", "description": "Example description." }],
+    "timeline": [
+      {
+        "period": "2024",
+        "title": "Example milestone",
+        "description": "Example description."
+      }
+    ],
     "method": {
       "text": "I work with specifications (SDD), decision records (ADR) and tests.",
       "aiStatement": "Example sentence about the use of AI."
     },
-    "stack": [{ "area": "web", "items": [{ "name": "TypeScript", "evidence": ["exemplo-destaque"] }] }]
+    "stack": [
+      {
+        "area": "web",
+        "items": [
+          {
+            "name": "TypeScript",
+            "evidence": [
+              "exemplo-destaque"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "dados-ia",
+        "items": [
+          {
+            "name": "Python",
+            "evidence": [
+              "exemplo-ia",
+              "exemplo-secundario"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "contact": {
     "availability": "Remote (Brazil or abroad) and on-site in São Luís (MA); open to junior developer roles.",
     "github": "https://github.com/MarioHBS",
     "linkedin": "https://example.com/linkedin",
-    "email": { "user": "nome", "domain": "example.com" }
+    "email": {
+      "user": "nome",
+      "domain": "example.com"
+    }
   }
 }

@@ -24,7 +24,7 @@ function errorFields(schema: typeof projectFrontmatterSchema | typeof siteSchema
 
 describe("projectFrontmatterSchema", () => {
   it("aceita o front matter dos dois projetos da fixture, nos dois idiomas", () => {
-    for (const slug of ["exemplo-destaque", "exemplo-secundario"]) {
+    for (const slug of ["exemplo-destaque", "exemplo-ia", "exemplo-secundario"]) {
       for (const file of ["pt-BR.mdx", "en.mdx"]) {
         expect(errorFields(projectFrontmatterSchema, fixtureFrontmatter(slug, file)), `${slug}/${file}`).toEqual([]);
       }
@@ -50,6 +50,7 @@ describe("projectFrontmatterSchema", () => {
     ["order 0", (fm) => (fm.order = 0), "order"],
     ["stack vazia", (fm) => (fm.stack = []), "stack"],
     ["alt vazio", (fm) => (fm.screenshots[0].alt = ""), "screenshots.0.alt"],
+    ["hideWhenConservative que não é booleano", (fm) => (fm.hideWhenConservative = "sim"), "hideWhenConservative"],
     ["width negativo", (fm) => (fm.screenshots[0].width = -1), "screenshots.0.width"],
   ];
 
@@ -83,6 +84,9 @@ describe("siteSchema", () => {
     ["chave desconhecida em contact", (site) => (site.contact.telefone = "1"), "contact.telefone"],
     ["chave desconhecida em item de timeline", (site) => (site.about.timeline[0].ano = 1), "about.timeline.0.ano"],
     ["email sem domain", (site) => delete site.contact.email.domain, "contact.email.domain"],
+    ["email com user fora do formato", (site) => (site.contact.email.user = "nome com espaço"), "contact.email.user"],
+    ["email com domain sem TLD", (site) => (site.contact.email.domain = "localhost"), "contact.email.domain"],
+    ["email com acento", (site) => (site.contact.email.user = "nomé"), "contact.email.user"],
     ["área fora do enum em stack", (site) => (site.about.stack[0].area = "games"), "about.stack.0.area"],
     ["evidence que não é slug", (site) => (site.about.stack[0].items[0].evidence = ["Nao Slug"]), "about.stack.0.items.0.evidence.0"],
   ];

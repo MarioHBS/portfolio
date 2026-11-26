@@ -19,7 +19,7 @@ export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const SCREENSHOT_SRC_PATTERN = /^\/projects\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|avif|svg)$/;
 
 /** Campos do front matter que não mudam de idioma e por isso precisam ser iguais nos dois arquivos. */
-export const PROJECT_INVARIANT_KEYS = ["areas", "type", "featured", "order", "period", "stack", "links"] as const;
+export const PROJECT_INVARIANT_KEYS = ["areas", "type", "featured", "order", "period", "stack", "links", "hideWhenConservative"] as const;
 
 const text = (max?: number) => {
   const base = z.string().trim().min(1);
@@ -65,6 +65,8 @@ export const projectFrontmatterSchema = z
       store: httpsUrl.optional(),
     }),
     screenshots: z.array(screenshotSchema),
+    /** Omitido do site no modo conservador (D-012): marca o sddkit e o que destaca IA. */
+    hideWhenConservative: z.boolean().optional(),
   })
   .refine((project) => !project.featured || project.screenshots.length >= 1, {
     message: "um destaque (featured: true) precisa de ao menos uma captura",
@@ -107,7 +109,12 @@ export const siteSchema = z.strictObject({
     availability: text(),
     github: httpsUrl,
     linkedin: httpsUrl.optional(),
-    email: z.strictObject({ user: text(), domain: text() }).optional(),
+    email: z
+      .strictObject({
+        user: z.string().regex(/^[A-Za-z0-9._%+-]+$/),
+        domain: z.string().regex(/^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/),
+      })
+      .optional(),
   }),
 });
 
