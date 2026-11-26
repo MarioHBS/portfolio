@@ -19,7 +19,8 @@
 | Stage | Slug               | Status  | Depends on | Delivers |
 |-------|--------------------|---------|------------|----------|
 | 001   | fundacao           | done    | —          | Next.js estático com TypeScript estrito, i18n pt/en, tema claro/escuro, `npm run verify` e workflow de CI (sem execução: conta do GitHub) |
-| 002   | modelo-de-conteudo | pending | —          | Esquema dos arquivos de `content/` e teste de chaves iguais nos dois idiomas |
+| 002   | modelo-de-conteudo | done    | —          | Esquema dos arquivos de `content/` (projetos e site), carregamento tipado por idioma e `checkContent` (mesmos projetos e campos nos dois idiomas) |
+| 003   | paginas-base       | pending | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 antes do texto de Sobre. See backlog.md#paginas-base |
 
 ---
 
@@ -30,7 +31,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| paginas-base        | pending | —          | Início, Sobre, Contato, 404, navegação e rodapé. Q-006 antes do texto de Sobre. See backlog.md#paginas-base |
 | projetos            | pending | —          | Lista com filtros e estudo de caso. See backlog.md#projetos |
 | conteudo-destaques  | pending | —          | 5 estudos de caso. Q-003, Q-004, Q-005, Q-007. See backlog.md#conteudo-destaques |
 | curriculo-e-github  | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
@@ -44,7 +44,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 1    | 0           | 8       | 9     |
+| 2    | 0           | 7       | 9     |
 
 **Last updated:** 2026-11-26 (regenerated from section 5).
 

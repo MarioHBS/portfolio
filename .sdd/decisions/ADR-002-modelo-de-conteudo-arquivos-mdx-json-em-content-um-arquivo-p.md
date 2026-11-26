@@ -1,12 +1,12 @@
 ---
 id: ADR-002
-status: aceita
+status: implementada
 date: 2026-11-25
 stage:
 decision: D-003
 supersedes: []
 superseded_by: []
-implemented_in:
+implemented_in: 002-modelo-de-conteudo
 reconstructed: false
 source: discovery.json
 ---
@@ -45,3 +45,13 @@ Preenche a seção `Consequences`, que ficou com o texto do modelo na criação 
 - Fica mais difícil: cada projeto são dois arquivos que precisam ficar em paridade (campos obrigatórios, seções, idioma), e só um teste garante isso; MDX com exportação estática e i18n exige escolher a biblioteca de leitura (`@next/mdx`, `next-mdx-remote` ou outra), decisão que fica local à etapa modelo-de-conteudo; qualquer mudança de texto exige novo build e deploy; sem interface de edição, quem edita precisa de git e editor de texto.
 - Atenção: o conteúdo vive no repositório e no histórico git; capturas e textos de clientes só entram com autorização (Q-003) e depois da checklist de segurança, pois o histórico é varrido antes de o repositório ficar público (D-009).
 - Rever se: alguém sem conhecimento técnico precisar editar o conteúdo, ou o volume de projetos crescer a ponto de a paridade manual não escalar (então considerar um CMS com novo registro `--supersedes ADR-002`).
+
+## Amendment 2 — 2026-11-26
+
+A decisão D-003 não muda. Este aditamento registra as escolhas locais da etapa modelo-de-conteudo, que o Amendment 1 deixou em aberto, e corrige a frase do Amendment 1 que dizia que o registro ainda não foi implementado: ele foi implementado nesta etapa.
+
+- **Biblioteca de leitura:** o carregador lê os arquivos com `fs`, separa o front matter com um separador próprio (`src/content/frontmatter.ts`), lê o YAML com `yaml` e valida com `zod`. Sem `gray-matter` (aceita front matter `---js`, que executa código) e sem plugin de MDX no Next. O corpo é validado com `@mdx-js/mdx` (`compile` e a árvore mdast) e, na etapa projetos, será renderizado com `evaluate` do mesmo pacote.
+- **Front matter plano em cada `.mdx`:** os campos não traduzíveis (`areas`, `type`, `featured`, `order`, `period`, `stack`, `links` e `src`, `width` e `height` das capturas) ficam duplicados nos dois idiomas e um teste (`checkContent`) confere que são iguais. Alternativa descartada: um `meta.json` por projeto, que contrariaria os dois arquivos por projeto deste ADR.
+- **Convenções:** a pasta do projeto é o slug; `featured: true` significa estudo de caso com exatamente 7 seções `##` e ao menos uma captura; `featured: false` significa só linha ou cartão, com corpo vazio; o corpo não tem `import` nem `export`.
+- **Projeto de exemplo:** fictício e em `tests/fixtures/content-valid/`, não em `content/`, para que o site não exiba um projeto falso. `content/projects/` começa vazio.
+- **Onde está:** `src/content/` (`schema`, `frontmatter`, `load`, `shape`, `check`), `tests/unit/content-*.test.ts` e `docs/modelo-de-conteudo.md`.

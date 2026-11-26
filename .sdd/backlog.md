@@ -2,19 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## modelo-de-conteudo
-
-**Origin.** escopo-original
-**Context.** Esquema dos arquivos de projeto e de site, com validação que garante as mesmas chaves nos dois idiomas, de forma que adicionar um projeto exija só arquivos de conteúdo.
-**Footprints.** content/**, src/content/**, tests/content/**
-
-**Tasks.**
-
-- [ ] Definir o esquema dos arquivos de projeto (área, tipo, destaque, links, capturas) e de content/site
-- [ ] Implementar o carregamento tipado do conteúdo MDX/JSON por projeto e idioma (RF-04)
-- [ ] Testar que pt-BR e en têm as mesmas chaves e os mesmos projetos
-- [ ] Criar um projeto de exemplo para validar o fluxo de ponta a ponta
-
 ## paginas-base
 
 **Origin.** escopo-original

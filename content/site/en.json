@@ -1,0 +1,21 @@
+{
+  "home": {
+    "name": "Mário Henrique Braga Santos",
+    "title": "Full-Stack / Backend Developer",
+    "positioning": "Junior Full-Stack / Backend developer with TypeScript and PostgreSQL, and mobile (Flutter/Android) as a second axis.",
+    "availability": "Remote, São Luís (MA), open to junior roles.",
+    "facts": []
+  },
+  "about": {
+    "summary": "Junior Full-Stack / Backend developer with a Computer Science degree from UFMA (2018).",
+    "timeline": [],
+    "method": {
+      "text": "I work with specifications (SDD), decision records (ADR) and tests."
+    },
+    "stack": []
+  },
+  "contact": {
+    "availability": "Remote (Brazil or abroad) and on-site in São Luís (MA); open to junior developer roles.",
+    "github": "https://github.com/MarioHBS"
+  }
+}
