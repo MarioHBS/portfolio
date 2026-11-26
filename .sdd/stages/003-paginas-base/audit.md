@@ -38,15 +38,15 @@
 
 | Id | Severity | Lens | Where | State | Pointer |
 |----|----------|------|-------|-------|---------|
-| F-01 a F-11 | — | — | rodada 1 | fixed | confirmados um a um pelo auditor (F-06 com resíduo N-03) |
-| N-01 | BLOCKER | 11 | spec.md Touches | fixed | ADR-002 (Amendment 3) e ADR-007 entram em `Touches` |
-| N-02 | MAJOR | 11 | spec.md Supersedes | fixed | `Supersedes (partially)` também cita a 001 (o guarda de URL externa, playwright, verify, ci, next.config, placeholders) |
-| N-03 | MINOR | 3 | spec.md §4.6 | fixed | só Sobre e Contato exportam `generateMetadata` |
-| N-04 | MINOR | 3 | spec.md §4.5 | fixed | `year` e `name` nas duas partes |
-| N-05 | MINOR | 2 | spec.md §4.11, E-009 | fixed | `nome@example.com` é o texto procurado |
-| N-06 | MINOR | 12 | backlog.md publicacao | fixed | tarefa de e-mail e LinkedIn e `content/site/**` no footprint |
-| N-07 | MINOR | 13 | todo.md, E-006, spec §4.11 | fixed | teste de `facts` no conteúdo real; E-016 fecha na tarefa 6; medição antes da tarefa 5; ordem da "terceira pasta" fixada |
-| N-08 | MINOR | 10 | E-021 | fixed | base `af82a4c`; exemplos de e-mail sem TLD |
+| F-01 a F-11 | — | — | rodada 1 | fixed | confirmados um a um pelo auditor (F-06 com resíduo F-14) |
+| F-12 | BLOCKER | 11 | spec.md Touches | fixed | ADR-002 (Amendment 3) e ADR-007 entram em `Touches` |
+| F-13 | MAJOR | 11 | spec.md Supersedes | fixed | `Supersedes (partially)` também cita a 001 (o guarda de URL externa, playwright, verify, ci, next.config, placeholders) |
+| F-14 | MINOR | 3 | spec.md §4.6 | fixed | só Sobre e Contato exportam `generateMetadata` |
+| F-15 | MINOR | 3 | spec.md §4.5 | fixed | `year` e `name` nas duas partes |
+| F-16 | MINOR | 2 | spec.md §4.11, E-009 | fixed | `nome@example.com` é o texto procurado |
+| F-17 | MINOR | 12 | backlog.md publicacao | fixed | tarefa de e-mail e LinkedIn e `content/site/**` no footprint |
+| F-18 | MINOR | 13 | todo.md, E-006, spec §4.11 | fixed | teste de `facts` no conteúdo real; E-016 fecha na tarefa 6; medição antes da tarefa 5; ordem da "terceira pasta" fixada |
+| F-19 | MINOR | 10 | E-021 | fixed | base `af82a4c`; exemplos de e-mail sem TLD |
 
 ## Round 3 — 2026-11-26
 
@@ -56,11 +56,11 @@
 
 | Id | Severity | Lens | Where | State | Pointer |
 |----|----------|------|-------|-------|---------|
-| N-01 a N-08 | — | — | rodada 2 | fixed | confirmados um a um pelo auditor |
-| F3-01 | MAJOR | 3 | spec.md §4.11 e2e `fixture`, E-014 | fixed | o link do item `Python` é `exemplo-ia`, e o texto é `exemplo-secundario` |
-| F3-02 | MINOR | 13 | todo.md tarefa 2 | fixed | E-006 fecha na tarefa 4 e E-016 na 6 |
-| F3-03 | MINOR | 13 | todo.md tarefa 5, spec.md §6 | fixed | as duas listas de medição alinhadas, numa cópia descartável |
-| F3-04 | MINOR | 10 | E-016 | fixed | erro de digitação |
+| F-12 a F-19 | — | — | rodada 2 | fixed | confirmados um a um pelo auditor |
+| F-20 | MAJOR | 3 | spec.md §4.11 e2e `fixture`, E-014 | fixed | o link do item `Python` é `exemplo-ia`, e o texto é `exemplo-secundario` |
+| F-21 | MINOR | 13 | todo.md tarefa 2 | fixed | E-006 fecha na tarefa 4 e E-016 na 6 |
+| F-22 | MINOR | 13 | todo.md tarefa 5, spec.md §6 | fixed | as duas listas de medição alinhadas, numa cópia descartável |
+| F-23 | MINOR | 10 | E-016 | fixed | erro de digitação |
 
 ## Round 4 — 2026-11-26
 
@@ -70,4 +70,4 @@
 
 | Id | Severity | Lens | Where | State | Pointer |
 |----|----------|------|-------|-------|---------|
-| F3-01 a F3-04 | — | — | rodada 3 | fixed | confirmados um a um pelo auditor; nenhuma regressão |
+| F-20 a F-23 | — | — | rodada 3 | fixed | confirmados um a um pelo auditor; nenhuma regressão |
