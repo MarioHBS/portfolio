@@ -2,15 +2,27 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { MESSAGES_FILE, type Locale } from "@/i18n/routing";
 import { ContentError, formatZodIssues, parseProjectFile } from "./frontmatter";
+import { isConservativeMode } from "./mode";
 import { SLUG_PATTERN, siteSchema, type Project, type SiteContent } from "./schema";
 
 export type ContentOptions = {
-  /** Pasta de conteúdo; por padrão `content/` na raiz do projeto (`process.cwd()`). */
+  /**
+   * Pasta de conteúdo. Padrão: `SITE_CONTENT_DIR` (relativa ao cwd; só para os builds de variante
+   * e testes) ou `content/` na raiz do projeto.
+   */
   contentDir?: string;
+  /** Modo conservador (D-012). Padrão: `isConservativeMode()`, que lê `SITE_CONSERVATIVE_MODE`. */
+  conservative?: boolean;
 };
 
 export function resolveContentDir(opts?: ContentOptions): string {
-  return opts?.contentDir ?? path.join(process.cwd(), "content");
+  if (opts?.contentDir) return opts.contentDir;
+  const fromEnv = process.env.SITE_CONTENT_DIR;
+  return fromEnv ? path.resolve(fromEnv) : path.join(process.cwd(), "content");
+}
+
+function isConservative(opts?: ContentOptions): boolean {
+  return opts?.conservative ?? isConservativeMode();
 }
 
 /**
@@ -59,11 +71,20 @@ export async function loadProject(slug: string, locale: Locale, opts?: ContentOp
   return parseProjectFile(raw, label, slug, locale);
 }
 
-/** Todos os projetos no idioma, ordenados por `order` e, em empate, pelo slug. Falha se qualquer um estiver quebrado. */
-export async function loadProjects(locale: Locale, opts?: ContentOptions): Promise<Project[]> {
+async function loadAllProjects(locale: Locale, opts?: ContentOptions): Promise<Project[]> {
   const slugs = await listProjectSlugs(opts);
   const projects = await Promise.all(slugs.map((slug) => loadProject(slug, locale, opts)));
   return projects.sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
+/**
+ * Todos os projetos no idioma, ordenados por `order` e, em empate, pelo slug. Falha se qualquer um estiver
+ * quebrado. No modo conservador não devolve os projetos com `hideWhenConservative: true`: quem gera páginas
+ * ou listas descobre os slugs por aqui (nunca por `listProjectSlugs`).
+ */
+export async function loadProjects(locale: Locale, opts?: ContentOptions): Promise<Project[]> {
+  const projects = await loadAllProjects(locale, opts);
+  return isConservative(opts) ? projects.filter((project) => !project.hideWhenConservative) : projects;
 }
 
 export async function loadSite(locale: Locale, opts?: ContentOptions): Promise<SiteContent> {
@@ -80,5 +101,24 @@ export async function loadSite(locale: Locale, opts?: ContentOptions): Promise<S
   }
   const result = siteSchema.safeParse(data);
   if (!result.success) throw new ContentError(label, formatZodIssues(result.error));
-  return result.data;
+  const site = result.data;
+  if (!isConservative(opts)) return site;
+
+  // Modo conservador: sem a frase sobre IA e sem os projetos ocultos nas evidências da stack.
+  const hidden = new Set(
+    (await loadAllProjects(locale, opts)).filter((project) => project.hideWhenConservative).map((project) => project.slug),
+  );
+  const method = { ...site.about.method };
+  delete method.aiStatement;
+  return {
+    ...site,
+    about: {
+      ...site.about,
+      method,
+      stack: site.about.stack.map((group) => ({
+        ...group,
+        items: group.items.map((item) => ({ ...item, evidence: item.evidence.filter((slug) => !hidden.has(slug)) })),
+      })),
+    },
+  };
 }

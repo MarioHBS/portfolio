@@ -38,6 +38,7 @@ Cada arquivo começa com um bloco YAML entre duas linhas `---`, seguido do corpo
 | `stack` | lista de tecnologias | não |
 | `links` | `code`, `demo`, `store` (só `https://`); `{}` para projeto privado | não |
 | `screenshots` | lista de `src`, `width`, `height` e `alt` | só `alt` |
+| `hideWhenConservative` | opcional; `true` omite o projeto do site no modo conservador (use no sddkit e no que destaca IA); veja "Modo conservador" | não |
 
 Os campos "não traduzidos" precisam ser **iguais** nos dois arquivos; o teste acusa a diferença. Um `featured: true` exige ao menos uma captura. O `src` de cada captura é `/projects/<slug>/<arquivo>` (png, jpg, webp, avif ou svg) e o arquivo precisa existir em `public/`.
 
@@ -65,8 +66,27 @@ Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o c
 
 `home` (nome, título, posicionamento, disponibilidade e a ficha resumida em pares `label`/`value`), `about` (resumo, linha do tempo, método e stack por área, com `evidence` apontando para slugs de projetos que existem) e `contact` (disponibilidade, `github`, `linkedin` opcional e `email` opcional).
 
-O e-mail fica **dividido** em `user` e `domain`, para que o endereço completo não apareça num arquivo de conteúdo; quem monta o `mailto:` ofuscado é a página de Contato. As duas línguas precisam ter a mesma estrutura: as mesmas chaves e o mesmo número de itens em cada lista.
+O e-mail fica **dividido** em `user` (letras, números e `._%+-`) e `domain` (ASCII, com TLD), para que o endereço completo não apareça num arquivo de conteúdo; a página de Contato o codifica no build (`encodeEmail`) e só o navegador monta o `mailto:`. Isso protege contra coleta ingênua, não contra quem decodifica. Em exemplos de documentação use `usuario@dominio`, sem TLD. As duas línguas precisam ter a mesma estrutura: as mesmas chaves e o mesmo número de itens em cada lista.
 
 ## Segurança
 
 O histórico do git é varrido antes de o repositório ficar público. Por isso, capturas e textos de projeto de cliente só entram **com autorização do cliente** e sem dado pessoal de terceiros (e-mail, nome de usuário, valor de contrato). Use dados fictícios ou desfocados nas capturas. Não coloque telefone, endereço residencial nem chave de serviço em nenhum arquivo de `content/`.
+
+## Modo conservador
+
+O site **não** é conservador por padrão: a página Sobre traz a frase sobre o uso de IA (`about.method.aiStatement`) e os projetos aparecem normalmente. A variável de ambiente `SITE_CONSERVATIVE_MODE` liga o modo conservador quando vale `true` (depois de `trim` e minúsculas; qualquer outro valor, ou ausente, deixa desligado). Ligado, o site omite:
+
+1. a frase sobre IA da página Sobre;
+2. os projetos com `hideWhenConservative: true` (somem do Início, da lista, das páginas e das evidências da stack em Sobre).
+
+O resto fica igual. A variável é lida **no build** (o site é estático), então mudar o valor exige novo build: na Vercel, defina `SITE_CONSERVATIVE_MODE` no painel do projeto (por ambiente) e refaça o deploy.
+
+Para testar no computador: copie `.env.example` para `.env.local` (o git ignora esse arquivo), ajuste o valor e reinicie o `npm run dev` ou refaça o `npm run build`. Um valor definido no terminal vence o do `.env.local`. O `npm run verify` assume o modo desligado.
+
+As capturas de um projeto oculto continuam em `public/projects/<slug>/` e acessíveis por URL, só não há link para elas; se isso importar, não as coloque em `public/`.
+
+`SITE_CONTENT_DIR` (pasta de conteúdo alternativa) existe só para os builds de variante e para testes; não a defina na Vercel nem no `.env.local`.
+
+## Builds de variante
+
+O conteúdo real ainda não tem projetos nem todos os campos opcionais, então `npm run build:variants` exporta o site com o conteúdo de `tests/fixtures/content-valid/` em `out-fixture/` (modo normal) e `out-fixture-conservative/` (modo conservador). Os testes de build e o e2e usam essas saídas. Rode `npm run build && npm run build:variants` antes de `npm run test:e2e`.

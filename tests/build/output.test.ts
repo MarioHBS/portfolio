@@ -52,15 +52,26 @@ describe("saída do build (out/)", () => {
     }
   });
 
-  it("não tem URL externa em src, href, action nem url() de HTML e CSS", () => {
+  it("não carrega recurso de terceiros: sem URL externa em src, action nem url(), e href externo só em link seguro", () => {
     // Os chunks .js do React e do Next trazem hosts em strings (react.dev, nextjs.org...); não são varridos.
+    // `href` externo só vale em <a> com rel="noopener noreferrer" para um host da lista (GitHub e LinkedIn do dono).
+    const allowedHosts = new Set(["github.com", "linkedin.com", "www.linkedin.com"]);
     const markup = files(OUT).filter((file) => /\.(html|css)$/.test(file));
     for (const file of markup) {
       const content = readFileSync(file, "utf8");
-      const external = [
-        ...content.matchAll(/\b(?:src|href|action)="(https?:\/\/[^"]+)"/g),
-        ...content.matchAll(/url\(\s*["']?(https?:\/\/[^)"']+)/g),
-      ].map((match) => match[1]);
+      const external: string[] = [];
+      for (const tag of content.matchAll(/<[a-zA-Z][^>]*>/g)) {
+        for (const match of tag[0].matchAll(/(src|href|action)="(https?:\/\/[^"]+)"/g)) {
+          const [, attribute, url] = match;
+          const safeLink =
+            attribute === "href" &&
+            /^<a\s/.test(tag[0]) &&
+            tag[0].includes('rel="noopener noreferrer"') &&
+            allowedHosts.has(new URL(url).hostname);
+          if (!safeLink) external.push(`${attribute}=${url}`);
+        }
+      }
+      for (const match of content.matchAll(/url\(\s*["']?(https?:\/\/[^)"']+)/g)) external.push(`url()=${match[1]}`);
       expect(external, file).toEqual([]);
     }
   });

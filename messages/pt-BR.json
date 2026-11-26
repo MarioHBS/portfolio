@@ -7,7 +7,9 @@
     "skipToContent": "Pular para o conteúdo",
     "nav": {
       "label": "Principal",
-      "projects": "Projetos"
+      "projects": "Projetos",
+      "about": "Sobre",
+      "contact": "Contato"
     },
     "language": {
       "label": "Idioma"
@@ -17,12 +19,24 @@
       "system": "Sistema",
       "light": "Claro",
       "dark": "Escuro"
+    },
+    "footer": {
+      "copyright": "© {year} {name}"
+    },
+    "external": "(abre em nova aba)",
+    "links": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
     }
   },
   "Home": {
-    "title": "Mário Henrique Braga Santos",
-    "role": "Desenvolvedor Full-Stack / Backend",
-    "status": "Site em construção."
+    "facts": {
+      "title": "Ficha resumida"
+    },
+    "highlights": {
+      "title": "Projetos em destaque",
+      "all": "Ver todos os projetos"
+    }
   },
   "Projects": {
     "title": "Projetos",
@@ -32,5 +46,34 @@
     "title": "Página não encontrada",
     "body": "O endereço que você abriu não existe neste site.",
     "home": "Ir para o início"
+  },
+  "About": {
+    "title": "Sobre",
+    "timeline": {
+      "title": "Trajetória"
+    },
+    "method": {
+      "title": "Como trabalho"
+    },
+    "stack": {
+      "title": "Stack por evidência",
+      "evidence": "Projetos que comprovam"
+    }
+  },
+  "Contact": {
+    "title": "Contato",
+    "email": {
+      "label": "E-mail",
+      "hidden": "Ative o JavaScript para ver o endereço."
+    },
+    "links": {
+      "title": "Perfis"
+    }
+  },
+  "Areas": {
+    "backend-dados": "Backend/dados",
+    "web": "Web",
+    "mobile": "Mobile",
+    "dados-ia": "Dados/IA"
   }
 }

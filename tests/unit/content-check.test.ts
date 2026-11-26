@@ -130,6 +130,12 @@ describe("checkContent: projetos", () => {
     expectProblem(await check(), "exemplo-destaque/pt-BR.mdx", "MDX inválido");
   });
 
+  it("acusa hideWhenConservative diferente entre idiomas", async () => {
+    fresh();
+    tree.edit("projects/exemplo-ia/en.mdx", (text) => text.replace("hideWhenConservative: true\n", ""));
+    expectProblem(await check(), "exemplo-ia/en.mdx", '"hideWhenConservative" difere de pt-BR.mdx');
+  });
+
   it("acusa corpo em projeto que não é destaque", async () => {
     fresh();
     tree.edit("projects/exemplo-secundario/pt-BR.mdx", (text) => `${text}\nTexto que não deveria estar aqui.\n`);
@@ -162,6 +168,7 @@ describe("checkContent: projetos", () => {
     expect(await check()).toEqual([]);
     expect((await loadProjects("pt", { contentDir: tree.contentDir })).map((project) => project.slug)).toEqual([
       "exemplo-destaque",
+      "exemplo-ia",
       "exemplo-secundario",
       "terceiro-projeto",
     ]);

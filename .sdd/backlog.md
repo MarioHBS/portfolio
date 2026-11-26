@@ -2,20 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## paginas-base
-
-**Origin.** escopo-original
-**Context.** Início, Sobre, Contato, 404, navegação e rodapé, com contato por mailto com e-mail ofuscado. A questão Q-006 (versão conservadora) precisa estar resolvida antes do texto de Sobre.
-**Footprints.** src/app/**, src/components/**, messages/**, content/site/**, tests/e2e/**
-
-**Tasks.**
-
-- [ ] Construir o layout, a navegação e o rodapé, com seletor de idioma e de tema
-- [ ] Construir Início (nome, título, posicionamento, 3 destaques, botões de currículo/GitHub/LinkedIn, disponibilidade)
-- [ ] Construir Sobre (resumo, linha do tempo, método SDD/ADR com a frase sobre IA, stack por força de evidência)
-- [ ] Construir Contato com e-mail ofuscado e links, e a página 404 amigável (RF-08)
-- [ ] Testar a navegação nos dois idiomas com Playwright
-
 ## projetos
 
 **Origin.** escopo-original
@@ -42,6 +28,7 @@
 - [ ] Escrever o estudo de caso de cada um dos 5 destaques em pt-BR e en, com decisões técnicas e alternativas descartadas
 - [ ] Preparar capturas com dados fictícios ou desfocados e diagramas SVG (modelo de dados e controle de acesso)
 - [ ] Revisar cada texto e imagem contra a checklist de segurança da seção 10 do briefing
+- [ ] Modo conservador (D-012): marcar com `hideWhenConservative: true` todo projeto que destaque IA ou o sddkit e conferir que somem no build com `SITE_CONSERVATIVE_MODE=true`; as capturas ficam em `public/` e continuam acessíveis por URL (limitação registrada na spec da 003)
 
 ## curriculo-e-github
 
@@ -52,7 +39,7 @@
 **Tasks.**
 
 - [ ] Publicar os PDFs em pt-BR e en e o botão de download no idioma ativo (RF-05)
-- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código
+- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código; o Protocolo-SDD/sddkit leva `hideWhenConservative: true` (D-012, modo conservador omite o destaque do sddkit)
 - [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas
 - [ ] Aplicar as regras de curadoria (EBAC em uma linha na formação, nada sob sigilo)
 
@@ -78,10 +65,11 @@
 
 **Origin.** escopo-original
 **Context.** Checklist de segurança da seção 10 do briefing, domínio e produção; o repositório continua privado até aqui.
-**Footprints.** docs/**, .github/**, README.md
+**Footprints.** docs/**, .github/**, README.md, content/site/**
 
 **Tasks.**
 
+- [ ] Conferir o e-mail público e a URL do LinkedIn em `content/site/{pt-BR,en}.json` (informados em 2026-11-26, Q-009) e o Contato e o rodapé em produção
 - [ ] Varrer todo o histórico em busca de segredos (.env, google-services.json, local.properties, keystores, chaves) com gitleaks
 - [ ] Confirmar que não há dado pessoal de terceiros, telefone nem endereço residencial no site
 - [ ] Conferir os links externos com rel="noopener noreferrer"
