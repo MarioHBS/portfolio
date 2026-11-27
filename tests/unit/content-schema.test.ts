@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { formatZodIssues, splitFrontmatter } from "@/content/frontmatter";
-import { projectFrontmatterSchema, siteSchema } from "@/content/schema";
+import { AREAS, PROJECT_TYPES, projectFrontmatterSchema, siteSchema } from "@/content/schema";
+import * as taxonomy from "@/content/taxonomy";
 import { FIXTURE_CONTENT } from "./helpers/content-tree";
 
 function fixtureFrontmatter(slug: string, file: string): Record<string, any> {
@@ -62,9 +63,22 @@ describe("projectFrontmatterSchema", () => {
 
   it("aceita um projeto que não é destaque sem capturas e com links vazios", () => {
     const fm = fixtureFrontmatter("exemplo-secundario", "pt-BR.mdx");
-    expect(fm.links).toEqual({});
+    fm.links = {};
     expect(fm.screenshots).toEqual([]);
     expect(errorFields(projectFrontmatterSchema, fm)).toEqual([]);
+  });
+});
+
+describe("taxonomia", () => {
+  it("schema.ts reexporta as áreas e os tipos de taxonomy.ts", () => {
+    expect(AREAS).toBe(taxonomy.AREAS);
+    expect(PROJECT_TYPES).toBe(taxonomy.PROJECT_TYPES);
+  });
+
+  it("taxonomy.ts não importa nada (o cliente a importa, e o zod iria junto para o JavaScript dele)", () => {
+    const source = readFileSync(path.join("src", "content", "taxonomy.ts"), "utf8");
+    expect(source).not.toMatch(/^\s*(import|export .* from)\b/m);
+    expect(source).not.toMatch(/["']zod["']/);
   });
 });
 

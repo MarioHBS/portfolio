@@ -3,6 +3,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContentError } from "@/content/frontmatter";
 import { listProjectSlugs, loadProject, loadProjects, loadSite } from "@/content/load";
+import { splitBody } from "@/content/sections";
 import { FIXTURE_CONTENT, makeTree, type Tree } from "./helpers/content-tree";
 
 const opts = { contentDir: FIXTURE_CONTENT };
@@ -50,7 +51,9 @@ describe("loadProject", () => {
     expect(pt.featured).toBe(true);
     expect(pt.period).toEqual({ start: 2024, end: 2025 });
     expect(pt.screenshots[0]).toMatchObject({ width: 1280, height: 720 });
-    expect(pt.body.startsWith("## Contexto e problema")).toBe(true);
+    const { intro, sections } = splitBody(pt.body);
+    expect(intro).toBe("Texto antes da primeira seção.");
+    expect(sections[0].startsWith("## Contexto e problema")).toBe(true);
     expect(pt.body).not.toContain("title:");
   });
 
