@@ -15,6 +15,8 @@
 - [ ] Preparar capturas com dados fictícios ou desfocados e diagramas SVG (modelo de dados e controle de acesso)
 - [ ] Revisar cada texto e imagem contra a checklist de segurança da seção 10 do briefing
 - [ ] Modo conservador (D-012): marcar com `hideWhenConservative: true` todo projeto que destaque IA ou o sddkit e conferir que somem no build com `SITE_CONSERVATIVE_MODE=true`; as capturas ficam em `public/` e continuam acessíveis por URL (limitação registrada na spec da 003)
+- [ ] Herdado da 004: reescrever as asserções de `tests/build/projects.test.ts` e `tests/e2e/projects.spec.ts` que supõem o conteúdo real sem projeto (estado vazio e pasta `_vazio`) e seguir `docs/modelo-de-conteudo.md` ao escrever `Diagram` e links
+- [ ] Herdado da 004: revisar também `tests/e2e/pages.spec.ts`, cujo caso do Início supõe que não há destaques nem `article`
 
 ## curriculo-e-github
 

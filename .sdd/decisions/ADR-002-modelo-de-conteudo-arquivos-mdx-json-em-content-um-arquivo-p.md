@@ -65,3 +65,13 @@ A decisão D-003 não muda. A etapa paginas-base acrescentou ao modelo de conte�
 - **`contact.email`** passa a exigir `user` e `domain` em ASCII (`user` com `[A-Za-z0-9._%+-]`, `domain` com TLD), para a ofuscação por base64 funcionar.
 - **Fixture:** ganhou o projeto `exemplo-ia` (oculto no modo conservador) e um segundo grupo em `about.stack`.
 
+## Amendment 4 — 2026-11-27
+
+A decisão D-003 não muda e o esquema do front matter também não. A etapa projetos passou a renderizar o modelo:
+
+- **Corpo do estudo de caso:** é dividido na introdução e nas 7 seções pelos deslocamentos dos `##` da raiz (`src/content/sections.ts`), e cada pedaço é renderizado no build com `evaluate` de `@mdx-js/mdx`, com os componentes `Diagram`, `a` e `pre` (`src/components/Mdx/`). A stack e as capturas entram sozinhas no fim da 6ª seção.
+- **Regras novas do `checkContent`**, só para `featured: true`, em toda a árvore: sem imagem no corpo; JSX só de uma lista positiva (`Diagram` e, dentro dele, o desenho SVG); atributos só com texto, sem `href`, `src`, `style`, `on*` nem `url(` externo; sem expressões `{…}`, o que revoga a limitação aceita na etapa modelo-de-conteudo; `import` e `export` recusados em qualquer profundidade; títulos só na raiz; texto do diagrama numa linha; lista positiva de nós Markdown; e links só `https://` ou para páginas do site, com o estudo de caso citado existindo e visível nos dois modos. A garantia é do `npm test`; o `next build` sozinho não a aplica.
+- **`AREAS` e `PROJECT_TYPES`** moram em `src/content/taxonomy.ts`, sem `zod`, para o componente de filtros não levá-lo ao navegador; `schema.ts` os reexporta e ganhou `MDX_COMPONENTS` e `SVG_ELEMENTS`.
+- **Exportação estática sem estudo de caso:** o `output: "export"` exige ao menos uma rota, então existe a sentinela `/[locale]/projetos/_vazio/` (página de erro `noindex`), que some quando houver um estudo de caso real.
+- **Revisão do Amendment 2:** `featured: false` deixa de ser "só linha ou cartão" e passa a ser **só linha de tabela**, sem página.
+- **Onde está:** `src/content/` (`sections`, `href`, `links`, `period`, `taxonomy`, `check`), `src/app/[locale]/projetos/` e `docs/modelo-de-conteudo.md`.

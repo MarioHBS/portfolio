@@ -25,8 +25,8 @@
 
 ## Final check (before closing)
 
-- [ ] All evaluations in `evals.md` resolved, with evidence
+- [x] All evaluations in `evals.md` resolved, with evidence
 - [x] Ground truth confirmed (os arquivos do spec §4.1 existem no disco; `out/`, `out-fixture/` e `out-fixture-conservative/` foram gerados por esta execução)
 - [x] `npm run verify` verde numa única execução, em Node 24 (E-021)
 - [x] Nothing delivered by earlier stages was broken (testes da 001, 002 e 003 passando)
-- [ ] ADR-002 com o Amendment 4; `.sdd/backlog.md` sem a seção `## projetos`, com a tarefa da sentinela em `seo-a11y-desempenho` (já feita) e a tarefa de reescrever os testes do estado vazio em `conteudo-destaques`; `sddkit doctor` sem novos avisos (E-020)
+- [x] ADR-002 com o Amendment 4; `.sdd/backlog.md` sem a seção `## projetos`, com a tarefa da sentinela em `seo-a11y-desempenho` (já feita) e a tarefa de reescrever os testes do estado vazio em `conteudo-destaques`; `sddkit doctor` sem novos avisos (E-020)

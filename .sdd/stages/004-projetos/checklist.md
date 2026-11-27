@@ -39,8 +39,8 @@
   - E-017: as seções do spec §4.10 estão na documentação, o `README.md` aponta para ela e `lint:md` dá 0 problemas.
   - E-018: `"use client"` em 6 arquivos (os 5 anteriores e `ProjectsExplorer`, que não importa `schema.ts`); nenhum `dangerouslySetInnerHTML`; `package.json`, `package-lock.json`, `not-found.tsx` e `(root)` sem diferença; em `schema.ts` só mudaram a taxonomia e as constantes novas (`projectFrontmatterSchema` intacto). Nenhuma ação externa: sem push, deploy ou mudança na Vercel.
   - E-019: 12 capturas em `C:\Users\Windows\AppData\Local\Temp\claude\65cd98ece0ca74ee\004318d8-3685-4cbf-9f93-295ef2865b27\scratchpad\shots` (pasta temporária, não versionada): lista e estudo de caso em claro e escuro a 360 e 1280 px, foco de teclado em um rádio nos dois temas, a tabela a 360 px com "Demonstração" e "Loja" (rótulos que a fixture não tem na linha, inseridos pelo script) e o estado vazio real. Lidas pelo executor: sem sobreposição nem texto cortado depois dos ajustes abaixo; contorno de foco visível nos dois temas. Pares de cor usados nas telas novas (`--ink`, `--muted` e `--accent` sobre `--bg` e `--surface`; `--on-accent` sobre `--accent`) estão em `tokens-contrast.test.ts`.
-  - E-020: **pendente, é do fechamento** (Amendment 4 do ADR-002 e a linha da `conteudo-destaques` no backlog). `sddkit doctor` hoje: `accent-loss` no spec da 002 e `abs_file_links` na constitution (ambos anteriores, ver `improvement-proposals.md`) e a nota `session_branch_merged` (a sessão do kit ainda aponta para `develop`).
-- **Verdict:** E-017 a E-019 OK; E-020 em aberto
+  - E-020 (fechamento): ADR-002 ganhou o Amendment 4, com a revisão do Amendment 2; no backlog não há seção `## projetos`, a tarefa da sentinela está em `seo-a11y-desempenho` e `conteudo-destaques` ganhou a linha do spec §4.10 (e uma segunda, sobre `pages.spec.ts`). `sddkit doctor` sem aviso novo: `accent-loss` no spec da 002 e `abs_file_links` na constitution (ambos anteriores, ver `improvement-proposals.md`) e a nota `session_branch_merged` (a sessão do kit apontava para `develop`; saiu com `sddkit session close`).
+- **Verdict:** OK
 
 ## Scenario 5 — `npm run verify` completo (E-021)
 
@@ -49,8 +49,9 @@
 - **Expected:** código 0, numa única execução
 - **Obtained:** `v24.22.3`, código 0: `lint`, `lint:md`, `typecheck`, 283 testes de unidade, os três builds, 35 testes de build e 84 e2e
 - **Verdict:** OK
+- **Reverificado no fechamento:** `verify` de novo sobre `658e7d0`, código 0, com os mesmos totais; `grep` e `git diff` do E-018 repetidos, com o mesmo resultado
 
-## Achados da implementação (entram no `report.md` do fechamento)
+## Achados da implementação (levados ao `report.md`)
 
 1. **Galeria (defeito, corrigido):** a 360 px o estudo de caso rolava 944 px; a trilha do grid crescia até a largura da imagem. Corrigido com `grid-template-columns: minmax(0, 1fr)`. Achado na medição da tarefa 6; coberto por E-015.
 2. **Divergência do §4.8 (tabela):** com `overflow-wrap: anywhere` em todas as células, a 360 px as colunas estreitas quebravam no meio das palavras ("Có/digo", "Períod/o"). `anywhere` ficou só na coluna do nome; período, links e cabeçalhos usam `break-word`; abaixo de 48rem o `padding` é `--space-2`. Achado por E-019 (o e2e de rolagem não o acusa).
