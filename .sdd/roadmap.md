@@ -21,7 +21,7 @@
 | 001   | fundacao           | done    | —          | Next.js estático com TypeScript estrito, i18n pt/en, tema claro/escuro, `npm run verify` e workflow de CI (sem execução: conta do GitHub) |
 | 002   | modelo-de-conteudo | done    | —          | Esquema dos arquivos de `content/` (projetos e site), carregamento tipado por idioma e `checkContent` (mesmos projetos e campos nos dois idiomas) |
 | 003   | paginas-base       | done    | —          | Início (faixa azul, Ficha, destaques), Sobre, Contato com e-mail ofuscado, navegação, rodapé e o modo conservador (`SITE_CONSERVATIVE_MODE`, D-012); builds de variante para provar os dois modos |
-| 004   | projetos           | pending | —          | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
+| 004   | projetos           | in progress | —      | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
 
 ---
 
@@ -44,7 +44,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 3    | 0           | 6       | 9     |
+| 3    | 1           | 5       | 9     |
 
 **Last updated:** 2026-11-26 (regenerated from section 5).
 

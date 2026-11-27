@@ -2,20 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## projetos
-
-**Origin.** escopo-original
-**Context.** Lista de projetos com filtro por área e tipo sem recarregar a página e página de estudo de caso com a estrutura fixa de 7 seções, gerada dos arquivos de conteúdo.
-**Footprints.** src/app/**/projetos/**, src/components/projects/**, tests/**
-
-**Tasks.**
-
-- [ ] Construir a lista com filtros por área (Backend/dados, Web, Mobile, Dados/IA) e tipo (produto, cliente, estudo) (RF-03)
-- [ ] Construir a página de estudo de caso com as 7 seções fixas, gerada do conteúdo (RF-04)
-- [ ] Exibir capturas com texto alternativo e carregamento preguiçoso (RF-06)
-- [ ] Suportar diagramas em SVG inline
-- [ ] Mostrar projetos secundários apenas como linha de tabela, sem página própria
-
 ## conteudo-destaques
 
 **Origin.** escopo-original
@@ -58,6 +44,7 @@
 - [ ] Configurar os cabeçalhos de segurança em vercel.json (CSP, X-Content-Type-Options, Referrer-Policy). O export estático do Next gera 3 scripts inline diferentes por página (verificado na etapa 001), então decidir entre `script-src 'self' 'unsafe-inline'` com as demais diretivas rígidas e um passo de build que gere hashes por rota; o tema usa public/theme-init.js, arquivo próprio
 - [ ] Gerar canonical e hreflang já com a barra final (`/pt/`, `/en/`), pois a etapa 001 usa `trailingSlash: true`; a raiz `/` é só um redirecionamento no cliente (hreflang x-default)
 - [ ] Rodar Lighthouse no CI (lhci) e atingir ≥ 90 nas quatro categorias no celular; D-010 prevê o Lighthouse no CI e a etapa 001 não o inclui
+- [ ] Herdado da 004: excluir do `sitemap.xml` a página sentinela `/[locale]/projetos/_vazio/` enquanto ela existir (só existe quando não há estudo de caso real; é `noindex` e tem conteúdo de 404)
 - [ ] Herdado da 001 (E-020): conseguir o CI verde no GitHub; hoje as Actions estão bloqueadas na conta (HTTP 422) e há 0 execuções do workflow `ci.yml`. Pré-requisito: o dono regularizar a conta
 - [ ] Herdado da 001 (E-021): ligar o projeto da Vercel ao repositório `MarioHBS/portfolio`, fixar Node 24.x no projeto, ter preview por branch e a confirmação visual do dono em `/pt/` e `/en/`; manter Deployment Protection em "All Deployments" até a etapa publicacao (constitution §8)
 
