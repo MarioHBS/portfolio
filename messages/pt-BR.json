@@ -40,7 +40,54 @@
   },
   "Projects": {
     "title": "Projetos",
-    "status": "Em construção."
+    "intro": "Estudos de caso completos e projetos menores. Filtre por área e por tipo.",
+    "empty": "Os estudos de caso estão sendo preparados.",
+    "filters": {
+      "area": "Área",
+      "type": "Tipo",
+      "allAreas": "Todas as áreas",
+      "allTypes": "Todos os tipos"
+    },
+    "count": "{count, plural, =0 {Nenhum projeto} one {# projeto} other {# projetos}}",
+    "noResults": "Nenhum projeto com esses filtros.",
+    "clear": "Limpar filtros",
+    "featured": {
+      "title": "Estudos de caso"
+    },
+    "others": {
+      "title": "Outros projetos"
+    },
+    "table": {
+      "project": "Projeto",
+      "period": "Período",
+      "links": "Links",
+      "noLinks": "Sem link público"
+    },
+    "period": {
+      "single": "{start}",
+      "range": "{start}–{end}",
+      "ongoing": "{start} – atual"
+    },
+    "links": {
+      "code": "Código",
+      "demo": "Demonstração",
+      "store": "Loja"
+    }
+  },
+  "Project": {
+    "back": "← Todos os projetos",
+    "meta": {
+      "period": "Período",
+      "type": "Tipo",
+      "areas": "Áreas"
+    },
+    "stack": "Stack",
+    "screenshots": "Capturas de tela"
+  },
+  "Types": {
+    "produto": "Produto",
+    "cliente": "Cliente",
+    "estudo": "Estudo"
   },
   "NotFound": {
     "title": "Página não encontrada",
