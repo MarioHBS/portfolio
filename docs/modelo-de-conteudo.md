@@ -6,11 +6,11 @@ O conteúdo do site vive em arquivos, não em código. Adicionar um projeto é c
 
 ```text
 content/
-  projects/<slug>/pt-BR.mdx     # estudo de caso (ou só o cartão) em português
+  projects/<slug>/pt-BR.mdx     # estudo de caso em português
   projects/<slug>/en.mdx        # o mesmo projeto em inglês
   site/pt-BR.json               # textos de Início, Sobre e Contato
   site/en.json
-public/projects/<slug>/         # capturas e diagramas do projeto
+public/projects/<slug>/         # capturas do projeto
 ```
 
 O **slug** é o nome da pasta: minúsculas, números e hífen (`k-entre-nos`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
@@ -32,7 +32,7 @@ Cada arquivo começa com um bloco YAML entre duas linhas `---`, seguido do corpo
 | `summary` | frase curta do cartão, até 280 caracteres | sim |
 | `areas` | de 1 a 4 entre `backend-dados`, `web`, `mobile`, `dados-ia` | não |
 | `type` | `produto`, `cliente` ou `estudo` | não |
-| `featured` | `true` = estudo de caso completo, com página; `false` = só linha ou cartão na lista | não |
+| `featured` | `true` = estudo de caso completo, com página; `false` = só linha de tabela na lista, sem página | não |
 | `order` | inteiro a partir de 1; o menor aparece antes | não |
 | `period` | `start` (ano, de 2000 em diante) e `end` opcional; sem `end` = em andamento | não |
 | `stack` | lista de tecnologias | não |
@@ -44,7 +44,7 @@ Os campos "não traduzidos" precisam ser **iguais** nos dois arquivos; o teste a
 
 ## Corpo do estudo de caso
 
-Em `featured: true`, o corpo tem **exatamente 7 títulos `##`**, nesta ordem, sem título `#` e sem `import` nem `export`. Em `featured: false`, o corpo fica vazio. Os títulos recomendados:
+Em `featured: true`, o corpo tem **exatamente 7 títulos `##`**, nesta ordem, sem título `#` e sem `import` nem `export`. Antes do primeiro `##` pode haver uma introdução. Em `featured: false`, o corpo fica vazio. Os títulos recomendados:
 
 | # | pt-BR | en |
 | --- | --- | --- |
@@ -58,9 +58,66 @@ Em `featured: true`, o corpo tem **exatamente 7 títulos `##`**, nesta ordem, se
 
 O texto dos títulos é livre; a validação conta os títulos, não compara o texto.
 
+## Como o estudo de caso aparece
+
+Um projeto com `featured: true` ganha a página `/pt/projetos/<slug>/` (e `/en/projetos/<slug>/`) e um cartão na lista. A página mostra, nesta ordem:
+
+1. o cabeçalho: título, resumo, período, tipo, áreas e os botões dos links (`code`, `demo`, `store`);
+2. a introdução (o texto antes do primeiro `##`, se houver) e as 7 seções do corpo;
+3. a stack e as capturas, que entram sozinhas no fim da 6ª seção.
+
+Por isso o texto da 6ª seção **não** repete a stack nem os links.
+
+Um projeto com `featured: false` não tem página: aparece só como linha da tabela "Outros projetos", com título, resumo, stack, período e links.
+
+## Diagramas (SVG inline)
+
+O diagrama vai escrito no corpo, com `<Diagram title="…" caption="…">` em volta do `<svg>`:
+
+```mdx
+<Diagram title="Fluxo do pedido: o app envia à API, que grava no banco" caption="Fluxo do pedido.">
+  <svg viewBox="0 0 120 40" width="120" height="40" fill="none" stroke="currentColor" strokeWidth="2">
+    <rect x="2" y="2" width="50" height="30" fill="var(--accent)" />
+    <text x="60" y="20" fill="currentColor" stroke="none">API</text>
+  </svg>
+</Diagram>
+```
+
+- O `Diagram` fica **sozinho num bloco, com linha em branco antes e depois**; no meio de um parágrafo ou de um título ele é recusado.
+- `title` é obrigatório e é o nome acessível do desenho inteiro; o detalhe do diagrama deve estar também no texto da seção. `caption` é opcional.
+- Atributos em camelCase, como em JSX (`viewBox`, `strokeWidth`, `className`), **sempre com texto entre aspas** (`strokeWidth="2"`, nunca entre chaves).
+- Pinte com atributos de apresentação e os tokens do site: `currentColor`, `fill="var(--accent)"` e os demais acompanham o tema claro e o escuro. `style` não é permitido (a política de segurança de conteúdo da publicação poderia barrá-lo).
+- Só estes elementos de desenho, e sempre dentro de um `<svg>`: `svg`, `g`, `path`, `rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`, `text`, `tspan`, `defs`, `marker`, `linearGradient`, `stop`, `title` e `desc`. O filho direto do `Diagram` é o `<svg>`.
+- O texto do SVG fica numa linha (`<text x="1" y="2">Rótulo</text>`) e não há Markdown dentro do `Diagram`.
+- Referência interna só como `url(#nome)` (por exemplo `markerEnd="url(#seta)"`).
+- O diagrama **encolhe** para caber na largura (use `viewBox`) e precisa continuar legível a 360 px.
+
+## O que o corpo não pode ter
+
+- `import` ou `export`.
+- Imagens (`![]()` e `<img>`): elas vão em `screenshots`, no front matter, onde o texto alternativo e o tamanho são obrigatórios.
+- Elementos JSX além de `Diagram` e do desenho SVG dentro dele: nem `<a>`, `<h2>`, `<video>` ou `<script>`.
+- Atributos `href`, `xlinkHref`, `src`, `style`, `dangerouslySetInnerHTML` e qualquer um começado por `on`; `url(` que não aponte para `#`; barra invertida no valor.
+- Expressões `{…}`, inclusive comentários `{/* … */}`. Chaves dentro de código em linha ou em bloco são livres.
+- Títulos dentro de citação, lista ou diagrama (só na raiz do corpo).
+- Tabelas do GitHub (a barra vertical sairia como texto).
+- Definições de link (`[x]: url`), links de referência e notas de rodapé: use `[texto](url)`.
+
+Blocos de código largos rolam sozinhos e recebem foco pelo teclado.
+
+## Links no corpo
+
+- `https://…`: abre em nova aba, com o aviso para leitor de tela.
+- Páginas do site, sem o prefixo de idioma: `/projetos`, `/sobre`, `/contato` e `/projetos/<slug>`. O slug precisa existir e ser destaque (`featured: true`); um projeto visível não pode linkar para um com `hideWhenConservative: true`.
+- Não há link de âncora (`#x`), `mailto:`, `http://` nem caminho relativo.
+
+## Textos da interface
+
+Os textos que não são do conteúdo ficam em `messages/pt-BR.json` e `messages/en.json`, com as mesmas chaves: os rótulos dos tipos em `Types.*` (`produto`, `cliente`, `estudo`), os das áreas em `Areas.*`, os da lista (filtros, contador, tabela, período e links) em `Projects.*` e os da página do estudo de caso em `Project.*`.
+
 ## O que o `npm test` acusa
 
-Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o campo "areas" difere de pt-BR.mdx`. Os casos mais comuns: falta um dos dois idiomas, campo fora do modelo, número de seções diferente de 7, captura inexistente, e estrutura diferente entre `pt-BR.json` e `en.json`.
+Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o campo "areas" difere de pt-BR.mdx`. Os casos mais comuns: falta um dos dois idiomas, campo fora do modelo, número de seções diferente de 7, construção não permitida no corpo, link para um projeto sem página, captura inexistente, e estrutura diferente entre `pt-BR.json` e `en.json`.
 
 ## Arquivos de `content/site`
 
