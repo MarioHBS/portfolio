@@ -1,16 +1,35 @@
 import { z } from "zod";
 import type { Locale } from "@/i18n/routing";
+import { AREAS, PROJECT_TYPES } from "./taxonomy";
 
-/** Áreas do filtro da lista de projetos (os rótulos de tela ficam em `messages/`). */
-export const AREAS = ["backend-dados", "web", "mobile", "dados-ia"] as const;
-export type Area = (typeof AREAS)[number];
-
-/** Tipos de projeto do filtro da lista. */
-export const PROJECT_TYPES = ["produto", "cliente", "estudo"] as const;
-export type ProjectType = (typeof PROJECT_TYPES)[number];
+export { AREAS, PROJECT_TYPES, type Area, type ProjectType } from "./taxonomy";
 
 /** Quantidade fixa de seções (`##`) do corpo de um estudo de caso. */
 export const SECTION_COUNT = 7;
+
+/** Componentes JSX permitidos no corpo de um estudo de caso. */
+export const MDX_COMPONENTS = ["Diagram"] as const;
+
+/** Elementos de desenho permitidos no corpo, e só dentro de um `Diagram`. */
+export const SVG_ELEMENTS = [
+  "svg",
+  "g",
+  "path",
+  "rect",
+  "circle",
+  "ellipse",
+  "line",
+  "polyline",
+  "polygon",
+  "text",
+  "tspan",
+  "defs",
+  "marker",
+  "linearGradient",
+  "stop",
+  "title",
+  "desc",
+] as const;
 
 /** O slug de um projeto é o nome da sua pasta em `content/projects/`. */
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;

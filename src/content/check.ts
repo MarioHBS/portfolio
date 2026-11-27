@@ -3,11 +3,14 @@ import path from "node:path";
 import { compile, createProcessor } from "@mdx-js/mdx";
 import { MESSAGES_FILE, routing, type Locale } from "@/i18n/routing";
 import { ContentError, formatZodIssues, parseProjectFile } from "./frontmatter";
+import { classifyHref, projectSlugOf } from "./href";
 import { contentLabel } from "./load";
 import {
+  MDX_COMPONENTS,
   PROJECT_INVARIANT_KEYS,
   SECTION_COUNT,
   SLUG_PATTERN,
+  SVG_ELEMENTS,
   siteSchema,
   type Project,
   type SiteContent,
@@ -63,17 +66,184 @@ function projectInvariants(project: Project): Record<string, unknown> {
   return picked;
 }
 
-async function checkBody(project: Project, label: string): Promise<string[]> {
+/** Nó da árvore mdast/MDX, só com o que as regras do corpo leem. */
+type BodyNode = {
+  type: string;
+  name?: string | null;
+  depth?: number;
+  url?: string;
+  value?: unknown;
+  attributes?: { type: string; name?: string; value?: unknown }[];
+  children?: BodyNode[];
+};
+
+type Context = {
+  /** Pai direto; `undefined` só para os filhos da raiz. */
+  parent?: BodyNode;
+  /** Se um `Diagram` pode aparecer aqui sem sair dentro de um parágrafo ou de um título. */
+  block: boolean;
+  /** Nome do elemento JSX mais próximo acima, a partir do `Diagram`; `undefined` fora de um diagrama. */
+  element?: string;
+  /** Dentro de um `<svg>` de um diagrama. */
+  inSvg: boolean;
+};
+
+const MARKDOWN_NODES = new Set([
+  "heading",
+  "paragraph",
+  "text",
+  "emphasis",
+  "strong",
+  "inlineCode",
+  "code",
+  "blockquote",
+  "list",
+  "listItem",
+  "link",
+  "break",
+  "thematicBreak",
+]);
+
+/** Nós que podem conter um `Diagram` (o parágrafo, só quando é formado por JSX e espaço). */
+const BLOCK_CONTAINERS = new Set(["blockquote", "list", "listItem"]);
+
+const FORBIDDEN_ATTRIBUTES = new Set(["href", "xlinkhref", "xlink:href", "src", "style", "dangerouslysetinnerhtml"]);
+
+const MESSAGES = {
+  image: "imagem no corpo não é permitida; use `screenshots` no front matter",
+  reference: "use link em linha `[texto](url)`",
+  expression: "expressões `{…}` não são permitidas no corpo",
+  esm: "o corpo não pode ter import nem export",
+  nestedHeading: "título só na raiz do corpo",
+  diagramTitle: "`<Diagram>` precisa de `title`",
+  diagramBlock: "`<Diagram>` precisa ficar sozinho num bloco, com linha em branco antes e depois",
+  diagramText: "no diagrama, escreva o texto numa linha: `<text>Rótulo</text>`",
+};
+
+function isElement(node: BodyNode): boolean {
+  return node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement";
+}
+
+/** Texto só de espaço em branco no sentido do HTML (o mesmo critério com que o MDX desembrulha parágrafos). */
+function isBlank(node: BodyNode): boolean {
+  return node.type === "text" && /^[\t\n\f\r ]*$/.test(String(node.value));
+}
+
+function onlyElements(paragraph: BodyNode): boolean {
+  return (paragraph.children ?? []).every((child) => child.type === "mdxJsxTextElement" || isBlank(child));
+}
+
+function checkAttributes(node: BodyNode, report: (message: string) => void): void {
+  for (const attribute of node.attributes ?? []) {
+    if (attribute.type !== "mdxJsxAttribute") {
+      report(`atributo \`{${String(attribute.value)}}\` não permitido no corpo`);
+      continue;
+    }
+    const name = attribute.name ?? "";
+    const lower = name.toLowerCase();
+    const value = attribute.value;
+    const textOrEmpty = value === null || value === undefined || typeof value === "string";
+    // O escape de CSS (barra invertida) esconderia um `url(`.
+    const unsafeValue = typeof value === "string" && (/url\((?!#)/i.test(value) || value.includes("\\"));
+    if (!textOrEmpty || unsafeValue || FORBIDDEN_ATTRIBUTES.has(lower) || lower.startsWith("on")) {
+      report(`atributo \`${name}\` não permitido no corpo`);
+    }
+  }
+}
+
+function elementAllowed(name: string, context: Context): boolean {
+  const component = (MDX_COMPONENTS as readonly string[]).includes(name);
+  if (context.element === undefined) return component;
+  if (context.inSvg) return (SVG_ELEMENTS as readonly string[]).includes(name);
+  return name === "svg";
+}
+
+/**
+ * Regras do corpo de um estudo de caso, sobre a árvore inteira. JSX escrito à mão não passa pelo mapa de
+ * componentes e sairia cru no HTML, por isso as listas de nós, elementos e atributos são positivas.
+ * Devolve os problemas e os slugs citados em links internos, conferidos depois de ler todos os projetos.
+ */
+function walkBody(nodes: BodyNode[]): { problems: string[]; linkedSlugs: string[] } {
+  const problems = new Set<string>();
+  const linkedSlugs = new Set<string>();
+  const report = (message: string) => problems.add(message);
+
+  function visit(node: BodyNode, context: Context): void {
+    const { parent } = context;
+    const inDiagram = context.element !== undefined;
+    let refused = false;
+    const refuse = (message: string) => {
+      report(message);
+      refused = true;
+    };
+
+    if (node.type === "image" || node.type === "imageReference" || (isElement(node) && node.name === "img")) {
+      refuse(MESSAGES.image);
+    } else if (["definition", "linkReference", "footnoteReference", "footnoteDefinition"].includes(node.type)) {
+      refuse(MESSAGES.reference);
+    } else if (node.type === "mdxFlowExpression" || node.type === "mdxTextExpression") {
+      refuse(MESSAGES.expression);
+    } else if (node.type === "mdxjsEsm") {
+      refuse(MESSAGES.esm);
+    } else if (node.type === "heading" && parent !== undefined) {
+      refuse(MESSAGES.nestedHeading);
+    } else if (node.type === "link") {
+      const url = node.url ?? "";
+      if (classifyHref(url) === "invalid") {
+        refuse(
+          `link \`${url}\` fora dos formatos permitidos (\`https://…\`, \`/projetos\`, \`/sobre\`, \`/contato\` ou \`/projetos/<slug>\`)`,
+        );
+      } else {
+        const slug = projectSlugOf(url);
+        if (slug !== null) linkedSlugs.add(slug);
+      }
+    }
+
+    if (isElement(node)) {
+      const name = node.name ?? "";
+      if (name !== "img") {
+        if (!elementAllowed(name, context)) report(`elemento \`<${name}>\` não permitido no corpo`);
+        checkAttributes(node, report);
+      }
+      if (name === "Diagram" && !inDiagram) {
+        const title = node.attributes?.find((item) => item.name === "title")?.value;
+        if (typeof title !== "string" || title.trim() === "") report(MESSAGES.diagramTitle);
+        if (!context.block) report(MESSAGES.diagramBlock);
+      }
+    } else if (!refused && inDiagram) {
+      const label = node.type === "text" && parent?.type === "mdxJsxTextElement" && context.element !== "Diagram";
+      const wrapper = node.type === "paragraph" && onlyElements(node);
+      if (!isBlank(node) && !label && !wrapper) report(MESSAGES.diagramText);
+    } else if (!refused && !MARKDOWN_NODES.has(node.type)) {
+      report(`\`${node.type}\` não é permitido no corpo`);
+    }
+
+    const element = isElement(node) && (inDiagram || node.name === "Diagram") ? (node.name ?? "") : context.element;
+    // O parágrafo só de JSX some na compilação: o que está dentro dele continua em posição de bloco.
+    const keepsBlock =
+      isElement(node) || BLOCK_CONTAINERS.has(node.type) || (node.type === "paragraph" && onlyElements(node));
+    const block = context.block && keepsBlock;
+    const inSvg = context.inSvg || (inDiagram && isElement(node) && node.name === "svg");
+    for (const child of node.children ?? []) visit(child, { parent: node, block, element, inSvg });
+  }
+
+  for (const node of nodes) visit(node, { block: true, inSvg: false });
+  return { problems: [...problems], linkedSlugs: [...linkedSlugs] };
+}
+
+async function checkBody(project: Project, label: string): Promise<{ problems: string[]; linkedSlugs: string[] }> {
   if (!project.featured) {
-    return project.body.trim() === "" ? [] : [`${label}: o corpo precisa ficar vazio quando featured é false`];
+    const problems = project.body.trim() === "" ? [] : [`${label}: o corpo precisa ficar vazio quando featured é false`];
+    return { problems, linkedSlugs: [] };
   }
   try {
     await compile(project.body);
   } catch (error) {
-    return [`${label}: MDX inválido: ${firstLine(error instanceof Error ? error.message : String(error))}`];
+    const message = firstLine(error instanceof Error ? error.message : String(error));
+    return { problems: [`${label}: MDX inválido: ${message}`], linkedSlugs: [] };
   }
   const tree = createProcessor({ format: "mdx" }).parse(project.body);
-  const nodes = tree.children as unknown as { type: string; depth?: number }[];
+  const nodes = tree.children as unknown as BodyNode[];
   const problems: string[] = [];
   const sections = nodes.filter((node) => node.type === "heading" && node.depth === 2).length;
   if (sections !== SECTION_COUNT) {
@@ -82,10 +252,27 @@ async function checkBody(project: Project, label: string): Promise<string[]> {
   if (nodes.some((node) => node.type === "heading" && node.depth === 1)) {
     problems.push(`${label}: o corpo não pode ter título \`#\` (o h1 da página vem de title)`);
   }
-  if (nodes.some((node) => node.type === "mdxjsEsm")) {
-    problems.push(`${label}: o corpo não pode ter import nem export`);
-  }
-  return problems;
+  const walked = walkBody(nodes);
+  problems.push(...walked.problems.map((message) => `${label}: ${message}`));
+  return { problems, linkedSlugs: walked.linkedSlugs };
+}
+
+type BodyLink = { label: string; source: Project; slug: string };
+
+/** Segunda passada: o alvo de cada link `/projetos/<slug>` precisa ter página, em qualquer modo. */
+function checkBodyLinks(links: BodyLink[], slugs: string[], projects: Map<string, Project>): string[] {
+  return links.flatMap(({ label, source, slug }) => {
+    const prefix = `${label}: link para \`/projetos/${slug}\`:`;
+    if (!slugs.includes(slug)) return [`${prefix} o projeto não existe`];
+    const target = projects.get(slug);
+    // Alvo que não pôde ser lido já tem o próprio problema na lista.
+    if (!target) return [];
+    if (!target.featured) return [`${prefix} o projeto não é destaque e não tem página`];
+    if (target.hideWhenConservative && !source.hideWhenConservative) {
+      return [`${prefix} o projeto fica oculto no modo conservador, e este não (o link quebraria)`];
+    }
+    return [];
+  });
 }
 
 async function checkScreenshots(project: Project, label: string, publicDir: string): Promise<string[]> {
@@ -111,6 +298,8 @@ async function checkProjects(contentDir: string, publicDir: string, problems: st
   }
 
   const slugs: string[] = [];
+  const readable = new Map<string, Project>();
+  const bodyLinks: BodyLink[] = [];
   const expected = new Map<string, Locale>(routing.locales.map((locale) => [`${MESSAGES_FILE[locale]}.mdx`, locale]));
 
   for (const entry of entries.filter((item) => item.isDirectory && !item.name.startsWith(".")).sort(byName)) {
@@ -147,6 +336,8 @@ async function checkProjects(contentDir: string, publicDir: string, problems: st
         problems.push(...problemsOf(error, label));
       }
     }
+    const [first] = parsed.values();
+    if (first) readable.set(entry.name, first);
     if (parsed.size !== expected.size) continue;
 
     const [base, ...others] = routing.locales.map((locale) => parsed.get(locale) as Project);
@@ -163,9 +354,12 @@ async function checkProjects(contentDir: string, publicDir: string, problems: st
     }
     for (const project of parsed.values()) {
       const label = `${folder}/${MESSAGES_FILE[project.locale]}.mdx`;
-      problems.push(...(await checkBody(project, label)), ...(await checkScreenshots(project, label, publicDir)));
+      const body = await checkBody(project, label);
+      problems.push(...body.problems, ...(await checkScreenshots(project, label, publicDir)));
+      bodyLinks.push(...body.linkedSlugs.map((slug) => ({ label, source: project, slug })));
     }
   }
+  problems.push(...checkBodyLinks(bodyLinks, slugs, readable));
   return slugs;
 }
 

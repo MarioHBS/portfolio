@@ -40,7 +40,54 @@
   },
   "Projects": {
     "title": "Projects",
-    "status": "Under construction."
+    "intro": "Full case studies and smaller projects. Filter by area and by type.",
+    "empty": "The case studies are being prepared.",
+    "filters": {
+      "area": "Area",
+      "type": "Type",
+      "allAreas": "All areas",
+      "allTypes": "All types"
+    },
+    "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "noResults": "No projects match these filters.",
+    "clear": "Clear filters",
+    "featured": {
+      "title": "Case studies"
+    },
+    "others": {
+      "title": "Other projects"
+    },
+    "table": {
+      "project": "Project",
+      "period": "Period",
+      "links": "Links",
+      "noLinks": "No public link"
+    },
+    "period": {
+      "single": "{start}",
+      "range": "{start}–{end}",
+      "ongoing": "{start} – present"
+    },
+    "links": {
+      "code": "Code",
+      "demo": "Demo",
+      "store": "Store"
+    }
+  },
+  "Project": {
+    "back": "← All projects",
+    "meta": {
+      "period": "Period",
+      "type": "Type",
+      "areas": "Areas"
+    },
+    "stack": "Stack",
+    "screenshots": "Screenshots"
+  },
+  "Types": {
+    "produto": "Product",
+    "cliente": "Client",
+    "estudo": "Study"
   },
   "NotFound": {
     "title": "Page not found",

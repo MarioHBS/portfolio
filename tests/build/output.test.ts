@@ -52,11 +52,13 @@ describe("saída do build (out/)", () => {
     }
   });
 
-  it("não carrega recurso de terceiros: sem URL externa em src, action nem url(), e href externo só em link seguro", () => {
+  it("nas três saídas, nada de terceiros em src, action nem url(), e href externo só em link https seguro", () => {
     // Os chunks .js do React e do Next trazem hosts em strings (react.dev, nextjs.org...); não são varridos.
-    // `href` externo só vale em <a> com rel="noopener noreferrer" para um host da lista (GitHub e LinkedIn do dono).
-    const allowedHosts = new Set(["github.com", "linkedin.com", "www.linkedin.com"]);
-    const markup = files(OUT).filter((file) => /\.(html|css)$/.test(file));
+    // `href` externo vale para qualquer host, mas só em <a> com https:, rel="noopener noreferrer" e
+    // target="_blank": os estudos de caso linkam para onde o conteúdo mandar (a fixture exercita isso).
+    const markup = ["out", "out-fixture", "out-fixture-conservative"]
+      .flatMap((dir) => files(dir))
+      .filter((file) => /\.(html|css)$/.test(file));
     for (const file of markup) {
       const content = readFileSync(file, "utf8");
       const external: string[] = [];
@@ -67,7 +69,8 @@ describe("saída do build (out/)", () => {
             attribute === "href" &&
             /^<a\s/.test(tag[0]) &&
             tag[0].includes('rel="noopener noreferrer"') &&
-            allowedHosts.has(new URL(url).hostname);
+            tag[0].includes('target="_blank"') &&
+            new URL(url).protocol === "https:";
           if (!safeLink) external.push(`${attribute}=${url}`);
         }
       }

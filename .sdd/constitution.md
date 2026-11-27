@@ -44,9 +44,9 @@
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
 - **State:** SPECIFYING
-- **Active stage:** 004-projetos
-- **Next action:** load the sdd-specify skill and specify stage 004-projetos
-- **Last updated:** 2026-11-26
+- **Active stage:** 005-conteudo-destaques
+- **Next action:** load the sdd-specify skill and specify stage 005-conteudo-destaques
+- **Last updated:** 2026-11-27
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -196,12 +196,13 @@
 >
 > **Números do plano original (legado, não são IDs canônicos):** 002 modelo-de-conteudo, 003 paginas-base, 004 projetos, 005 conteudo-destaques, 006 curriculo-e-github, 007 seo-a11y-desempenho, 008 publicacao, 009 vitrine-dinamica. Aparecem no `BRIEFING.md`, em `discovery.*` e no corpo imutável de ADR-003, ADR-004 e ADR-006. O `NNN` canônico só nasce na promoção e pode não coincidir.
 
-| Stage | Slug   | Status                       | Depends on |
-|-------|--------|------------------------------|------------|
-| 001 | fundacao | done | — |
-| 002 | modelo-de-conteudo | done | — |
-| 003 | paginas-base | done | — |
-| 004 | projetos | pending | — |
+| Stage | Slug   | Status                       | Depends on | Weight |
+|-------|--------|------------------------------|------------|--------|
+| 001 | fundacao | done | — | |
+| 002 | modelo-de-conteudo | done | — | |
+| 003 | paginas-base | done | — | |
+| 004 | projetos | done | — | |
+| 005 | conteudo-destaques | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -223,13 +224,12 @@
 > tracks` instead — it never gets a canonical `NNN` directly; its own stages
 > do, one at a time, as `sdd-track` incorporates each.
 
-| Slug   | Status  | Depends on | Notes |
-|--------|---------|------------|-------|
-| conteudo-destaques | pending | — | Conteúdo dos destaques; Origin: escopo-original |
-| curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original |
-| seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original |
-| publicacao | pending | — | Publicação; Origin: escopo-original |
-| vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente |
+| Slug   | Status  | Depends on | Notes | Weight |
+|--------|---------|------------|-------|--------|
+| curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original | |
+| seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original | |
+| publicacao | pending | — | Publicação; Origin: escopo-original | |
+| vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 
 ---
 

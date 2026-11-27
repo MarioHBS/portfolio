@@ -175,6 +175,133 @@ describe("checkContent: projetos", () => {
   });
 });
 
+describe("checkContent: corpo do estudo de caso", () => {
+  const FILE = "exemplo-destaque/pt-BR.mdx";
+
+  /** Acrescenta um trecho ao fim do corpo (na 7ª seção) de um estudo de caso da cópia temporária. */
+  async function checkWith(snippet: string, file = FILE): Promise<string[]> {
+    fresh();
+    tree.edit(`projects/${file}`, (text) => `${text}\n${snippet}\n`);
+    return check();
+  }
+
+  const svg = (inner: string) => `<Diagram title="D">\n  <svg>\n    ${inner}\n  </svg>\n</Diagram>`;
+  const IMAGE = "imagem no corpo não é permitida";
+  const element = (name: string) => `elemento \`<${name}>\` não permitido`;
+  const attribute = (name: string) => `atributo \`${name}\` não permitido`;
+  const EXPRESSION = "expressões `{…}` não são permitidas";
+  const ESM = "import nem export";
+  const HEADING = "título só na raiz do corpo";
+  const TEXT = "no diagrama, escreva o texto numa linha";
+  const TITLE = "`<Diagram>` precisa de `title`";
+  const BLOCK = "`<Diagram>` precisa ficar sozinho num bloco";
+  const REFERENCE = "use link em linha";
+  const FORMAT = "fora dos formatos permitidos";
+
+  const refused: [string, string, string][] = [
+    ["imagem Markdown", "![a](/projects/exemplo-destaque/captura.svg)", IMAGE],
+    ["imagem por referência", "![a][b]\n\n[b]: https://example.com/a.png", IMAGE],
+    ["<img> em JSX", '<img src="https://example.com/a.png" />', IMAGE],
+    ["componente desconhecido", "<Foo />", element("Foo")],
+    ["<script>", "<script></script>", element("script")],
+    ["<iframe>", '<iframe title="x"></iframe>', element("iframe")],
+    ["<a> em JSX", '<a href="mailto:a@b.c">x</a>', element("a")],
+    ["<a> em JSX para um caminho com idioma", '<a href="/pt/projetos/exemplo-ia/">x</a>', element("a")],
+    ["<h2> em JSX", "<h2>x</h2>", element("h2")],
+    ["<image> no SVG", svg('<image href="https://example.com/a.png" />'), element("image")],
+    ["<video>", '<video src="https://example.com/a.mp4"></video>', element("video")],
+    ["<use> no SVG", svg('<use xlinkHref="#a" />'), element("use")],
+    ["fragmento", "<>x</>", element("")],
+    ["nome com ponto", "<a.b />", element("a.b")],
+    ["nome com dois-pontos", "<a:b />", element("a:b")],
+    ["elemento SVG com outra caixa", svg('<Rect width="1" />'), element("Rect")],
+    ["<rect> fora de um Diagram", '<rect width="1" />', element("rect")],
+    ["<svg> fora de um Diagram", "<svg></svg>", element("svg")],
+    ["<rect> filho direto do Diagram", '<Diagram title="D">\n  <rect />\n</Diagram>', element("rect")],
+    ["<title> filho direto do Diagram", '<Diagram title="D">\n  <title>x</title>\n</Diagram>', element("title")],
+    ["Diagram dentro de Diagram", '<Diagram title="D">\n  <Diagram title="E">\n    <svg />\n  </Diagram>\n</Diagram>', element("Diagram")],
+    ["atributo style", svg('<rect style="fill: red" />'), attribute("style")],
+    ["spread", svg("<rect {...props} />"), attribute("{...props}")],
+    ["valor entre chaves", svg("<rect width={1} />"), attribute("width")],
+    ["onClick", svg('<rect onClick="x()" />'), attribute("onClick")],
+    ["href", svg('<path href="#a" />'), attribute("href")],
+    ["xlink:href", svg('<path xlink:href="#a" />'), attribute("xlink:href")],
+    ["url() externo", svg('<rect fill="url(https://example.com/a.svg)" />'), attribute("fill")],
+    ["URL() em maiúsculas", svg('<rect fill="URL(https://example.com/a.svg)" />'), attribute("fill")],
+    ["url( escrito com entidade", svg('<rect fill="&#117;rl(https://example.com/a.svg)" />'), attribute("fill")],
+    ["valor com barra invertida", svg('<rect fill="u\\72l(https://example.com/a.svg)" />'), attribute("fill")],
+    ["expressão com JSX em bloco", "{<a />}", EXPRESSION],
+    ["expressão em linha", "Total: {1 + 1}.", EXPRESSION],
+    ["comentário entre chaves", "{/* nota */}", EXPRESSION],
+    ["Diagram dentro de título", '## Título <Diagram title="D"><svg /></Diagram>', BLOCK],
+    ["export default dentro de Diagram", '<Diagram title="D">\n\nexport default 1\n\n</Diagram>', ESM],
+    ["import dentro de Diagram", '<Diagram title="D">\n\nimport Foo from "./foo"\n\n</Diagram>', ESM],
+    ["título em citação", "> ## x", HEADING],
+    ["título em lista", "- ## y", HEADING],
+    ["título dentro de Diagram", '<Diagram title="D">\n\n## x\n\n</Diagram>', HEADING],
+    ["rótulo em linha própria", svg("<text>\n      Rótulo\n    </text>"), TEXT],
+    ["negrito no diagrama", svg("**x**"), TEXT],
+    ["lista no diagrama", svg("- x"), TEXT],
+    ["texto solto num Diagram de uma linha", '<Diagram title="D">solto</Diagram>', TEXT],
+    ["link permitido dentro do diagrama", svg("[x](/sobre)"), TEXT],
+    ["Diagram sem title", "<Diagram>\n  <svg />\n</Diagram>", TITLE],
+    ["Diagram com title vazio", '<Diagram title="">\n  <svg />\n</Diagram>', TITLE],
+    ["Diagram com title sem valor", "<Diagram title>\n  <svg />\n</Diagram>", TITLE],
+    ["Diagram com texto no mesmo parágrafo", 'Veja <Diagram title="D"><svg /></Diagram> acima.', BLOCK],
+    ["Diagram dentro de negrito", '**<Diagram title="D"><svg /></Diagram>**', BLOCK],
+    ["definição de link", "[ref]: https://example.com", REFERENCE],
+    ["link por referência", "[x][ref]\n\n[ref]: https://example.com", REFERENCE],
+    ["link http://", "[x](http://example.com)", FORMAT],
+    ["link mailto:", "[x](mailto:usuario@dominio)", FORMAT],
+    ["link de âncora", "[x](#secao)", FORMAT],
+    ["link relativo", "[x](outra/pagina)", FORMAT],
+    ["link para arquivo de public/", "[x](/projects/exemplo-destaque/captura.svg)", FORMAT],
+    ["link para slug inexistente", "[x](/projetos/nao-existe)", "o projeto não existe"],
+    ["link para projeto que não é destaque", "[x](/projetos/exemplo-secundario/)", "não é destaque"],
+    ["link de projeto visível para projeto oculto", "[x](/projetos/exemplo-ia)", "oculto no modo conservador"],
+  ];
+
+  it.each(refused)("recusa %s", async (_name, snippet, message) => {
+    expectProblem(await checkWith(snippet), `content/projects/${FILE}`, message);
+  });
+
+  const accepted: [string, string][] = [
+    [
+      "um Diagram de várias linhas com defs, marker e url(#…)",
+      `<Diagram title="D" caption="C">
+  <svg viewBox="0 0 10 10">
+    <defs>
+      <marker id="seta" markerWidth="4" markerHeight="4">
+        <path d="M0 0L4 2L0 4z" />
+      </marker>
+    </defs>
+    <line x1="0" y1="0" x2="8" y2="8" markerEnd="url(#seta)" />
+    <text x="1" y="2">A</text>
+    <g><text>B</text> <text>C</text></g>
+  </svg>
+</Diagram>`,
+    ],
+    ["um Diagram de uma linha só com <text>", '<Diagram title="D"><svg><text>A</text></svg></Diagram>'],
+    ["um Diagram em item de lista", '- <Diagram title="D"><svg /></Diagram>'],
+    ["os links internos das páginas", "[a](/projetos) [b](/sobre) [c](/contato) [d](/projetos/exemplo-destaque/)"],
+    ["chaves em código em linha e em bloco", "Use `{a}`.\n\n```js\nconst b = { c: 1 };\n```"],
+    ["Markdown comum", "> citação com *ênfase*\n\n1. item\\\n   continuação\n\n***\n\n### Subtítulo"],
+  ];
+
+  it.each(accepted)("aceita %s", async (_name, snippet) => {
+    expect(await checkWith(snippet)).toEqual([]);
+  });
+
+  it("aceita link de um projeto oculto para outro oculto", async () => {
+    expect(await checkWith("[x](/projetos/exemplo-ia)", "exemplo-ia/pt-BR.mdx")).toEqual([]);
+  });
+
+  it("acusa só o arquivo do idioma em que o problema está, uma vez por mensagem", async () => {
+    const problems = await checkWith("{1} e {2}\n\n{3}", "exemplo-destaque/en.mdx");
+    expect(problems).toEqual([`content/projects/exemplo-destaque/en.mdx: ${EXPRESSION} no corpo`]);
+  });
+});
+
 describe("checkContent: site", () => {
   it("acusa chave a menos no en.json", async () => {
     fresh();

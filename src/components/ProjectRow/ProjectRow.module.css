@@ -1,0 +1,44 @@
+.name,
+.cell {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/*
+ * Só a coluna do nome pode quebrar em qualquer ponto. Com isso nas outras, a tabela as espreme no celular e
+ * corta palavras curtas ("Có/digo"); com `break-word` elas ficam ao menos da largura da maior palavra.
+ */
+.name {
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.cell {
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 48rem) {
+  .name,
+  .cell {
+    padding: var(--space-3);
+  }
+}
+
+.title,
+.summary,
+.stack {
+  display: block;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.summary,
+.stack {
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}

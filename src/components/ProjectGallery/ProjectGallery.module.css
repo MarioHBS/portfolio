@@ -1,0 +1,18 @@
+/* `minmax(0, …)`: sem isso a trilha cresce até a largura intrínseca da imagem e a página rola no celular. */
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.figure {
+  margin: 0;
+}
+
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
