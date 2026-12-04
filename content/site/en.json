@@ -71,18 +71,21 @@
           {
             "name": "TypeScript",
             "evidence": [
+              "antologias-bilo",
               "hub-gestao-projetos"
             ]
           },
           {
             "name": "PostgreSQL",
             "evidence": [
+              "antologias-bilo",
               "hub-gestao-projetos"
             ]
           },
           {
             "name": "Row Level Security",
             "evidence": [
+              "antologias-bilo",
               "hub-gestao-projetos"
             ]
           },
@@ -100,6 +103,7 @@
           {
             "name": "Next.js",
             "evidence": [
+              "antologias-bilo",
               "hub-gestao-projetos"
             ]
           }

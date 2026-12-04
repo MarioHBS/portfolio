@@ -112,6 +112,21 @@
 - **Fora do texto, de propósito:** incentivo do edital (relato sem data), letras invertidas no navegador (não reproduzido), recursos planejados do `TODO.md`, outras duas decisões de commit (sem motivo registrado).
 - **Aberto para o dono:** a licença das imagens do app (frutas, árvore, ícones, sons), que o designer contratado ou terceiros podem ter feito (O-07); não bloqueou a conferência.
 
+### Antologias Biló (tarefa 8, 2026-12-04)
+
+- **Ficha:** `portfolio-prints/ficha.md` na pasta do app (fora do Git, excluída por `.git/info/exclude`). Resumida na spec §4.5, Emenda 2. O `git status` do app mostrava mudanças que já existiam antes; nenhuma aparece nas capturas, e a sessão do prompt não commitou nem alterou código (declaração da ficha).
+- **Conferência:** `conferir-conteudo`, 3 rodadas. Rodada 1: NÃO APTO (conflito aparente de preços e de regra de cobrança entre as capturas 01, 03, 04 e 06; "mais formatos" no `.docx` sem fonte; a suíte rodou sobre código local não commitado e o texto não dizia). Corrigidos: abertura neutra, frase de que preços, taxas, vagas e prazos são inventados (a ficha §7.7 diz que o valor da captura 03 é do servidor de exemplo), "formatos diferentes", frase sobre o código local, cronologia do segundo fator, "ambiente local de demonstração" e 7ª seção generalizada. Rodada 2: um achado de paridade (alt 02 em inglês sem "por título ou tema"), corrigido e conferido por diff de uma linha; as observações restantes são perguntas ao dono.
+- **Capturas (as 6 abertas e vistas pelo executor; 02, 03 e as demais pelo conferente):** `01-home-publica`, `02-catalogo-antologias`, `03-edital-antologia`, `04-painel-autor-visao-geral`, `05-painel-admin-inicio`, `06-painel-admin-antologias`; 1440 × 900, tema claro; antologias, autora ("Maria Autora") e painel com dados de fixture; sem pessoa real, e-mail, telefone, rodapé de contato, barra de endereço ou caminho. Veredito: aprovadas, com a ressalva dos valores diferentes entre telas (texto avisa que são inventados). WebP só com o bloco VP8, 47 a 66 KB (conferido por script).
+- **Afirmação — fonte:**
+  - o que é, módulos, 86 rotas e 45 migrações em 04/12/2026, primeiro commit em 08/04/2026 — ficha §1 e §2.
+  - "contratado para site, sistema e identidade visual" e "único desenvolvedor" — declaração do dono no currículo (spec §4.5) e padrão de G-01; a autoria do desenho da marca não é afirmada (pergunta 1 da ficha).
+  - decisões — ADR-001, ADR-002, ADR-006 e ADR-007 (ficha §3).
+  - 394 arquivos e 5.804 testes; 5.789 passaram, 15 falharam por tempo; 295 de 295 na reexecução; sem segunda rodada completa; fora: Playwright, banco real, pagamento e e-mail reais, lint e tipos, CI — ficha §4.
+  - em produção — ficha §5 e Q-007 (endereço informado pelo dono); sem números de uso — ficha §5 ("não comprovado").
+  - 7ª seção — backlog do Biló, ficha §6, B-01, em termos gerais.
+- **Fora do texto, de propósito:** coautoria de IA nos commits (§4.2), nomes de terceiros, números de uso.
+- **Aberto para o dono:** se a captura 03 (valor de exemplo) fica ou é refeita; se aceita as áreas gerais da 7ª seção; se mais alguém atuou no Biló, incluindo o desenho da marca e das telas (ficha, perguntas 1, 7 e 8); se o endereço do Biló está no ar hoje.
+
 ### Linha do tempo e stack (tarefa 9, 2026-12-04)
 
 - **Declaração do dono sobre o CTO (T-03):** em 2026-12-03 declarou ter mostrado à empresa o texto do cargo; em 2026-12-04 confirmou que a empresa viu o texto proposto na spec §4.7 (entrada 5), em pt e em en, sem alteração. Registro em `perguntas.md`, "Respostas da implementação".

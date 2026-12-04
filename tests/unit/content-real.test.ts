@@ -14,7 +14,7 @@ const EXPECTED_SLUGS = ["antologias-bilo", "app-60-conexao-babacu", "fiado", "hu
  * Destaques cuja ficha ainda não chegou (tarefas 7 e 8 do todo). Cada tarefa remove o seu slug daqui ao
  * terminar; com a lista vazia, os 5 precisam existir.
  */
-const PENDING_SLUGS: readonly string[] = ["antologias-bilo"];
+const PENDING_SLUGS: readonly string[] = [];
 
 const EXPECTED_LINKS: Record<string, Record<string, string>> = {
   "antologias-bilo": { demo: "https://www.editorabilo.com.br/" },
