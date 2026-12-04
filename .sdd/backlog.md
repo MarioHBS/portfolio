@@ -2,6 +2,22 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
+## idioma-esperanto
+
+**Origin.** mudanca-do-cliente (pedido do dono em 2026-12-04)
+**Context.** Terceiro idioma do site: Esperanto, por escolha pessoal do dono, que está estudando a língua. Muda decisão estrutural travada (D-002, D-003, D-010; ADR-002 e ADR-006, que fixam pt-BR e en), então exige antes uma nova decisão (ADR que complementa ou substitui o ADR-006) e a resposta à Q-010. Entra depois da 005, para traduzir só texto final e conferido, e antes de curriculo-e-github e seo-a11y-desempenho, que dependem da lista de idiomas (PDFs, hreflang, sitemap). Fora do escopo da 005.
+**Footprints.** src/i18n/**, src/app/**, src/components/**, messages/**, content/**, public/**, tests/**, docs/**
+
+**Tasks.**
+
+- [ ] Responder a Q-010 (quem revisa a tradução, o que fica só em pt-BR/en, rótulo do seletor) e registrar a decisão (ADR) que amplia o ADR-006 para `/eo/`
+- [ ] Incluir `eo` em `routing.locales`, `LANGUAGE_NAMES` ("Esperanto"), `<html lang="eo">` e na detecção de idioma da raiz (`detect`); conferir fontes e `Intl` com `eo`
+- [ ] Criar `messages/eo.json` (mesmas chaves) e `content/site/eo.json` (mesmos campos)
+- [ ] Criar `content/projects/<slug>/eo.mdx` para os 5 destaques (mesmos campos e 7 seções) e para as fixtures de teste
+- [ ] Ampliar `checkContent`, `LanguageSwitcher` (3 idiomas, ≥ 44 px) e os testes de paridade, e2e e build, hoje escritos para 2 idiomas
+- [ ] Estender ao Esperanto os itens de idioma de curriculo-e-github (PDF) e seo-a11y-desempenho (hreflang, canonical, sitemap)
+- [ ] Conferir o conteúdo em eo com `conferir-conteudo` (sentido igual, sigilo, dado pessoal) e a revisão de quem domina a língua
+
 ## curriculo-e-github
 
 **Origin.** escopo-original

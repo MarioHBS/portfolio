@@ -33,6 +33,7 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
+| idioma-esperanto    | pending | —          | Esperanto como 3º idioma (`/eo/`), depois da 005 e antes de curriculo-e-github e seo-a11y-desempenho. Q-010. See backlog.md#idioma-esperanto |
 | curriculo-e-github  | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
 | seo-a11y-desempenho | pending | —          | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | publicacao          | pending | —          | Checklist de segurança, domínio, produção. Q-002. See backlog.md#publicacao |
@@ -44,9 +45,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 4    | 0           | 5       | 9     |
+| 4    | 1           | 5       | 10    |
 
-**Last updated:** 2026-11-27 (regenerated from section 5).
+**Last updated:** 2026-12-04 (regenerated from section 5).
 
 ## Legend
 

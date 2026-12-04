@@ -143,6 +143,7 @@
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | resolved (2026-11-27: demo do Biló em editorabilo.com.br; Fiado sem endereço, com capturas) |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
 | Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? | no | resolved (informados pelo dono em 2026-11-26; Emenda 1 da 003) |
+| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? A decisão (ADR que amplia o ADR-006) nasce nessa etapa. | no | open |
 
 ---
 
@@ -226,6 +227,7 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
+| idioma-esperanto | pending | — | Esperanto como 3º idioma (Q-010); Origin: mudanca-do-cliente | |
 | curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original | |
 | seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original | |
 | publicacao | pending | — | Publicação; Origin: escopo-original | |
@@ -246,6 +248,7 @@
 | 2026-11-25         | 2026-11-25   | Gate aberto: decisões D-001 a D-011 travadas após auditoria | `CHANGELOG.md`  |
 | 2026-11-26         | 2026-11-26   | Fecho da 001 com divergências; referências Q/etapa reconciliadas; ações externas | `CHANGELOG.md`  |
 | 2026-11-27         | 2026-11-27   | Q-003, Q-004, Q-005 e Q-007 resolvidas; composição dos destaques mudou | `CHANGELOG.md`  |
+| 2026-12-04         | 2026-12-04   | Pedido do Esperanto como 3º idioma: Q-010 e etapa idioma-esperanto na fila | `CHANGELOG.md`  |
 
 ---
 
