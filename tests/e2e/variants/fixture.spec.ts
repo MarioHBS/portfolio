@@ -342,15 +342,41 @@ test.describe("Início com destaques", () => {
     );
     await expect(cards.nth(1).getByRole("link")).toHaveAttribute("href", "/pt/projetos/exemplo-ia/");
 
-    for (const index of [0, 1]) {
+    for (const [index, width, height] of [
+      [0, "1280", "720"],
+      [1, "720", "1605"],
+    ] as const) {
       const image = cards.nth(index).getByRole("img");
       await expect(image).toHaveAttribute("alt", /.+/);
       await expect(image).toHaveAttribute("loading", "lazy");
-      await expect(image).toHaveAttribute("width", "1280");
-      await expect(image).toHaveAttribute("height", "720");
+      await expect(image).toHaveAttribute("width", width);
+      await expect(image).toHaveAttribute("height", height);
     }
     await expect(page.getByText("Projeto Secundário de Exemplo")).toHaveCount(0);
     await expect(page.getByRole("link", { name: "Ver todos os projetos" })).toHaveAttribute("href", "/pt/projetos/");
+  });
+
+  for (const [name, size] of [
+    ["1280 px", { width: 1280, height: 800 }],
+    ["360 px", { width: 360, height: 800 }],
+  ] as const) {
+    test(`a capa tem no máximo 0,63 da largura, mesmo em retrato (${name})`, async ({ page }) => {
+      await page.setViewportSize(size);
+      await page.goto("/pt/");
+      for (const cover of await page.getByRole("article").getByRole("img").all()) {
+        const box = await cover.boundingBox();
+        expect(box).not.toBeNull();
+        expect(box!.height / box!.width).toBeLessThanOrEqual(0.63);
+      }
+    });
+  }
+
+  test("a galeria em retrato ganha o leiaute próprio; a em paisagem, não", async ({ page }) => {
+    await page.goto("/pt/projetos/exemplo-ia/");
+    const portrait = page.locator("article section").nth(5).locator("div[data-layout]");
+    await expect(portrait).toHaveAttribute("data-layout", "portrait");
+    await page.goto("/pt/projetos/exemplo-destaque/");
+    await expect(page.locator("article section").nth(5).locator("div[data-layout]")).toHaveCount(0);
   });
 
   test("a Ficha e os botões aparecem com o conteúdo da fixture", async ({ page }) => {
