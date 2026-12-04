@@ -69,3 +69,14 @@
   - testada informalmente por uma pessoa em um pequeno comércio; nova versão sem uso nem loja em 27/11/2026 — F-02, F-03 e ficha §2 "Status atual".
   - "intenção de produto mais amplo" — spec §4.4 (resolvida pelo dono em 2026-12-03); pendente de confirmação direta, junto com "até 2023" (C-05, C-06).
 
+### Hub de Gestão de Projetos (tarefa 5, 2026-12-04)
+
+- **Conferência:** `conferir-conteudo`, 2 rodadas. Rodada 1: NÃO APTO (superlativo "requisito mais crítico" sem fonte; corrigido para "um requisito crítico", com ajustes de tom e de redação em inglês). Rodada 2: **APTO**.
+- **Capturas (as 5 abertas e vistas):** `central`, `projeto-admin`, `projeto-cliente`, `acesso-negado`, `login`; e-mails `hub.test` e `exemplo.com`, projetos de exemplo, sem barra de endereço ou dado real; nome "Antologias" autorizado pelo dono (2026-12-03). Veredito: aprovadas. PNG 1200 × 760, 11 a 22 KB, só `IHDR`, `IDAT` e `IEND` (conferido por script em 2026-12-04).
+- **Diagrama:** conferido a 360 px nos dois temas e idiomas (4 capturas de tela), sem rolagem horizontal e com rótulos dentro das caixas; o rótulo inglês mais longo foi quebrado em duas linhas.
+- **Afirmação — fonte:**
+  - login Google só para e-mails autorizados, central, área por projeto em `/p/<slug>`, pt-BR e en, "ainda não existem" — README do Hub.
+  - RLS mais código, Auth.js com sessão em banco e sem senha, Drizzle com SQL explícito e identidade por transação, Postgres local sem Docker por falta de disco — constitution do Hub (D-004, D-006, D-024, D-025) e spec §4.3.
+  - "guarda dados pessoais de clientes" — D-018; testes de isolamento obrigatórios para fechar etapa — constitution do Hub §2.
+  - sem "em produção", sem datas, sem número de teste, verificação em duas etapas só como próximo passo — H-01, H-02, spec §4.3.
+

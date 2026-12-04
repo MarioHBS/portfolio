@@ -1,0 +1,103 @@
+---
+title: Project Management Hub
+summary: 'A private site to manage projects built for third parties, with an administrator hub, one area per project, Google sign-in only for authorized e-mails and client isolation in the database (RLS).'
+areas: [web, backend-dados]
+type: produto
+featured: true
+order: 4
+period:
+  start: 2026
+stack: [Next.js, TypeScript, PostgreSQL, Row Level Security, Drizzle, Auth.js, Vitest, Playwright]
+links: {}
+screenshots:
+  - src: /projects/hub-gestao-projetos/central.png
+    width: 1200
+    height: 760
+    alt: 'Administrator''s hub, in the Portuguese interface: a list of three sample projects, one of them archived, and the New project form, with name and address.'
+  - src: /projects/hub-gestao-projetos/projeto-admin.png
+    width: 1200
+    height: 760
+    alt: 'Management page of a sample project, showing the Active status, the Archive button, two made-up allowed e-mails and the field to add an e-mail.'
+  - src: /projects/hub-gestao-projetos/projeto-cliente.png
+    width: 1200
+    height: 760
+    alt: 'View of an authorized client: the project title and an Under construction notice, on an almost empty page.'
+  - src: /projects/hub-gestao-projetos/acesso-negado.png
+    width: 1200
+    height: 760
+    alt: 'Unauthorized access screen, with the message that it was not possible to sign in with this account and a Try again button.'
+  - src: /projects/hub-gestao-projetos/login.png
+    width: 1200
+    height: 760
+    alt: 'Sign-in screen, with the text Sign in with the authorized Google account and a Sign in with Google button.'
+---
+
+A private site to manage projects I build for third parties: an administrator-only hub and one area per project, in pt-BR and en.
+
+## Context and problem
+
+A critical requirement of Hub is that one client never sees another's data, because it holds clients' personal data. Hub has a private administrator area and, for each project, its own area at `/p/<slug>`, with Google sign-in only for the e-mails the administrator has authorized. Nobody creates an account on their own.
+
+The focus of this case study is isolation between clients.
+
+## My role
+
+I am the only developer of Hub.
+
+## Technical decisions and why
+
+Isolation does not depend only on application code. The database applies RLS (row-level security), with separate roles for data and for authentication, **in addition to** the checks in the code: if one fails, the other still protects (defense in depth). The identity of each request reaches the database, and another client's, archived or nonexistent project returns the same 404, without showing that it exists.
+
+The diagram shows the path: the server checks the session, the transaction tells the database who the user is, the RLS policy filters the rows, and only the client's own project responds.
+
+<Diagram title="Row-level security isolation flow: the client's request reaches the server, which checks the session; the transaction tells the database who the user is; the row-level security policy filters the rows; the client's own project responds and someone else's project returns 404." caption="The path of a client's request to the data.">
+  <svg viewBox="0 0 320 344" width="320" height="344" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <defs>
+      <marker id="seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" fill="currentColor" stroke="none" />
+      </marker>
+    </defs>
+    <rect x="4" y="4" width="312" height="48" rx="6" />
+    <text x="160" y="33" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Client request</text>
+    <line x1="160" y1="52" x2="160" y2="76" markerEnd="url(#seta)" />
+    <rect x="4" y="76" width="312" height="48" rx="6" />
+    <text x="160" y="105" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">The server checks the session</text>
+    <line x1="160" y1="124" x2="160" y2="148" markerEnd="url(#seta)" />
+    <rect x="4" y="148" width="312" height="48" rx="6" />
+    <text x="160" y="168" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">The transaction tells the</text>
+    <text x="160" y="186" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">database who the user is</text>
+    <line x1="160" y1="196" x2="160" y2="220" markerEnd="url(#seta)" />
+    <rect x="4" y="220" width="312" height="48" rx="6" />
+    <text x="160" y="249" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">The RLS policy filters the rows</text>
+    <line x1="120" y1="268" x2="84" y2="292" markerEnd="url(#seta)" />
+    <line x1="200" y1="268" x2="236" y2="292" markerEnd="url(#seta)" />
+    <rect x="4" y="292" width="152" height="48" rx="6" />
+    <text x="80" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Client's own</text>
+    <text x="80" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">project: responds</text>
+    <rect x="164" y="292" width="152" height="48" rx="6" strokeDasharray="5 4" />
+    <text x="240" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Someone else's</text>
+    <text x="240" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">project: 404</text>
+  </svg>
+</Diagram>
+
+Other choices, each with its reason:
+
+- **Auth.js with Google and database sessions, no password.** It is the standard library for Next.js and avoids the e-mail and password flow: I do not store anyone's password.
+- **Drizzle, with explicit SQL for the policies** and the user's identity fixed inside each transaction, which works with the serverless database's connection pool.
+- **Isolation tests on a disposable local Postgres, without Docker**, for lack of disk space.
+
+## How it was tested
+
+The method combines unit tests with a real disposable database, isolation tests between projects, which are required to close any stage that touches data, and end-to-end tests in the browser.
+
+## Result and status
+
+Under development. Google sign-in restricted to authorized e-mails, the administrator hub, per-project access management, the client area and the switch between pt-BR and en already work. Questionnaires, progress, payments, client files, per-project themes and a public link do not exist yet. Two-step verification for the administrator is the planned next step.
+
+## Stack, links and screenshots
+
+The screenshots show the sign-in screen, the access-denied screen, the administrator hub, the management of a project and the client's view, with made-up data.
+
+## What I would do differently today
+
+For now, nothing: the project is still under development.
