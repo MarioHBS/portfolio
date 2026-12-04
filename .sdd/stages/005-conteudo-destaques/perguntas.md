@@ -89,4 +89,5 @@ Responda abaixo de cada pergunta, depois de "R:". Cada uma tem um **padrão**: e
   - R: sim, é minha.
 - **A-05 (confirmação).** O `TODO.md` do App 60+ é o backlog das "melhorias que eu faria diferente hoje"?
   - R: sim, é o `TODO.md` (2026-12-04). A 7ª seção cita só as melhorias de qualidade, em termos gerais.
-
+- **Biló, ficha §7 (respostas de 2026-12-04).** Cobrança, marca, colaboração, produção e 7ª seção.
+  - R: (1) mostrar o valor não quer dizer cobrar no envio; manter as capturas, que o texto já avisa serem de exemplo. (2) A identidade visual e as telas foram feitas pelo dono, com o Claude Design; o texto segue só com "contratado para site, sistema e identidade visual", sem citar IA (§4.2). (3) Único desenvolvedor. (4) O endereço está no ar. (5) A 7ª seção em áreas gerais serve.

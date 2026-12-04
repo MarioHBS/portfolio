@@ -125,7 +125,7 @@
   - em produção — ficha §5 e Q-007 (endereço informado pelo dono); sem números de uso — ficha §5 ("não comprovado").
   - 7ª seção — backlog do Biló, ficha §6, B-01, em termos gerais.
 - **Fora do texto, de propósito:** coautoria de IA nos commits (§4.2), nomes de terceiros, números de uso.
-- **Aberto para o dono:** se a captura 03 (valor de exemplo) fica ou é refeita; se aceita as áreas gerais da 7ª seção; se mais alguém atuou no Biló, incluindo o desenho da marca e das telas (ficha, perguntas 1, 7 e 8); se o endereço do Biló está no ar hoje.
+- **Respondido pelo dono (2026-12-04, `perguntas.md`):** capturas mantidas (valor mostrado não é cobrança no envio); identidade visual e telas feitas por ele, com o Claude Design; único desenvolvedor; endereço no ar (o `web-fetch` leu a home, o catálogo e um edital: HTTP 200, "inscrição gratuita: você só paga se o texto for aprovado" na home); 7ª seção geral aceita.
 
 ### Linha do tempo e stack (tarefa 9, 2026-12-04)
 
