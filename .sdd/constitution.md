@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 005-conteudo-destaques
-- **Next action:** implement the active stage following stages/005-conteudo-destaques/spec.md (começar pela tarefa 1 do todo.md; as fichas do Biló e do App 60+ chegam depois e entram como emenda)
-- **Last updated:** 2026-12-03
+- **State:** SPECIFYING
+- **Active stage:** 006-idioma-esperanto
+- **Next action:** load the sdd-specify skill (começar pela Q-010 e por um ADR que estenda o ADR-006; ver backlog.md#idioma-esperanto)
+- **Last updated:** 2026-12-04
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -203,7 +203,8 @@
 | 002 | modelo-de-conteudo | done | — | |
 | 003 | paginas-base | done | — | |
 | 004 | projetos | done | — | |
-| 005 | conteudo-destaques | in progress | — | |
+| 005 | conteudo-destaques | done | — | |
+| 006 | idioma-esperanto | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -227,7 +228,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| idioma-esperanto | pending | — | Esperanto como 3º idioma (Q-010); Origin: mudanca-do-cliente | |
 | curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original | |
 | seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original | |
 | publicacao | pending | — | Publicação; Origin: escopo-original | |
