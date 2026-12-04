@@ -80,3 +80,17 @@
   - "guarda dados pessoais de clientes" — D-018; testes de isolamento obrigatórios para fechar etapa — constitution do Hub §2.
   - sem "em produção", sem datas, sem número de teste, verificação em duas etapas só como próximo passo — H-01, H-02, spec §4.3.
 
+### sddkit (tarefa 6, 2026-12-04)
+
+- **Medição (spec "To measure", E-004):** clone do repositório público em pasta temporária, commit `e52cca8`, Python 3.12 em ambiente virtual novo, `HOME` e `USERPROFILE` em pasta temporária, Windows. Primeira execução: 846 aprovados, 2 ignorados, 1 falha (`tests/test_tracks.py::test_concurrent_incorporations_never_share_a_number`, "Permission denied" no `.lock`). O teste, repetido sozinho, passou. Segunda execução completa: **847 aprovados, 2 ignorados** (os dois exigem `rich` e `textual`, que o job de painel da integração contínua do projeto instala). O texto traz a contagem da segunda execução, com data e commit, e diz que houve uma falha na primeira.
+- **Painel sem caminho local:** `sddkit dashboard --ui web` em projeto de demonstração; varredura do HTML por `Users`, `Windows`, `scratchpad`, nome do dono e `C:\`: 0 ocorrências. A página não é editada, mas a linha `kit: v4.10.x` do bloco Overview é retirada antes da foto (S-02: sem número de versão).
+- **Capturas (as 2 abertas e vistas):** `painel.webp` (760 × 1351, 64 KB) e `doctor.webp` (792 × 430, 23 KB), só bloco `VP8 `, sem EXIF. O `doctor.webp` é uma página HTML com o texto real da saída de `sddkit doctor`, sem as linhas de caminho local, de executável e de versão. Projeto de demonstração: "projeto-demo", etapa "001-exemplo". Veredito: aprovadas.
+- **Backlog (S-05), conferido na branch `roadmap` (`docs/roadmap/06-ADIADOS.md`) e no clone:** A-08 (painel com servidor ou janela): o `--ui web` é HTML estático; A-09 (relatório entre projetos): não há comando `ws`; A-10 (checagem de tipos): o `ci.yml` só roda `pytest` e `ruff`. O texto cita as três em termos gerais, sem prometer entrega.
+- **Conferência:** `conferir-conteudo`, rodada 1 NÃO APTO (versão visível nas duas capturas; alt do doctor; ordem da contagem); corrigidos. Rodada 2: ver abaixo.
+- **Fonte das afirmações técnicas (repositório público, clone no commit `e52cca8`):**
+  - instalação básica só com a biblioteca padrão — `pyproject.toml`, `dependencies = []` e extras `dashboard-rich` e `dashboard-textual` opcionais.
+  - constitution, roadmap, etapas e CHANGELOG do projeto "nunca sobrescritos" — tabela "What it manages, and what it leaves alone" do `README.md` (coluna "Yours (never overwritten)").
+  - `doctor` só lê — `sddkit --help` ("audit .sdd/ (read-only)").
+  - integração contínua em Linux com Python 3.12 e 3.13, `pytest` e `ruff` — `.github/workflows/ci.yml` (`ubuntu-latest`; matriz `3.12` e `3.13`).
+  - Python 3.12 ou superior, MIT, `pipx` ou `uv` e não npm — `pyproject.toml` e `README.md`.
+- **Rodada 2 da conferência:** NÃO APTO por "cada achado traz o comando" (a captura mostra um aviso sem `fix:`), por fontes não registradas (acima) e por dois ajustes de alt e de "trecho da saída"; todos corrigidos. Rodada 3: ver abaixo.- **Rodada 3: APTO.** Observações respondidas: "atualização ao vivo" é o gatilho de retomada do A-08 em `06-ADIADOS.md` ("pedido concreto de janela nativa ou atualização ao vivo"); no `doctor.webp` nenhum cabeçalho foi cortado, pois a saída real começa pela linha de versão, seguida de linha em branco e de "ok no mojibake detected".

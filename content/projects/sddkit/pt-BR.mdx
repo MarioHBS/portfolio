@@ -1,0 +1,58 @@
+---
+title: sddkit
+summary: 'Ferramenta de linha de comando em Python que instala em um projeto um kit de desenvolvimento orientado a especificação para agentes de IA e audita o resultado.'
+areas: [dados-ia]
+type: produto
+featured: true
+order: 5
+period:
+  start: 2026
+stack: [Python, pytest]
+links:
+  code: https://github.com/MarioHBS/Protocolo-SDD
+screenshots:
+  - src: /projects/sddkit/painel.webp
+    width: 760
+    height: 1351
+    alt: 'Painel gerado pelo sddkit em um projeto de demonstração: visão geral com saúde 90 de 100, tamanho das seções da constitution, uma etapa em andamento e dois avisos do doctor, cada um com o comando de correção.'
+  - src: /projects/sddkit/doctor.webp
+    width: 792
+    height: 430
+    alt: 'Saída do sddkit doctor em um projeto de demonstração, mostrada em uma página HTML: verificações aprovadas e dois avisos, uma mesma etapa sem todo.md e sem evals.md; o aviso de evals traz o comando de correção.'
+hideWhenConservative: true
+---
+
+O sddkit instala em um projeto um kit de desenvolvimento orientado a especificação para agentes de IA, e audita o resultado. É uma ferramenta de linha de comando em Python, com licença MIT.
+
+## Contexto e problema
+
+No SDD (Spec-Driven Development), o projeto guarda as decisões em arquivos: o agente percorre estados (decidir, planejar, especificar, implementar e fechar), a constitution e as especificações das etapas são a fonte da verdade e o disco é o juiz.
+
+O sddkit partiu da ideia de outro kit de SDD que já existia. Criei o meu com mais funcionalidades, comandos e processos, com o objetivo de chegar a um resultado mais preciso; esse objetivo ainda não foi medido.
+
+## Meu papel
+
+Sou o único desenvolvedor do sddkit e o uso nos meus próprios projetos. Não afirmo que haja outros usuários.
+
+## Decisões técnicas e o porquê
+
+- **A CLI só copia, registra e audita.** O raciocínio fica nas instruções que rodam dentro do agente, não no código da ferramenta. A instalação básica não tem dependências além da biblioteca padrão do Python.
+- **Arquivos do kit e arquivos do projeto ficam separados.** Um manifesto registra os arquivos gerenciados, detecta edições feitas à mão e faz backup antes de substituir; a constitution, o roadmap e as etapas nunca são sobrescritos.
+- **Python, distribuído por `pipx` ou `uv`**, e não por npm, porque Python facilita o uso local. Publicar no npm continua como possibilidade futura, não como decisão descartada.
+- **O `doctor` audita o projeto sem alterá-lo** e indica o comando de correção nos achados que têm um.
+
+## Como foi testado
+
+Em 04/12/2026, no commit `e52cca8`, rodei a suíte com `pytest` em um clone do repositório, em Python 3.12 no Windows: na segunda execução completa, 847 testes passaram e 2 foram ignorados, por dependerem de pacotes opcionais do painel. Em uma primeira execução, um teste de concorrência entre processos falhou por trava de arquivo no Windows e passou ao ser repetido. A integração contínua do projeto roda em Linux, com Python 3.12 e 3.13.
+
+## Resultado e status
+
+Em desenvolvimento, com uso próprio. O código é público no GitHub, com licença MIT.
+
+## Stack, links e capturas
+
+As capturas foram geradas em um projeto de demonstração criado só para isso: o painel do `sddkit dashboard --ui web` e a saída do `sddkit doctor`, mostrada em uma página HTML com um trecho do texto da saída real (sem as linhas de caminho local, de executável e de versão), e não como imagem de terminal.
+
+## O que faria diferente hoje
+
+Há melhorias já listadas no backlog do repositório, cada uma adiada com um gatilho para ser retomada: checagem de tipos na integração contínua, um relatório agregado de vários projetos e um painel com atualização ao vivo. São intenções, sem data de entrega.
