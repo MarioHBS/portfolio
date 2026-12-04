@@ -13,7 +13,7 @@ content/
 public/projects/<slug>/         # capturas do projeto
 ```
 
-O **slug** é o nome da pasta: minúsculas, números e hífen (`k-entre-nos`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
+O **slug** é o nome da pasta: minúsculas, números e hífen (`meu-projeto`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
 
 ## Como adicionar um projeto
 

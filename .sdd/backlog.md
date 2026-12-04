@@ -2,22 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## conteudo-destaques
-
-**Origin.** escopo-original
-**Context.** Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-004), das datas (Q-005) e das demonstrações ao vivo (Q-007).
-**Footprints.** content/projects/**, public/projects/**
-
-**Tasks.**
-
-- [ ] Obter ou confirmar a autorização dos clientes dos projetos exibidos (Biló e demais)
-- [ ] Escrever o estudo de caso de cada um dos 5 destaques em pt-BR e en, com decisões técnicas e alternativas descartadas
-- [ ] Preparar capturas com dados fictícios ou desfocados e diagramas SVG (modelo de dados e controle de acesso)
-- [ ] Revisar cada texto e imagem contra a checklist de segurança da seção 10 do briefing
-- [ ] Modo conservador (D-012): marcar com `hideWhenConservative: true` todo projeto que destaque IA ou o sddkit e conferir que somem no build com `SITE_CONSERVATIVE_MODE=true`; as capturas ficam em `public/` e continuam acessíveis por URL (limitação registrada na spec da 003)
-- [ ] Herdado da 004: reescrever as asserções de `tests/build/projects.test.ts` e `tests/e2e/projects.spec.ts` que supõem o conteúdo real sem projeto (estado vazio e pasta `_vazio`) e seguir `docs/modelo-de-conteudo.md` ao escrever `Diagram` e links
-- [ ] Herdado da 004: revisar também `tests/e2e/pages.spec.ts`, cujo caso do Início supõe que não há destaques nem `article`
-
 ## curriculo-e-github
 
 **Origin.** escopo-original
@@ -27,8 +11,10 @@
 **Tasks.**
 
 - [ ] Publicar os PDFs em pt-BR e en e o botão de download no idioma ativo (RF-05)
-- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código; o Protocolo-SDD/sddkit leva `hideWhenConservative: true` (D-012, modo conservador omite o destaque do sddkit)
-- [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas
+- [ ] Cadastrar os projetos públicos (Placar interativo) com link para o código; o Protocolo-SDD/sddkit virou destaque (conteudo-destaques) e o Article CO2 fica fora por ora (Q-004)
+- [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas; o App 60+ Conexão Babaçu virou destaque (conteudo-destaques)
+- [ ] Rebalanceamento Inteligente em linha de tabela (saiu dos destaques em 2026-11-27): 2026 (commits de 02/2026 a 04/2026), sem testes automatizados achados, sem link; nunca abrir planilhas, JSON de carteira nem chaves do projeto. Depois, acrescentar `Python` à stack por evidência de Sobre (o sddkit fica oculto no modo conservador)
+- [ ] IESM Controle de Frequência e Reserva Lugar: trabalhos para clientes, liberados pelo dono em 2026-11-27 (a declaração do dono vale como autorização; não pedir comprovante)
 - [ ] Aplicar as regras de curadoria (EBAC em uma linha na formação, nada sob sigilo)
 
 ## seo-a11y-desempenho
@@ -64,6 +50,7 @@
 - [ ] Conferir os links externos com rel="noopener noreferrer"
 - [ ] Configurar o domínio e publicar em produção
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
+- [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 
 ## vitrine-dinamica
 

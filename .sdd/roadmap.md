@@ -22,7 +22,7 @@
 | 002   | modelo-de-conteudo | done    | —          | Esquema dos arquivos de `content/` (projetos e site), carregamento tipado por idioma e `checkContent` (mesmos projetos e campos nos dois idiomas) |
 | 003   | paginas-base       | done    | —          | Início (faixa azul, Ficha, destaques), Sobre, Contato com e-mail ofuscado, navegação, rodapé e o modo conservador (`SITE_CONSERVATIVE_MODE`, D-012); builds de variante para provar os dois modos |
 | 004   | projetos           | done    | —          | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
-| 005   | conteudo-destaques | pending | —          | 5 estudos de caso. Q-003, Q-004, Q-005, Q-007. See backlog.md#conteudo-destaques |
+| 005   | conteudo-destaques | pending | —          | 5 estudos de caso (Biló, App 60+, Fiado, Hub, sddkit), linha do tempo e stack por evidência |
 
 ---
 
