@@ -12,7 +12,7 @@
 
 ## Tasks
 
-- [ ] 1. Criar a branch `etapa-005-conteudo-destaques` a partir de `develop`, registrar no `checklist.md` o `git status` inicial dos repositórios de origem (Hub, Fiado, sddkit, App 60+ e Biló; E-018) e, com autorização do dono, commitar as mudanças de SDD e documentação já pendentes — *verified by:* `git status` limpo na branch
+- [x] 1. (2026-12-04, commit `f2079aa`; dono autorizou) Criar a branch `etapa-005-conteudo-destaques` a partir de `develop`, registrar no `checklist.md` o `git status` inicial dos repositórios de origem (Hub, Fiado, sddkit, App 60+ e Biló; E-018) e, com autorização do dono, commitar as mudanças de SDD e documentação já pendentes — *verified by:* `git status` limpo na branch
 - [ ] 2. Capa e galeria em retrato (§4.6) — *verified by:* `npm test` e e2e da fixture verdes
 - [ ] 3. Variante `real-conservative` (§4.9), com `SITE_CONTENT_DIR` fixado por variante e `out-conservative` no `exclude` do `tsconfig.json` — *verified by:* `npm run build:variants` gera as três saídas
 - [ ] 4. Fiado: copiar as 5 capturas e escrever `pt-BR.mdx` e `en.mdx` — *verified by:* `npm test` verde, `conferir-conteudo` APTO

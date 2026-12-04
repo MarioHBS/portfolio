@@ -46,7 +46,7 @@
 - **Obtained (antes, tarefa 1, 2026-12-04):**
   - Hub (branch `staging`, commit `8fc6dde`): `.sdd/.sdd-manifest.json` modificado e `.sdd/.session.json` não rastreado (mudanças do dono, pré-existentes).
   - Fiado (branch `v2.0`, commit `8884f4b`): 11 arquivos modificados ou removidos, 4 não rastreados, entre `.sdd/`, `lib/screens/clientes_screen.dart` e `test/screens/clientes_screen_dialog_test.dart` (trabalho em andamento do dono, pré-existente).
-  - App 60+: a pasta não é um repositório Git; sem `git status`. Conferir por listagem de arquivos antes e depois (data de modificação).
+  - App 60+ (repositório na subpasta do app, branch `tarefa/baseline`, commit `30cb709`): `git status` limpo. A pasta pai não é repositório.
   - sddkit: sem cópia local; o clone temporário é feito na tarefa 6, fora de qualquer repositório do dono.
   - Biló: caminho do repositório ainda não informado; registrar quando a ficha chegar.
   - "Depois" (tarefa 13): comparar com estas linhas; qualquer diferença nova vinda desta etapa é falha.
