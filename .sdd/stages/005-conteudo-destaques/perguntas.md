@@ -76,3 +76,15 @@ Responda abaixo de cada pergunta, depois de "R:". Cada uma tem um **padrão**: e
 
 - **G-01.** Em algum deles houve colaboração de outra pessoa? Padrão: desenvolvedor único.
   - R: No App 60+ houve contribuição externa: foi contratado um designer. Nos demais, desenvolvedor único.
+
+## Respostas da implementação (2026-12-04)
+
+- **T-03 (detalhe).** Qual texto da entrada 5 a empresa viu, e o inglês também?
+  - R: o texto proposto na spec §4.7, em pt e em en.
+- **T-02 (confirmação).** O honeypot da entrada 1 é o HoneypotLabsac da dissertação (UFMA, 2012)?
+  - R: sim, é o mesmo.
+- **F-02 (detalhe).** O teste informal do Fiado foi até 2023 ou só em 2022?
+  - R: foi até meados de 2025. O texto diz "de 2022 até meados de 2025".
+- **F-06 (detalhe).** A frase "a intenção é torná-lo um produto mais amplo, para outras pessoas" é sua?
+  - R: sim, é minha.
+

@@ -94,3 +94,11 @@
   - integração contínua em Linux com Python 3.12 e 3.13, `pytest` e `ruff` — `.github/workflows/ci.yml` (`ubuntu-latest`; matriz `3.12` e `3.13`).
   - Python 3.12 ou superior, MIT, `pipx` ou `uv` e não npm — `pyproject.toml` e `README.md`.
 - **Rodada 2 da conferência:** NÃO APTO por "cada achado traz o comando" (a captura mostra um aviso sem `fix:`), por fontes não registradas (acima) e por dois ajustes de alt e de "trecho da saída"; todos corrigidos. Rodada 3: ver abaixo.- **Rodada 3: APTO.** Observações respondidas: "atualização ao vivo" é o gatilho de retomada do A-08 em `06-ADIADOS.md` ("pedido concreto de janela nativa ou atualização ao vivo"); no `doctor.webp` nenhum cabeçalho foi cortado, pois a saída real começa pela linha de versão, seguida de linha em branco e de "ok no mojibake detected".
+
+### Linha do tempo e stack (tarefa 9, 2026-12-04)
+
+- **Declaração do dono sobre o CTO (T-03):** em 2026-12-03 declarou ter mostrado à empresa o texto do cargo; em 2026-12-04 confirmou que a empresa viu o texto proposto na spec §4.7 (entrada 5), em pt e em en, sem alteração. Registro em `perguntas.md`, "Respostas da implementação".
+- **Honeypot (T-02):** em 2026-12-04 o dono confirmou que o honeypot da entrada 1 é o HoneypotLabsac da dissertação (UFMA, 2012). A frase atribuída entrou na entrada 1, em pt e en, sem nome de autor nem de orientador.
+- **Stack por evidência (§4.8):** `Flutter` entra só com `fiado` por enquanto; a evidência `app60` entra com a tarefa 7, se a ficha do App 60+ confirmar. Nenhum item `dados-ia` (Python fica para `curriculo-e-github`). Todos os itens têm ao menos uma evidência que o estudo de caso cita no `stack` do front matter e que continua visível no modo conservador (os projetos citados não têm `hideWhenConservative`).
+- **Divergência da spec para o relatório (§7):** a spec §4.4 dizia que o Fiado foi testado informalmente em 2022–2023; o dono respondeu em 2026-12-04 que o teste foi até meados de 2025. O texto do Fiado diz "de 2022 até meados de 2025", e a frase sobre "produto mais amplo" foi confirmada como do dono.
+
