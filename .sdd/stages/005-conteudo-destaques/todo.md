@@ -25,10 +25,10 @@
 - [x] 11. (2026-12-04: `npm run verify` verde — 303 unitários, 47 de build, 104 e2e; os testes derivam os destaques existentes de `content/projects/`, e `content-real.test.ts` exige os 5) Reescrever os testes de build e e2e do conteúdo real (§4.9) — *verified by:* `npm run verify` verde
 - [x] 12. (2026-12-04: `lint:md` verde; capa, galeria e variantes documentadas) Atualizar `docs/modelo-de-conteudo.md` (capa, galeria, variantes) e `README.md` — *verified by:* `npm run lint:md` verde
 - [x] 13. (2026-12-04; veredito da reconferência delta no `checklist.md`) Conferência final com `conferir-conteudo` sobre todo o conteúdo e registro das evidências no `checklist.md`: tabela afirmação–fonte (E-004), lista de capturas com veredito (E-007), `git status` dos repositórios de origem antes e depois (E-018), declaração do dono sobre o texto do CTO e a confirmação do honeypot (T-02, T-03) — *verified by:* veredito e checklist da seção 10 no `checklist.md`
-- [ ] 14. Revisão visual (2 temas, 360 e 1280 px) e aprovação do dono — *verified by:* registro no `checklist.md`
+- [x] 14. (2026-12-04; dono declarou "aprovado"; registro nos cenários 3 e 4 do `checklist.md`) Revisão visual (2 temas, 360 e 1280 px) e aprovação do dono — *verified by:* registro no `checklist.md`
 
 ## Final check (before closing)
 
-- [ ] All evaluations in `evals.md` resolved, with evidence
-- [ ] Ground truth confirmed (claimed artifacts actually exist)
-- [ ] Nothing delivered by earlier stages was broken
+- [x] All evaluations in `evals.md` resolved, with evidence (E-002 a E-018 `[x]`, evidência nos cenários 1 a 5 do `checklist.md`; E-001 `[!]`, Node 25 em vez de 24)
+- [x] Ground truth confirmed (claimed artifacts actually exist) (2026-12-04: `npm run verify` refeito, código 0, 108 e2e; 5 pares de MDX e 23 capturas em disco)
+- [x] Nothing delivered by earlier stages was broken (os testes das etapas 001 a 004 estão no mesmo `verify` verde)

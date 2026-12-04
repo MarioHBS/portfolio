@@ -27,20 +27,20 @@
 - **Executed:** 2026-12-04 (tarefa 13); o diagrama a 360 px já foi visto na tarefa 5
 - **Call / action:** abrir cada captura (E-006, E-007); o diagrama nos dois temas, em 360 e 1280 px
 - **Expected:** sem dado sensível; rótulos legíveis
-- **Obtained:** 23 de 23 capturas abertas e aprovadas pelo executor e pelo conferente: Biló 6, App 60+ 5, Fiado 5, Hub 5, sddkit 2 (o veredito de cada uma está no bloco do projeto; nenhuma tem pessoa real, e-mail real, telefone, caminho local, barra de endereço ou token). O e2e confere o diagrama a 360 px (escala ≥ 0,85). A revisão visual completa nos dois temas e a 360 e 1280 px é a tarefa 14, do dono.
-- **Verdict:** capturas aprovadas; revisão visual pendente (tarefa 14).
+- **Obtained:** 23 de 23 capturas abertas e aprovadas pelo executor e pelo conferente: Biló 6, App 60+ 5, Fiado 5, Hub 5, sddkit 2 (o veredito de cada uma está no bloco do projeto; nenhuma tem pessoa real, e-mail real, telefone, caminho local, barra de endereço ou token). O e2e confere o diagrama a 360 px (escala ≥ 0,85). Revisão visual (tarefa 14): o dono rodou o site local e declarou "aprovado" em 2026-12-04, para Início, Sobre, lista e as 5 páginas, em `/pt/` e `/en/`, nos dois temas, a 360 e 1280 px (inclui o diagrama do Hub).
+- **Verdict:** aprovado (capturas pelo executor e pelo conferente; revisão visual pelo dono).
 
 ## Scenario 4 — Sobre, restrições e aprovação
 
-- **Executed:** 2026-12-04 (tarefa 13); a aprovação fica para a tarefa 14
+- **Executed:** 2026-12-04 (tarefas 13 e 14)
 - **Call / action:** leitura da página Sobre e declarações do dono: texto do CTO e versão mostrada, honeypot = HoneypotLabsac (T-02, T-03), aprovação (E-011, E-012, E-017)
 - **Expected:** conforme a spec §4.7 e §4.8; aprovação registrada
-- **Obtained:** T-03: o dono declarou em 2026-12-04 que já mostrou à empresa o texto da spec §4.7, em pt e em en, e que pode entrar; a entrada 5 é idêntica a esse texto. T-02: o dono confirmou em 2026-12-04 que o honeypot é o HoneypotLabsac da dissertação (UFMA, 2012); a frase é atribuída à dissertação do orientador, sem nome. O K Entre Nós aparece uma vez por idioma, só no título do cargo de CTO, e em nenhum outro arquivo nem nome de arquivo de `content/`, `messages/` e `public/` (o teste e o conferente). A stack de Sobre: cada item cita um estudo de caso que o menciona e que segue visível no modo conservador (o teste e o conferente). Aprovação do dono: pendente.
-- **Verdict:** pendente só a aprovação do dono (tarefa 14).
+- **Obtained:** T-03: o dono declarou em 2026-12-04 que já mostrou à empresa o texto da spec §4.7, em pt e em en, e que pode entrar; a entrada 5 é idêntica a esse texto. T-02: o dono confirmou em 2026-12-04 que o honeypot é o HoneypotLabsac da dissertação (UFMA, 2012); a frase é atribuída à dissertação do orientador, sem nome. O K Entre Nós aparece uma vez por idioma, só no título do cargo de CTO, e em nenhum outro arquivo nem nome de arquivo de `content/`, `messages/` e `public/` (o teste e o conferente). A stack de Sobre: cada item cita um estudo de caso que o menciona e que segue visível no modo conservador (o teste e o conferente). Aprovação do dono (E-017): declarada em 2026-12-04, na revisão visual da tarefa 14, com a palavra "aprovado", para os 5 estudos de caso e a página Sobre nos dois idiomas.
+- **Verdict:** aprovado.
 
 ## Scenario 5 — repositórios de origem
 
-- **Executed:** pendente
+- **Executed:** 2026-12-04 (tarefas 1 e 13)
 - **Call / action:** `git status` antes e depois em cada repositório lido (E-018)
 - **Expected:** sem mudança; nenhuma ação externa
 - **Obtained (antes, tarefa 1, 2026-12-04):**
