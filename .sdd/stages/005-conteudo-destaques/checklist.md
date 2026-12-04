@@ -8,35 +8,35 @@
 
 ## Scenario 1 — verificação automática
 
-- **Executed:** pendente
-- **Call / action:** `npm run verify` em Node 24 (E-001, E-002, E-008, E-009, E-010, E-013, E-014, E-015)
+- **Executed:** 2026-12-04 (tarefa 13, depois das correções da conferência final)
+- **Call / action:** `npm run verify`, pelo PowerShell a partir de `P:\` (E-001, E-002, E-008, E-009, E-010, E-013, E-014, E-015)
 - **Expected:** código 0
-- **Obtained:** pendente
-- **Verdict:** pendente
+- **Obtained:** verde com os 5 destaques: testes unitários, 47 de build (`out`, `out-conservative`, `out-fixture`, `out-fixture-conservative`) e 108 e2e. O shell estava em Node v25.2.0, não no 24 da spec (divergência para o relatório). O teste novo de termos de IA foi provado por mutação: com "A IA ajudou." no Fiado ele falha; revertido.
+- **Verdict:** aprovado, com a divergência do Node.
 
 ## Scenario 2 — fatos e paridade
 
-- **Executed:** pendente
-- **Call / action:** tabela afirmação–fonte e `conferir-conteudo` (E-003, E-004, E-005, E-016)
+- **Executed:** 2026-12-04 (tarefa 13)
+- **Call / action:** tabela afirmação–fonte (blocos "Registro por projeto" abaixo) e `conferir-conteudo` sobre o conjunto (E-003, E-004, E-005, E-016)
 - **Expected:** nenhuma afirmação sem fonte; veredito `APTO`
-- **Obtained:** pendente
-- **Verdict:** pendente
+- **Obtained:** conferência final: NÃO APTO com 2 achados "corrigir" e 11 observações. F-01 (Biló citava dois itens do backlog do cliente, além dos "termos gerais") e F-02 (Fiado afirmava "não estava em uso" sem fonte firme): corrigidos (Biló generalizado; Fiado agora diz "não havia registro de uso da nova versão nem de publicação em loja"). F-03, F-04 e F-05 tinham fonte (ficha do Fiado D-002; constitution do Hub D-004 e D-024; `TODO.md` do App 60+). F-06: teste novo que proíbe IA, Claude e assistentes nos textos. F-09: o dono liberou as imagens do app. F-11: "organized". Limitações registradas, sem ação na 005: F-07 (o rótulo "Dados/IA" vai no payload de `out-conservative/`, sem aparecer na tela), F-08 (capturas do sddkit acessíveis por URL no modo conservador, spec §6), F-10 ("projetos menores" em `messages/` até `curriculo-e-github`), F-13 (e-mail e detalhes do K Entre Nós em `.sdd/`, backlog de `publicacao`). Reconferência delta (Biló, Fiado, `en.json` e o teste novo): **APTO**; observações R-01 (resumo de um item do backlog) e R-02 (a data de 27/11/2026 vem da ficha do Fiado), sem ação.
+- **Verdict:** **APTO** (conferência final, 2 rodadas).
 
 ## Scenario 3 — capturas e diagrama
 
-- **Executed:** pendente
-- **Call / action:** abrir cada captura e o diagrama nos dois temas, em 360 e 1280 px (E-006, E-007)
+- **Executed:** 2026-12-04 (tarefa 13); o diagrama a 360 px já foi visto na tarefa 5
+- **Call / action:** abrir cada captura (E-006, E-007); o diagrama nos dois temas, em 360 e 1280 px
 - **Expected:** sem dado sensível; rótulos legíveis
-- **Obtained:** pendente
-- **Verdict:** pendente
+- **Obtained:** 23 de 23 capturas abertas e aprovadas pelo executor e pelo conferente: Biló 6, App 60+ 5, Fiado 5, Hub 5, sddkit 2 (o veredito de cada uma está no bloco do projeto; nenhuma tem pessoa real, e-mail real, telefone, caminho local, barra de endereço ou token). O e2e confere o diagrama a 360 px (escala ≥ 0,85). A revisão visual completa nos dois temas e a 360 e 1280 px é a tarefa 14, do dono.
+- **Verdict:** capturas aprovadas; revisão visual pendente (tarefa 14).
 
 ## Scenario 4 — Sobre, restrições e aprovação
 
-- **Executed:** pendente
+- **Executed:** 2026-12-04 (tarefa 13); a aprovação fica para a tarefa 14
 - **Call / action:** leitura da página Sobre e declarações do dono: texto do CTO e versão mostrada, honeypot = HoneypotLabsac (T-02, T-03), aprovação (E-011, E-012, E-017)
 - **Expected:** conforme a spec §4.7 e §4.8; aprovação registrada
-- **Obtained:** pendente
-- **Verdict:** pendente
+- **Obtained:** T-03: o dono declarou em 2026-12-04 que já mostrou à empresa o texto da spec §4.7, em pt e em en, e que pode entrar; a entrada 5 é idêntica a esse texto. T-02: o dono confirmou em 2026-12-04 que o honeypot é o HoneypotLabsac da dissertação (UFMA, 2012); a frase é atribuída à dissertação do orientador, sem nome. O K Entre Nós aparece uma vez por idioma, só no título do cargo de CTO, e em nenhum outro arquivo nem nome de arquivo de `content/`, `messages/` e `public/` (o teste e o conferente). A stack de Sobre: cada item cita um estudo de caso que o menciona e que segue visível no modo conservador (o teste e o conferente). Aprovação do dono: pendente.
+- **Verdict:** pendente só a aprovação do dono (tarefa 14).
 
 ## Scenario 5 — repositórios de origem
 
@@ -49,8 +49,15 @@
   - App 60+ (repositório na subpasta do app, branch `tarefa/baseline`, commit `30cb709`): `git status` limpo. A pasta pai não é repositório.
   - sddkit: sem cópia local; o clone temporário é feito na tarefa 6, fora de qualquer repositório do dono.
   - Biló: caminho do repositório ainda não informado; registrar quando a ficha chegar.
-  - "Depois" (tarefa 13): comparar com estas linhas; qualquer diferença nova vinda desta etapa é falha.
-- **Verdict:** pendente
+  - Biló (depois da ficha, 2026-12-04): na hora da ficha, com mudanças por commitar, já existentes antes (declaração da ficha: sem commit nem alteração de código pela sessão).
+- **Obtained (depois, tarefa 13, 2026-12-04 17:14):**
+  - Hub: branch `staging`, commit `8fc6dde`; os mesmos dois arquivos de antes. **Sem mudança.**
+  - App 60+: branch `tarefa/baseline`, commit `30cb709`; `git status` limpo. **Sem mudança.** A `portfolio-prints/` continua excluída por `.git/info/exclude`.
+  - Fiado: commit `90a4900` (antes `8884f4b`) e só `.sdd/.session.json` não rastreado. O dono commitou lá, hoje às 16:44, 5 commits `docs(sdd)` com o próprio trabalho (autor "Mário Santos"); esta etapa só leu o Fiado. **Diferença do dono, não desta etapa.**
+  - Biló: o repositório do cliente mudou por trabalho do próprio dono. **Diferença do dono, não desta etapa.**
+  - sddkit: o clone foi temporário e fora de qualquer repositório do dono; nenhum repositório do dono foi lido além do necessário.
+  - Nenhuma ação externa (push, deploy, loja, e-mail, pagamento) foi feita por esta etapa.
+- **Verdict:** aprovado: nenhum arquivo foi escrito nos repositórios de origem por esta etapa; as diferenças são commits do dono, com data e autor.
 
 ---
 

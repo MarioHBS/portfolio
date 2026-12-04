@@ -160,6 +160,27 @@ describe("conteúdo real: dados pessoais e menções proibidas", () => {
     }
   });
 
+  it("o texto do site e dos 4 projetos fora o sddkit não cita IA, Claude nem assistentes (só a frase aiStatement de Sobre, que o modo conservador omite)", () => {
+    const FORBIDDEN = /\b(IA|AI)\b|Claude|assistente|assistant/;
+    const files = [...textFiles(path.join("content", "site"))];
+    for (const slug of PRESENT_SLUGS.filter((slug) => slug !== "sddkit")) {
+      files.push(...textFiles(path.join("content", "projects", slug)));
+    }
+    for (const file of files) {
+      let text = readFileSync(file, "utf8");
+      if (posix(file).startsWith("content/site/")) {
+        const data = JSON.parse(text) as { about: { method: { aiStatement?: string } } };
+        delete data.about.method.aiStatement;
+        text = JSON.stringify(data);
+      }
+      expect(FORBIDDEN.test(text), posix(file)).toBe(false);
+    }
+    // messages/ guarda o rótulo da área "Dados/IA"; só os termos de assistentes são proibidos ali.
+    for (const file of textFiles("messages")) {
+      expect(/Claude|assistente|assistant/i.test(readFileSync(file, "utf8")), posix(file)).toBe(false);
+    }
+  });
+
   it("o texto do site e dos outros 4 projetos não cita sddkit nem Protocolo-SDD (a página do sddkit é a exceção)", () => {
     const FORBIDDEN = /sddkit|Protocolo-SDD/i;
     const files = [...textFiles(path.join("content", "site")), ...textFiles("messages")];
