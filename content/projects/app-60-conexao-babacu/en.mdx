@@ -1,0 +1,71 @@
+---
+title: App 60+ Conexão Babaçu
+summary: Literacy app for adults, especially people aged 60 or over, with six modules of exercises with sound and images. A prototype, tied to the Centelha II call.
+areas: [mobile]
+type: produto
+featured: true
+order: 2
+period:
+  start: 2023
+  end: 2024
+stack: [Flutter, Dart, flutter_modular, audioplayers, flutter_tts]
+links: {}
+screenshots:
+  - src: /projects/app-60-conexao-babacu/01-capa-consoantes.webp
+    width: 672
+    height: 420
+    alt: 'Top crop of Module 01: the instruction "Toque para ouvir as consoantes" ("Tap to hear the consonants") and the first letters, uppercase and lowercase, on cards.'
+  - src: /projects/app-60-conexao-babacu/02-ouvir-vogais.webp
+    width: 677
+    height: 568
+    alt: 'Module 01, screen 01/04: five cards with the vowels, uppercase and lowercase, and a Next button.'
+  - src: /projects/app-60-conexao-babacu/03-ouvir-consoantes.webp
+    width: 677
+    height: 568
+    alt: 'Module 01, screen 02/04: the consonants on cards arranged in a grid, and a Next button.'
+  - src: /projects/app-60-conexao-babacu/04-ligar-imagem-letra.webp
+    width: 677
+    height: 568
+    alt: 'Module 03, screen 03/04: initial letters on the left and, on the right, images of oranges, avocado, grapes and apples to match with the initial.'
+  - src: /projects/app-60-conexao-babacu/05-formar-palavra.webp
+    width: 677
+    height: 568
+    alt: 'Module 04, screen 04/04: an image of a tree, six empty slots and letter cards to unscramble and form the word.'
+---
+
+App 60+ Conexão Babaçu is a literacy app for adults, especially people aged 60 or over. The person hears letters, matches letters to images and forms words, in exercises with sound and images.
+
+## Context and problem
+
+The app is tied to the Centelha II call. The problem: teaching adults to read, especially those aged 60 or over. It has 6 modules, with 4 activities each, and 11 exercise types.
+
+The Git history starts on 17 Nov 2023, and 291 of the 298 commits are from 11/2023 to 08/2024. After that there are seven commits, in 2025 and 2026, covering build, dependencies, README, refactoring, tests and an improvement plan. The history does not mark where development ends and maintenance begins. The manifest version is 1.1.5.
+
+## My role
+
+I developed the app, with design by a contracted designer.
+
+## Technical decisions and why
+
+- **Flutter.** It produces native apps for several platforms from a single codebase.
+- **flutter_modular.** It was chosen to make the code easier to organize and maintain.
+- **Local content in the code.** That way the data is available offline. In the early testing phase, the fewer external dependencies, the better. The app has no server, database or user account and does not save progress.
+- **Images loaded at start.** The home screen loads the images right away, to keep them in cache (commit of 28 Aug 2024).
+
+## How it was tested
+
+It was tested by a few students, focused on usability. Pedagogical effectiveness was not evaluated, nor whether a teacher could use the app as a support tool.
+
+On 4 Dec 2026, `flutter test` ran 10 tests, and all of them passed. Two of the four test files do not compile with the version of `google_fonts` locked in the project (6.3.0) and never ran. On a copy with a local compatibility fix, 10 tests passed and 4 failed. `flutter test` does not cover integration tests, runs on physical devices or validation of use.
+
+## Result and status
+
+A prototype, at version 1.1.5. There is no record of publication in a store or of actual use; the site claims neither.
+
+## Stack, links and screenshots
+
+The screenshots show the app running in a browser, on a working copy with compatibility fixes made only for capturing; they do not show a device. They are screens from modules 1, 3 and 4: hearing vowels and consonants, matching letters to images and forming a word. They contain no personal data.
+
+## What I would do differently today
+
+What I would do differently is in the project's backlog: expanding the automated tests, structuring error handling and logs, reorganizing the architecture into layers and advancing on accessibility (screen reader, keyboard, contrast and larger fonts). These are listed improvements, not promised deliveries.

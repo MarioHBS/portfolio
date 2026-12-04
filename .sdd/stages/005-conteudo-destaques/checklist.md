@@ -95,6 +95,23 @@
   - Python 3.12 ou superior, MIT, `pipx` ou `uv` e não npm — `pyproject.toml` e `README.md`.
 - **Rodada 2 da conferência:** NÃO APTO por "cada achado traz o comando" (a captura mostra um aviso sem `fix:`), por fontes não registradas (acima) e por dois ajustes de alt e de "trecho da saída"; todos corrigidos. Rodada 3: ver abaixo.- **Rodada 3: APTO.** Observações respondidas: "atualização ao vivo" é o gatilho de retomada do A-08 em `06-ADIADOS.md` ("pedido concreto de janela nativa ou atualização ao vivo"); no `doctor.webp` nenhum cabeçalho foi cortado, pois a saída real começa pela linha de versão, seguida de linha em branco e de "ok no mojibake detected".
 
+### App 60+ Conexão Babaçu (tarefa 7, 2026-12-04)
+
+- **Ficha:** `portfolio-prints/ficha.md` na pasta do app (fora do Git, excluída por `.git/info/exclude`); código no commit `30cb709`, versão `1.1.5+4`. Resumida na spec §4.5, Emenda 1. `git status` do app limpo depois da sessão do prompt.
+- **Conferência:** `conferir-conteudo`, 2 rodadas. Rodada 1: NÃO APTO (C-01 e C-02: "o retorno serviu para ajustes" sem fonte registrada e só em um idioma com "only"; C-03: "versão atual" do `google_fonts`, a ficha diz só 6.3.0). Corrigidos, com O-01 a O-05. Rodada 2: **APTO**. Observações R-01 (o "nativos" é o termo do dono em A-04) e R-02 (tom) mantidas.
+- **Capturas (as 5 abertas e vistas pelo executor e pelo conferente):** `01-capa-consoantes` (672 × 420, 16:10), `02-ouvir-vogais`, `03-ouvir-consoantes`, `04-ligar-imagem-letra`, `05-formar-palavra` (677 × 568); só letras, ícones, frutas e uma árvore, sem pessoa, dado pessoal, barra de endereço, caminho ou versão. WebP só com o bloco `VP8 `, 8,5 a 19 KB (conferido por script). Veredito: aprovadas. O texto diz que são do navegador, de uma cópia com ajustes só para capturar.
+- **Afirmação — fonte:**
+  - alfabetização de adultos, em especial com 60 anos ou mais; ligado ao edital Centelha II — ficha §a (README e `pubspec.yaml`); "feito para o edital, mas fui eu quem desenvolveu" — A-01. Sem FAPEMA, sem patente.
+  - 6 módulos, 4 atividades cada, 11 tipos de exercício — ficha §c.
+  - 17/11/2023; 291 dos 298 commits entre 11/2023 e 08/2024 e 7 em 2025 e 2026 — ficha §b e `git log` do app, reconferido pelo executor (298 no total; por mês: 51, 37, 36, 3, 23, 60 e 81 em 2023-11 a 2024-08; 1, 2 e 4 depois). Versão 1.1.5 — ficha §b.
+  - Flutter, `flutter_modular`, conteúdo local no código — A-04; imagens carregadas no início — ficha §d (`6c9a338`, 28/08/2024).
+  - poucos alunos, foco em usabilidade, sem efetividade pedagógica nem uso por professor — A-03.
+  - `flutter test` em 04/12/2026: 10 passaram; 2 de 4 arquivos não compilam (`google_fonts` 6.3.0); na cópia com ajuste, 10 passaram e 4 falharam — ficha §e.
+  - sem loja nem uso comprovados — ficha §f e §h (aberta). Melhorias de qualidade do `TODO.md` (testes, erros e logs, camadas, acessibilidade) — ficha §g, A-05 confirmada em 2026-12-04; o item "Estruturar camadas" existe no `TODO.md` (linha 52).
+  - designer contratado — G-01.
+- **Fora do texto, de propósito:** incentivo do edital (relato sem data), letras invertidas no navegador (não reproduzido), recursos planejados do `TODO.md`, outras duas decisões de commit (sem motivo registrado).
+- **Aberto para o dono:** a licença das imagens do app (frutas, árvore, ícones, sons), que o designer contratado ou terceiros podem ter feito (O-07); não bloqueou a conferência.
+
 ### Linha do tempo e stack (tarefa 9, 2026-12-04)
 
 - **Declaração do dono sobre o CTO (T-03):** em 2026-12-03 declarou ter mostrado à empresa o texto do cargo; em 2026-12-04 confirmou que a empresa viu o texto proposto na spec §4.7 (entrada 5), em pt e em en, sem alteração. Registro em `perguntas.md`, "Respostas da implementação".

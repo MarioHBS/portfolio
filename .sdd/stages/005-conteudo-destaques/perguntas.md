@@ -87,4 +87,6 @@ Responda abaixo de cada pergunta, depois de "R:". Cada uma tem um **padrão**: e
   - R: foi até meados de 2025. O texto diz "de 2022 até meados de 2025".
 - **F-06 (detalhe).** A frase "a intenção é torná-lo um produto mais amplo, para outras pessoas" é sua?
   - R: sim, é minha.
+- **A-05 (confirmação).** O `TODO.md` do App 60+ é o backlog das "melhorias que eu faria diferente hoje"?
+  - R: sim, é o `TODO.md` (2026-12-04). A 7ª seção cita só as melhorias de qualidade, em termos gerais.
 

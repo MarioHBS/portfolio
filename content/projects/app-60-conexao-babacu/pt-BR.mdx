@@ -1,0 +1,71 @@
+---
+title: App 60+ Conexão Babaçu
+summary: Aplicativo de alfabetização para adultos, em especial para quem tem 60 anos ou mais, com seis módulos de exercícios com som e imagem. Protótipo, ligado ao edital Centelha II.
+areas: [mobile]
+type: produto
+featured: true
+order: 2
+period:
+  start: 2023
+  end: 2024
+stack: [Flutter, Dart, flutter_modular, audioplayers, flutter_tts]
+links: {}
+screenshots:
+  - src: /projects/app-60-conexao-babacu/01-capa-consoantes.webp
+    width: 672
+    height: 420
+    alt: 'Recorte superior do Módulo 01: a instrução "Toque para ouvir as consoantes" e as primeiras letras, maiúscula e minúscula, em cartões.'
+  - src: /projects/app-60-conexao-babacu/02-ouvir-vogais.webp
+    width: 677
+    height: 568
+    alt: 'Módulo 01, tela 01/04: cinco cartões com as vogais, maiúscula e minúscula, e o botão Avançar.'
+  - src: /projects/app-60-conexao-babacu/03-ouvir-consoantes.webp
+    width: 677
+    height: 568
+    alt: 'Módulo 01, tela 02/04: as consoantes em cartões organizados em grade e o botão Avançar.'
+  - src: /projects/app-60-conexao-babacu/04-ligar-imagem-letra.webp
+    width: 677
+    height: 568
+    alt: 'Módulo 03, tela 03/04: letras iniciais à esquerda e, à direita, imagens de laranja, abacate, uvas e maçãs para ligar à inicial.'
+  - src: /projects/app-60-conexao-babacu/05-formar-palavra.webp
+    width: 677
+    height: 568
+    alt: 'Módulo 04, tela 04/04: imagem de uma árvore, seis espaços vazios e cartões de letras para desembaralhar e formar a palavra.'
+---
+
+O App 60+ Conexão Babaçu é um aplicativo de alfabetização para adultos, em especial para pessoas com 60 anos ou mais. A pessoa ouve letras, liga letras a imagens e forma palavras, em exercícios com som e imagem.
+
+## Contexto e problema
+
+O app está ligado ao edital Centelha II. O problema: alfabetizar adultos, em especial quem tem 60 anos ou mais. Ele tem 6 módulos, com 4 atividades cada, e 11 tipos de exercício.
+
+O histórico no Git começa em 17/11/2023, e 291 dos 298 commits são de 11/2023 a 08/2024. Depois há sete commits, em 2025 e 2026, de build, dependências, README, refatoração, testes e plano de melhorias. O histórico não marca onde o desenvolvimento termina e a manutenção começa. A versão do manifesto é a 1.1.5.
+
+## Meu papel
+
+Desenvolvi o app, com design de designer contratado.
+
+## Decisões técnicas e o porquê
+
+- **Flutter.** Ele gera aplicativos nativos para várias plataformas com um único código.
+- **flutter_modular.** Foi escolhido para facilitar a organização e a manutenção do código.
+- **Conteúdo local no código.** Assim os dados ficam disponíveis offline. Na fase inicial de testes, quanto menos dependências externas, melhor. O app não tem servidor, banco nem conta de usuário e não guarda progresso.
+- **Imagens carregadas no início.** A tela inicial carrega as imagens logo de começo, para mantê-las em cache (commit de 28/08/2024).
+
+## Como foi testado
+
+Foi testado por poucos alunos, com foco em usabilidade. Não foram avaliadas a efetividade pedagógica nem a possibilidade de um professor usar o app como ferramenta auxiliar.
+
+Em 04/12/2026, o `flutter test` executou 10 testes, e todos passaram. Dois dos quatro arquivos de teste não compilam com a versão do `google_fonts` travada no projeto (6.3.0) e não chegaram a rodar. Numa cópia com um ajuste local de compatibilidade, 10 testes passaram e 4 falharam. O `flutter test` não cobre testes de integração, execução em aparelhos físicos nem validação de uso.
+
+## Resultado e status
+
+Protótipo, na versão 1.1.5. Sem registro de publicação em loja nem de uso efetivo; o site não afirma nenhum dos dois.
+
+## Stack, links e capturas
+
+As capturas mostram o app rodando no navegador, em uma cópia de trabalho com ajustes de compatibilidade feitos só para capturar; elas não mostram um aparelho. São telas dos módulos 1, 3 e 4: ouvir vogais e consoantes, ligar letras a imagens e formar uma palavra. Não há dados pessoais nelas.
+
+## O que faria diferente hoje
+
+O que eu faria diferente está no backlog do projeto: ampliar os testes automatizados, estruturar o tratamento de erros e os logs, reorganizar a arquitetura em camadas e avançar na acessibilidade (leitor de tela, teclado, contraste e fontes maiores). São melhorias listadas, não entregas prometidas.
