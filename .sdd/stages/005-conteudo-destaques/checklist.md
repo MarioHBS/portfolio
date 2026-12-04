@@ -102,3 +102,8 @@
 - **Stack por evidência (§4.8):** `Flutter` entra só com `fiado` por enquanto; a evidência `app60` entra com a tarefa 7, se a ficha do App 60+ confirmar. Nenhum item `dados-ia` (Python fica para `curriculo-e-github`). Todos os itens têm ao menos uma evidência que o estudo de caso cita no `stack` do front matter e que continua visível no modo conservador (os projetos citados não têm `hideWhenConservative`).
 - **Divergência da spec para o relatório (§7):** a spec §4.4 dizia que o Fiado foi testado informalmente em 2022–2023; o dono respondeu em 2026-12-04 que o teste foi até meados de 2025. O texto do Fiado diz "de 2022 até meados de 2025", e a frase sobre "produto mais amplo" foi confirmada como do dono.
 
+### `tests/unit/content-real.test.ts` (tarefa 10, 2026-12-04)
+
+- 20 testes verdes. Mutação feita de propósito e revertida (`git checkout`): "K Entre Nós" no Fiado, "sddkit" no Hub, um e-mail e um telefone no Fiado; cada uma derrubou 1 teste.
+- **Pendência que as tarefas 7 e 8 precisam fechar:** a constante `PENDING_SLUGS` do teste lista `antologias-bilo` e `app-60-conexao-babacu`, ainda sem ficha. Cada tarefa remove o seu slug ao terminar; com a lista vazia, o teste exige os 5 destaques na ordem de §4.1. A etapa não fecha com `PENDING_SLUGS` não vazia.
+
