@@ -51,3 +51,21 @@
   - Biló: caminho do repositório ainda não informado; registrar quando a ficha chegar.
   - "Depois" (tarefa 13): comparar com estas linhas; qualquer diferença nova vinda desta etapa é falha.
 - **Verdict:** pendente
+
+---
+
+## Registro por projeto (E-004, E-007, E-016)
+
+### Fiado (tarefa 4, 2026-12-04)
+
+- **Conferência:** `conferir-conteudo`, 2 rodadas. Rodada 1: NÃO APTO (C-01 "a cada lançamento" sem fonte; C-02 data em inglês ambígua). Corrigidos, com C-03, C-04 e C-07. Rodada 2: **APTO**; observações D-01 e D-02 respondidas pela ficha (`ficha.md`, "Como é testado" e "Status atual"); D-03 e D-04 aplicadas.
+- **Capturas (todas abertas e vistas pelo executor):** `01-lista-clientes`, `02-detalhe-cliente`, `03-nova-compra`, `05-resumo`, `06-historico`; nomes e valores fictícios, sem dado real, sem notificação na barra de status; WebP só com bloco `VP8 `, 42 a 60 KB. Veredito: aprovadas. A `04-pagamento` não foi usada.
+- **Afirmação — fonte:**
+  - clientes, compras, pagamentos, saldo e histórico; "no lugar do caderno" — ficha §2 "O que é".
+  - gerações e datas (09/2022–03/2023; Compose com commits em 2023, 2025 e 2026; Flutter v2 desde 05/2026) — ficha §2 "Gerações".
+  - modo Local ou Nuvem, repositório abstrato, saldo em cache em lote atômico, lançamentos na coleção do comércio, notificações locais, push adiado — ficha §2 "Decisões" (D-001 a D-006).
+  - voltar ao Flutter, Hive, SQLite→Hive e Cloudinary→Firebase Storage — respostas F-03 e F-07 em `perguntas.md`.
+  - 134 testes em 27/11/2026; 10 de integração em 8 fluxos em 09/11/2026, defeito do PIN corrigido na mesma etapa; fora da suíte e sem integração contínua — ficha §2 "Como é testado".
+  - testada informalmente por uma pessoa em um pequeno comércio; nova versão sem uso nem loja em 27/11/2026 — F-02, F-03 e ficha §2 "Status atual".
+  - "intenção de produto mais amplo" — spec §4.4 (resolvida pelo dono em 2026-12-03); pendente de confirmação direta, junto com "até 2023" (C-05, C-06).
+

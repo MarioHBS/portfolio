@@ -1,0 +1,71 @@
+---
+title: Fiado
+summary: Aplicativo para pequenos comércios e prestadores de serviço controlarem as vendas "no fiado", com clientes, compras, pagamentos, saldo e histórico, no lugar do caderno.
+areas: [mobile]
+type: produto
+featured: true
+order: 3
+period:
+  start: 2022
+stack: [Flutter, Dart, Riverpod, Firebase, Firestore, Kotlin, Jetpack Compose]
+links: {}
+screenshots:
+  - src: /projects/fiado/01-lista-clientes.webp
+    width: 720
+    height: 1605
+    alt: 'Tela "Devedores" do app, com busca e nomes fictícios agrupados por letra, cada um com saldo e situação. Ana, Bento e Dora aparecem como pendentes; Capivara Teste está zerado.'
+  - src: /projects/fiado/02-detalhe-cliente.webp
+    width: 720
+    height: 1605
+    alt: 'Perfil de Ana Exemplo com dívida de R$ 54,00, botões WhatsApp, Extrato e Chave Pix e lançamentos de novembro de 2026, entre eles um pagamento de R$ 30,00.'
+  - src: /projects/fiado/03-nova-compra.webp
+    width: 720
+    height: 1605
+    alt: 'Formulário "Novo lançamento" com a opção "A dever" selecionada, valor R$ 23,50, descrição "Frutas e verduras", data 27/11/2026 e botão "Confirmar lançamento".'
+  - src: /projects/fiado/05-resumo.webp
+    width: 720
+    height: 1605
+    alt: 'Tela "Resumo": R$ 349,55 a receber, 5 clientes com dívida, 2 zerados e 8 cadastrados, e o ranking dos maiores devedores, todos com nomes fictícios.'
+  - src: /projects/fiado/06-historico.webp
+    width: 720
+    height: 1605
+    alt: 'Tela "Histórico" com lançamentos fictícios agrupados por data, de 27 a 24/11/2026: pagamentos em verde e uma compra em vermelho.'
+---
+
+O Fiado foi pensado para substituir o caderno em que pequenos comércios e prestadores de serviço anotam o que vendem "no fiado". Ele guarda clientes, compras, pagamentos, saldo e histórico.
+
+## Contexto e problema
+
+O app nasceu da ideia de uma pessoa, que o testou em um pequeno comércio entre 2022 e 2023. O problema: quem vende fiado precisa saber quanto cada cliente deve e o que já pagou.
+
+O app teve três gerações. A primeira, em Flutter, é de 09/2022 a 03/2023. Depois vieram um protótipo e uma versão nativa em Kotlin com Jetpack Compose, com commits em 2023, 2025 e 2026. Desde 05/2026 desenvolvo a segunda versão em Flutter, a atual.
+
+## Meu papel
+
+Sou o único desenvolvedor do Fiado.
+
+## Decisões técnicas e o porquê
+
+- **Voltar ao Flutter.** A primeira versão parou por conflito de bibliotecas. O Compose não entregou o mesmo visual e as mesmas funcionalidades, e por isso a segunda versão voltou ao Flutter.
+- **Local ou Nuvem.** O app funciona sem conta (modo Local) ou sincronizado (modo Nuvem), com um repositório abstrato por funcionalidade. Assim a experiência é a mesma nos dois modos. Na primeira versão o armazenamento era local, em Hive, porque quem testava não queria sincronização online; o Hive se mostrou instável e sua arquitetura não ajudava a montar relações complexas. Troquei também o SQLite pelo Hive e o Cloudinary pelo Firebase Storage, em cada caso por limitações das bibliotecas, que não atendiam ao projeto.
+- **Saldo em cache.** O saldo de cada cliente fica guardado e é atualizado em lote atômico, em vez de ser recalculado a partir de todo o histórico.
+- **Lançamentos na coleção do comércio.** Eles ficam em uma coleção do comércio, e não dentro de cada cliente, para não duplicar dados e permitir um histórico global.
+- **Notificações locais.** No MVP, só locais; o envio por push ficou adiado.
+
+## Como foi testado
+
+Em 27/11/2026, 134 testes de unidade e de widget passaram. Em 09/11/2026, 10 testes de integração, em 8 fluxos, passaram em um aparelho físico, no modo Local; essa suíte achou um defeito que impedia gravar o PIN do bloqueio, corrigido na mesma fase do projeto.
+
+Ficam fora dos testes automatizados o modo Nuvem, a biometria, os contatos, a galeria, o compartilhamento e a exportação em CSV, e o projeto não tem integração contínua. O modo Nuvem funcionava na última verificação que fiz.
+
+## Resultado e status
+
+Em desenvolvimento. A primeira versão foi testada informalmente por uma pessoa, em um pequeno comércio, em 2022 e 2023. A nova versão ainda não estava em uso nem publicada em loja em 27/11/2026. A intenção é torná-lo um produto mais amplo, para outras pessoas.
+
+## Stack, links e capturas
+
+As capturas mostram a nova versão em um aparelho Android, com nomes e valores inventados: a lista de clientes, o perfil de um cliente, o formulário de lançamento, o resumo e o histórico.
+
+## O que faria diferente hoje
+
+Criaria testes automatizados para o modo Nuvem, para evitar regressões, e revisaria a arquitetura para facilitar a manutenção.

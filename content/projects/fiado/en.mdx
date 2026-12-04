@@ -1,0 +1,71 @@
+---
+title: Fiado
+summary: An app for small shops and service providers to track sales "on credit", with customers, purchases, payments, balance and history, in place of the notebook.
+areas: [mobile]
+type: produto
+featured: true
+order: 3
+period:
+  start: 2022
+stack: [Flutter, Dart, Riverpod, Firebase, Firestore, Kotlin, Jetpack Compose]
+links: {}
+screenshots:
+  - src: /projects/fiado/01-lista-clientes.webp
+    width: 720
+    height: 1605
+    alt: 'The app''s "Devedores" (debtors) screen, with a search field and made-up names grouped by letter, each with balance and status. Ana, Bento and Dora are pending; Capivara Teste is settled.'
+  - src: /projects/fiado/02-detalhe-cliente.webp
+    width: 720
+    height: 1605
+    alt: 'Profile of Ana Exemplo showing an R$ 54.00 debt, WhatsApp, statement and Pix key buttons, and November 2026 entries, including an R$ 30.00 payment.'
+  - src: /projects/fiado/03-nova-compra.webp
+    width: 720
+    height: 1605
+    alt: '"New entry" form with the "owes" option selected, amount R$ 23.50, description "Frutas e verduras" (fruit and vegetables), date 27/11/2026 and a "Confirm entry" button.'
+  - src: /projects/fiado/05-resumo.webp
+    width: 720
+    height: 1605
+    alt: 'Summary screen with R$ 349.55 receivable, 5 customers in debt, 2 settled and 8 registered, and a ranking of the largest debtors, all with made-up names.'
+  - src: /projects/fiado/06-historico.webp
+    width: 720
+    height: 1605
+    alt: 'History screen with made-up entries grouped by date, 27 to 24 November 2026: payments in green and one purchase in red.'
+---
+
+Fiado is meant to replace the notebook where small shops and service providers write down what they sell "on credit". It keeps customers, purchases, payments, balance and history.
+
+## Context and problem
+
+The app grew out of one person's idea; that person tested it in a small shop between 2022 and 2023. The problem: whoever sells on credit needs to know how much each customer owes and what they have already paid.
+
+The app has had three generations. The first, in Flutter, runs from 09/2022 to 03/2023. Then came a prototype and a native version in Kotlin with Jetpack Compose, with commits in 2023, 2025 and 2026. Since 05/2026 I have been building the second Flutter version, the current one.
+
+## My role
+
+I am the only developer of Fiado.
+
+## Technical decisions and why
+
+- **Going back to Flutter.** The first version stopped because of library conflicts. Compose did not deliver the same look and the same features, which is why the second version went back to Flutter.
+- **Local or Cloud.** The app works without an account (Local mode) or synced (Cloud mode), with an abstract repository for each feature. That way the experience is the same in both modes. In the first version storage was local, in Hive, because the person testing did not want online sync; Hive proved unstable and its architecture did not help to build complex relations. I also swapped SQLite for Hive and Cloudinary for Firebase Storage, in each case because of library limitations that did not meet the project's needs.
+- **Cached balance.** Each customer's balance is stored and updated in an atomic batch, instead of being recalculated from the whole history.
+- **Entries in the shop's collection.** They live in one collection of the shop, not inside each customer, to avoid duplicated data and allow a global history.
+- **Local notifications.** In the MVP, local only; push delivery was postponed.
+
+## How it was tested
+
+On 27 Nov 2026, 134 unit and widget tests passed. On 9 Nov 2026, 10 integration tests, in 8 flows, passed on a physical device, in Local mode; that suite found a defect that prevented saving the lock PIN, fixed in the same phase of the project.
+
+Cloud mode, biometrics, contacts, the gallery, sharing and CSV export are outside the automated tests, and the project has no continuous integration. Cloud mode worked the last time I checked it.
+
+## Result and status
+
+Under development. The first version was tested informally by one person, in a small shop, in 2022 and 2023. As of 27 Nov 2026, the new version is not yet in use or published in a store. The intention is to make it a broader product, for other people.
+
+## Stack, links and screenshots
+
+The screenshots show the new version on an Android device, with made-up names and amounts: the customer list, a customer's profile, the entry form, the summary and the history.
+
+## What I would do differently today
+
+I would create automated tests for Cloud mode, to prevent regressions, and review the architecture to make it easier to maintain.
