@@ -26,4 +26,4 @@ O site construído fica em `out/` e é servido por `npm start`.
 
 O conteúdo (projetos e textos do site) vive em `content/`; veja [docs/modelo-de-conteudo.md](docs/modelo-de-conteudo.md) para adicionar um projeto e para o **modo conservador** (`SITE_CONSERVATIVE_MODE`, modelo em `.env.example`; lido no build, então mudar exige novo deploy). Antes de escrever um estudo de caso, leia [como ele aparece e o que o corpo aceita](docs/modelo-de-conteudo.md#como-o-estudo-de-caso-aparece).
 
-O e2e precisa dos três sites construídos: rode `npm run build && npm run build:variants` antes de `npm run test:e2e`.
+O e2e precisa dos sites construídos (`out/` e as variantes): rode `npm run build && npm run build:variants` antes de `npm run test:e2e`. `npm run build:variants` gera também `out-conservative/`, o conteúdo real em modo conservador, que os testes de build conferem.

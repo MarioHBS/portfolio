@@ -1,42 +1,100 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { realProjects } from "./helpers/real-content";
 
-// Conteúdo real, ainda sem projeto (porta 3200). A etapa conteudo-destaques reescreve estas asserções.
+// Conteúdo real em modo normal (porta 3200): os destaques de content/projects/ (etapa 005, spec §4.9).
+const LOCALES = [
+  { path: "pt", content: "pt-BR", title: "Projetos", area: "Área", all: "Todas as áreas", mobile: "Mobile", cards: "Estudos de caso" },
+  { path: "en", content: "en", title: "Projects", area: "Area", all: "All areas", mobile: "Mobile", cards: "Case studies" },
+] as const;
 
-for (const [locale, title, empty, intro] of [
-  ["pt", "Projetos", "Os estudos de caso estão sendo preparados.", "Filtre por área e por tipo."],
-  ["en", "Projects", "The case studies are being prepared.", "Filter by area and by type."],
-] as const) {
-  test(`/${locale}/projetos/ mostra o estado vazio, sem filtros, com Projetos marcado no Header`, async ({ page }) => {
-    await page.goto(`/${locale}/projetos/`);
-    const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { level: 1 })).toHaveText(title);
-    await expect(main).toContainText(empty);
-    await expect(main).not.toContainText(intro);
-    await expect(page.getByRole("radio")).toHaveCount(0);
-    await expect(page.getByRole("table")).toHaveCount(0);
-    await expect(page.getByRole("banner").getByRole("link", { name: title, exact: true })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+const horizontalOverflow = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+for (const locale of LOCALES) {
+  const projects = realProjects(locale.content);
+  const mobile = projects.filter((project) => project.areas.includes("mobile"));
+
+  test.describe(`/${locale.path}/projetos/`, () => {
+    test("mostra um cartão por estudo de caso, em ordem, com Projetos marcado no Header", async ({ page }) => {
+      await page.goto(`/${locale.path}/projetos/`);
+      const main = page.getByRole("main");
+      await expect(main.getByRole("heading", { level: 1 })).toHaveText(locale.title);
+      await expect(main.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(projects.map((p) => p.title));
+      await expect(page.getByRole("table")).toHaveCount(0);
+      await expect(page.getByRole("radio").first()).toBeEnabled();
+      await expect(page.getByRole("banner").getByRole("link", { name: locale.title, exact: true })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+    });
+
+    test("o filtro por área Mobile deixa só os projetos mobile", async ({ page }) => {
+      await page.goto(`/${locale.path}/projetos/`);
+      const areas = page.getByRole("group", { name: locale.area });
+      await areas.getByRole("radio", { name: locale.mobile }).check();
+      await expect(page.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(mobile.map((p) => p.title));
+      await areas.getByRole("radio", { name: locale.all }).check();
+      await expect(page.getByRole("article")).toHaveCount(projects.length);
+    });
   });
 }
 
-test("a página sentinela responde 200, é noindex e não tem a lista nem os filtros", async ({ page }) => {
+test("a pasta sentinela não existe mais", async ({ page }) => {
   const response = await page.goto("/pt/projetos/_vazio/");
-  expect(response?.status()).toBe(200);
-  await expect(page.locator('meta[name="robots"][content="noindex"]').first()).toBeAttached();
-  await expect(page.getByRole("heading", { level: 1, name: "Projetos" })).toHaveCount(0);
-  await expect(page.getByRole("radio")).toHaveCount(0);
+  expect(response?.status()).toBe(404);
+});
+
+test.describe("capa e galeria (spec §4.6)", () => {
+  test("a capa do cartão tem no máximo 0,63 da largura", async ({ page }) => {
+    for (const path of ["/pt/", "/pt/projetos/"]) {
+      await page.goto(path);
+      for (const cover of await page.getByRole("article").getByRole("img").all()) {
+        const box = await cover.boundingBox();
+        expect(box, path).not.toBeNull();
+        expect(box!.height / box!.width, path).toBeLessThanOrEqual(0.63);
+      }
+    }
+  });
+
+  test("a galeria do Fiado, só com capturas em retrato, ganha o leiaute próprio", async ({ page }) => {
+    await page.goto("/pt/projetos/fiado/");
+    const gallery = page.locator("div[data-layout]");
+    await expect(gallery).toHaveAttribute("data-layout", "portrait");
+    await expect(gallery.getByRole("img")).toHaveCount(5);
+    for (const image of await gallery.getByRole("img").all()) {
+      const box = await image.boundingBox();
+      expect(box!.width).toBeLessThanOrEqual(320 + 2);
+      expect(box!.height).toBeGreaterThan(box!.width);
+    }
+  });
+
+  test("a galeria do Hub, em paisagem, fica com o leiaute padrão", async ({ page }) => {
+    await page.goto("/pt/projetos/hub-gestao-projetos/");
+    await expect(page.locator("div[data-layout]")).toHaveCount(0);
+  });
 });
 
 test.describe("360 px de largura", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  for (const path of ["/pt/projetos/", "/en/projetos/"]) {
-    test(`${path} não rola na horizontal`, async ({ page }) => {
-      await page.goto(path);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      expect(overflow).toBeLessThanOrEqual(0);
-    });
+  const paths = ["", "projetos/", "sobre/", ...realProjects("pt-BR").map((project) => `projetos/${project.slug}/`)];
+  for (const lang of ["pt", "en"]) {
+    for (const path of paths) {
+      test(`/${lang}/${path} não rola na horizontal`, async ({ page }) => {
+        await page.goto(`/${lang}/${path}`);
+        expect(await horizontalOverflow(page)).toBeLessThanOrEqual(0);
+      });
+    }
   }
+
+  test("o diagrama do Hub cabe e fica legível", async ({ page }) => {
+    await page.goto("/pt/projetos/hub-gestao-projetos/");
+    const figure = page.locator("figure").first();
+    await figure.scrollIntoViewIfNeeded();
+    const svg = figure.locator("svg");
+    const box = await svg.boundingBox();
+    expect(box!.width).toBeLessThanOrEqual(360);
+    // Escala do desenho (viewBox de 320): abaixo de 0,85 o texto de 14 unidades passa a menos de 12 px.
+    expect(box!.width / 320).toBeGreaterThanOrEqual(0.85);
+  });
 });

@@ -44,9 +44,9 @@
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
 - **State:** SPECIFYING
-- **Active stage:** 005-conteudo-destaques
-- **Next action:** load the sdd-specify skill and specify stage 005-conteudo-destaques
-- **Last updated:** 2026-11-27
+- **Active stage:** 006-idioma-esperanto
+- **Next action:** load the sdd-specify skill (começar pela Q-010 e por um ADR que estenda o ADR-006; ver backlog.md#idioma-esperanto)
+- **Last updated:** 2026-12-04
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -136,13 +136,14 @@
 |-------|------------------------------|------------------|--------|
 | Q-001 | (bloqueia a etapa vitrine-dinamica) Pós-MVP: qual será o conjunto de recursos dinâmicos da vitrine (animações de entrada, interações, demonstrações vivas dos projetos)? Fica para a etapa vitrine-dinamica, depois do MVP, e precisa respeitar prefers-reduced-motion, Lighthouse ≥ 90 e WCAG AA. | no | open |
 | Q-002 | (bloqueia a etapa publicacao) Domínio próprio (ex.: nome.dev) ou o subdomínio da Vercel? | no | open |
-| Q-003 | (bloqueia a etapa conteudo-destaques) Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?) | no | open |
-| Q-004 | (bloqueia a etapa conteudo-destaques) Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado. | no | open |
-| Q-005 | (bloqueia a etapa conteudo-destaques) Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro. | no | open |
+| Q-003 | (bloqueia a etapa conteudo-destaques) Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?) | no | resolved (2026-11-27: autorizados Antologias Biló, App 60+, IESM e Reserva Lugar. K Entre Nós fora dos projetos: só o cargo de CTO na linha do tempo, sem código, arquitetura, funcionalidade não lançada, dado comercial ou material não público, e com o texto mostrado antes à empresa. 5º destaque: sddkit) |
+| Q-004 | (bloqueia a etapa conteudo-destaques) Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado. | no | resolved (2026-11-27: ficam fora por ora) |
+| Q-005 | (bloqueia a etapa conteudo-destaques) Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro. | no | resolved (2026-11-27: PIBIC 2011–2014; Smart Mobile Pro: Android 06–10/2018 e CTO do K Entre Nós desde 01/2026; App 60+ 2023–2024) |
 | Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | resolved (D-012) |
-| Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | open |
+| Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | resolved (2026-11-27: demo do Biló em editorabilo.com.br; Fiado sem endereço, com capturas) |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
 | Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? | no | resolved (informados pelo dono em 2026-11-26; Emenda 1 da 003) |
+| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? A decisão (ADR que amplia o ADR-006) nasce nessa etapa. | no | open |
 
 ---
 
@@ -202,7 +203,8 @@
 | 002 | modelo-de-conteudo | done | — | |
 | 003 | paginas-base | done | — | |
 | 004 | projetos | done | — | |
-| 005 | conteudo-destaques | pending | — | |
+| 005 | conteudo-destaques | done | — | |
+| 006 | idioma-esperanto | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -245,6 +247,8 @@
 |--------------------|--------------|---------|-----------------|
 | 2026-11-25         | 2026-11-25   | Gate aberto: decisões D-001 a D-011 travadas após auditoria | `CHANGELOG.md`  |
 | 2026-11-26         | 2026-11-26   | Fecho da 001 com divergências; referências Q/etapa reconciliadas; ações externas | `CHANGELOG.md`  |
+| 2026-11-27         | 2026-11-27   | Q-003, Q-004, Q-005 e Q-007 resolvidas; composição dos destaques mudou | `CHANGELOG.md`  |
+| 2026-12-04         | 2026-12-04   | Pedido do Esperanto como 3º idioma: Q-010 e etapa idioma-esperanto na fila | `CHANGELOG.md`  |
 
 ---
 

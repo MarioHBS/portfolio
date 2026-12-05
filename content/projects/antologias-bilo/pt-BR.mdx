@@ -1,0 +1,75 @@
+---
+title: Antologias Biló
+summary: 'Site e sistema da Editora Biló para reunir autores em antologias: inscrição com envio de texto, pagamento, acompanhamento editorial e painéis do autor e da equipe.'
+areas: [web, backend-dados]
+type: cliente
+featured: true
+order: 1
+period:
+  start: 2026
+stack: [Next.js, React, TypeScript, styled-components, Supabase, PostgreSQL, Row Level Security, InfinitePay, Vitest, Playwright]
+links:
+  demo: https://www.editorabilo.com.br/
+screenshots:
+  - src: /projects/antologias-bilo/01-home-publica.webp
+    width: 1440
+    height: 900
+    alt: 'Página inicial da Editora Biló: título “Sua história merece ser lida.”, botões para começar a inscrição e ver antologias abertas, cartão de uma antologia de exemplo e uma baleia ilustrada sobre ondas azuis.'
+  - src: /projects/antologias-bilo/02-catalogo-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Catálogo público de antologias: filtros de inscrições abertas e encerradas, busca por título ou tema e cartões de exemplo com capa, vagas preenchidas, prazo de encerramento e botão Ver edital.'
+  - src: /projects/antologias-bilo/03-edital-antologia.webp
+    width: 1440
+    height: 900
+    alt: 'Página de edital de uma antologia de exemplo, “Cartas ao Mar”: capa, selos de inscrições abertas e vagas limitadas, vagas restantes e prazo, gêneros aceitos e painel de preço de exemplo com o botão Envie seu texto.'
+  - src: /projects/antologias-bilo/04-painel-autor-visao-geral.webp
+    width: 1440
+    height: 900
+    alt: 'Painel do autor com dados de exemplo: saudação, aviso de obra aprovada aguardando o pagamento da taxa, contadores de obras em análise, em produção e publicadas, e menu lateral azul.'
+  - src: /projects/antologias-bilo/05-painel-admin-inicio.webp
+    width: 1440
+    height: 900
+    alt: 'Painel administrativo, tela Início, com dados de exemplo: indicadores de antologias abertas, textos aguardando curadoria e pendências financeiras, edital em andamento com vagas e lista de pendências.'
+  - src: /projects/antologias-bilo/06-painel-admin-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Painel administrativo, tela Antologias, com dados de exemplo: cartões de antologia aberta, encerrada e rascunho, com inscrições, gêneros, taxa base, submissões, vagas ocupadas e botões Editar, Ver edital e Excluir.'
+---
+
+O Antologias Biló é a aplicação web da Editora Biló para reunir autores em livros temáticos. O autor se inscreve, envia o texto e acompanha o andamento, inclusive o pagamento; a equipe da editora mantém as antologias e analisa as submissões.
+
+## Contexto e problema
+
+O sistema reúne em um só lugar a participação de autores em antologias: inscrição com envio de texto, pagamento, estado editorial de cada obra e operação administrativa. Ele tem um site público (início, catálogo e edital de cada antologia), um painel do autor e um painel administrativo. Em 04/12/2026, o repositório tinha 86 rotas de API e 45 migrações de banco. O histórico começa em 08/04/2026.
+
+## Meu papel
+
+Fui contratado pela Editora Biló para o site, o sistema e a identidade visual. Sou o único desenvolvedor do projeto.
+
+## Decisões técnicas e o porquê
+
+Cada decisão tem registro próprio (ADR) no repositório.
+
+- **Pagamento em checkout hospedado.** A tela mostrava um QR Code estático e um código copiável que não correspondiam a uma cobrança real, o que confundia o autor. Passou a redirecionar ao checkout da InfinitePay, com o webhook como fonte de verdade do status. Descartei manter o QR e o copia-e-cola e usar websocket para o status.
+- **`.docx` como único formato de manuscrito.** O texto do edital prometia formatos diferentes dos que o validador e o armazenamento aceitavam. Alinhei toda a cadeia em `.docx`; quem não o tem cola o texto. Descartei manter `.doc` e `.txt`.
+- **Painel da equipe em subdomínio próprio.** Separa a navegação e a operação, no mesmo projeto e deploy. É separação operacional, não controle de acesso: perfis, verificação em duas etapas e regras no banco seguem como autoridade. Descartei um deploy independente com login único entre os hosts.
+- **Verificação em duas etapas opcional para a equipe.** Só a senha protegia o painel. A exigência do segundo fator passou a ser conferida também nas políticas do banco e depois virou escolha de cada pessoa. Descartei um segundo aparelho como complemento e um interruptor nas Configurações, que um administrador comprometido poderia desligar.
+
+## Como foi testado
+
+Em 04/12/2026, rodei a suíte Vitest (394 arquivos, 5.804 testes) sobre o código local, que incluía uma etapa ainda não commitada, com ambiente fictício e sem rede externa. 5.789 passaram e 15 falharam por estouro de tempo, enquanto a máquina fazia outras tarefas. Os 9 arquivos com falha, rodados de novo, passaram (295 de 295). Não fiz uma segunda rodada completa.
+
+Ficam fora: os testes de ponta a ponta (Playwright), o banco real, pagamento e e-mail reais, lint e tipos, e o resultado do CI no GitHub.
+
+## Resultado e status
+
+Está em produção, no endereço da demonstração. As capturas mostram o app em um ambiente local de demonstração, com dados inventados; não divulgo números de uso.
+
+## Stack, links e capturas
+
+As capturas são do site público, do painel do autor e do painel administrativo, em um ambiente local com antologias, autora e valores fictícios. Preços, taxas, vagas e prazos são inventados e não representam a cobrança da Editora. Nenhuma mostra pessoa real, e-mail ou telefone.
+
+## O que faria diferente hoje
+
+O que eu faria diferente está no backlog do repositório: melhorias de pagamentos e de operação, além de itens do painel administrativo que ficaram de fora do design. São melhorias listadas, não entregas prometidas.

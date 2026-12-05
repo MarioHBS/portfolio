@@ -1,0 +1,103 @@
+---
+title: Hub de Gestão de Projetos
+summary: 'Site privado para gerir projetos feitos para terceiros, com central do administrador, área por projeto, login Google só para e-mails autorizados e isolamento entre clientes no banco (RLS).'
+areas: [web, backend-dados]
+type: produto
+featured: true
+order: 4
+period:
+  start: 2026
+stack: [Next.js, TypeScript, PostgreSQL, Row Level Security, Drizzle, Auth.js, Vitest, Playwright]
+links: {}
+screenshots:
+  - src: /projects/hub-gestao-projetos/central.png
+    width: 1200
+    height: 760
+    alt: 'Central do administrador, na interface em português: lista de três projetos de exemplo, um deles arquivado, e o formulário Novo projeto, com nome e endereço.'
+  - src: /projects/hub-gestao-projetos/projeto-admin.png
+    width: 1200
+    height: 760
+    alt: 'Página de gestão de um projeto de exemplo, com a situação Ativo, o botão Arquivar, dois e-mails permitidos fictícios e o campo para adicionar e-mail.'
+  - src: /projects/hub-gestao-projetos/projeto-cliente.png
+    width: 1200
+    height: 760
+    alt: 'Visão de um cliente autorizado: o título do projeto e o aviso Em construção, numa página quase vazia.'
+  - src: /projects/hub-gestao-projetos/acesso-negado.png
+    width: 1200
+    height: 760
+    alt: 'Tela Acesso não autorizado, com a mensagem de que não foi possível entrar com esta conta e o botão Tentar novamente.'
+  - src: /projects/hub-gestao-projetos/login.png
+    width: 1200
+    height: 760
+    alt: 'Tela Entrar, com o texto Acesse com a conta Google autorizada e o botão Entrar com Google.'
+---
+
+Site privado para gerir projetos que desenvolvo para terceiros: uma central só do administrador e uma área por projeto, em pt-BR e en.
+
+## Contexto e problema
+
+Um requisito crítico do Hub é que um cliente nunca veja os dados de outro, porque ele guarda dados pessoais de clientes. O Hub tem uma central privada do administrador e, para cada projeto, uma área própria em `/p/<slug>`, com login pelo Google só para os e-mails que o administrador autorizou. Ninguém cria conta sozinho.
+
+O foco deste estudo de caso é o isolamento entre clientes.
+
+## Meu papel
+
+Sou o único desenvolvedor do Hub.
+
+## Decisões técnicas e o porquê
+
+O isolamento não depende só do código da aplicação. O banco aplica RLS (segurança por linha), com papéis separados para os dados e para a autenticação, **além** das verificações no código: se uma delas falhar, a outra ainda protege (defesa em camadas). A identidade de cada pedido chega ao banco, e um projeto alheio, arquivado ou inexistente devolve o mesmo 404, sem indicar que ele existe.
+
+O diagrama mostra o caminho: o servidor confere a sessão, a transação informa ao banco quem é o usuário, a política RLS filtra as linhas, e só um projeto próprio responde.
+
+<Diagram title="Fluxo do isolamento por RLS: o pedido do cliente chega ao servidor, que confere a sessão; a transação informa ao banco quem é o usuário; a política de segurança por linha filtra as linhas; um projeto próprio responde e um projeto alheio devolve 404." caption="O caminho de um pedido do cliente até o dado.">
+  <svg viewBox="0 0 320 344" width="320" height="344" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <defs>
+      <marker id="seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" fill="currentColor" stroke="none" />
+      </marker>
+    </defs>
+    <rect x="4" y="4" width="312" height="48" rx="6" />
+    <text x="160" y="33" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Pedido do cliente</text>
+    <line x1="160" y1="52" x2="160" y2="76" markerEnd="url(#seta)" />
+    <rect x="4" y="76" width="312" height="48" rx="6" />
+    <text x="160" y="105" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">O servidor confere a sessão</text>
+    <line x1="160" y1="124" x2="160" y2="148" markerEnd="url(#seta)" />
+    <rect x="4" y="148" width="312" height="48" rx="6" />
+    <text x="160" y="168" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">A transação informa ao banco</text>
+    <text x="160" y="186" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">quem é o usuário</text>
+    <line x1="160" y1="196" x2="160" y2="220" markerEnd="url(#seta)" />
+    <rect x="4" y="220" width="312" height="48" rx="6" />
+    <text x="160" y="249" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">A política RLS filtra as linhas</text>
+    <line x1="120" y1="268" x2="84" y2="292" markerEnd="url(#seta)" />
+    <line x1="200" y1="268" x2="236" y2="292" markerEnd="url(#seta)" />
+    <rect x="4" y="292" width="152" height="48" rx="6" />
+    <text x="80" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Projeto próprio:</text>
+    <text x="80" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">responde</text>
+    <rect x="164" y="292" width="152" height="48" rx="6" strokeDasharray="5 4" />
+    <text x="240" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Projeto alheio:</text>
+    <text x="240" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">404</text>
+  </svg>
+</Diagram>
+
+Outras escolhas, cada uma com o motivo:
+
+- **Auth.js com Google e sessão em banco, sem senha.** É a biblioteca padrão do Next.js e evita o fluxo de e-mails e senhas: não guardo senha de ninguém.
+- **Drizzle, com SQL explícito para as políticas** e a identidade do usuário fixada dentro de cada transação, o que funciona com o pool de conexões do banco serverless.
+- **Testes de isolamento em um Postgres local descartável, sem Docker**, por falta de espaço em disco.
+
+## Como foi testado
+
+O método combina testes de unidade com banco real descartável, testes de isolamento entre projetos, que são obrigatórios para fechar qualquer etapa que toque dados, e testes de ponta a ponta no navegador.
+
+## Resultado e status
+
+Em desenvolvimento. Já funcionam o login pelo Google restrito a e-mails autorizados, a central do administrador, a gestão de acesso por projeto, a área do cliente e a troca entre pt-BR e en. Ainda não existem questionários, progresso, pagamentos, arquivos de cliente, temas por projeto nem link público. A verificação em duas etapas do administrador é o próximo passo planejado.
+
+## Stack, links e capturas
+
+As capturas mostram a tela de entrada, o acesso negado, a central do administrador, a gestão de um projeto e a visão do cliente, com dados fictícios.
+
+## O que faria diferente hoje
+
+Por ora, nada: o projeto ainda está em desenvolvimento.

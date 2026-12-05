@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { realProjects } from "./helpers/real-content";
 
 const GITHUB = "https://github.com/MarioHBS";
 const LINKEDIN = "https://www.linkedin.com/in/m%C3%A1rio-henrique-braga-79993927/";
@@ -71,11 +72,13 @@ test.describe("Início (conteúdo real)", () => {
     await expectSafeExternal(page, LINKEDIN);
   });
 
-  test("não tem botão de currículo nem seção de destaques (ainda não há projeto)", async ({ page }) => {
+  test("mostra os 3 primeiros destaques, em ordem, e não tem botão de currículo", async ({ page }) => {
     await page.goto("/pt/");
     await expect(page.getByRole("link", { name: /currículo/i })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Projetos em destaque" })).toHaveCount(0);
-    await expect(page.getByRole("article")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Projetos em destaque" })).toBeVisible();
+    const expected = realProjects("pt-BR").slice(0, 3).map((project) => project.title);
+    await expect(page.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(expected);
+    await expect(page.getByRole("link", { name: "Ver todos os projetos" })).toHaveAttribute("href", "/pt/projetos/");
   });
 
   test("em inglês, a Ficha tem os rótulos em inglês", async ({ page }) => {
@@ -85,14 +88,23 @@ test.describe("Início (conteúdo real)", () => {
 });
 
 test.describe("Sobre (conteúdo real)", () => {
-  test("mostra o resumo e a frase sobre IA, sem seções vazias", async ({ page }) => {
+  test("mostra o resumo, a trajetória, a frase sobre IA e a stack por evidência", async ({ page }) => {
     await page.goto("/pt/sobre/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sobre");
     await expect(page.getByRole("main")).toContainText("formado em Ciência da Computação pela UFMA");
+    await expect(page.getByRole("heading", { name: "Trajetória" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 3 }).filter({ hasText: /UFMA|Big Labs|Smart Mobile Pro|Projetos próprios/ })).toHaveCount(5);
     await expect(page.getByRole("heading", { name: "Como trabalho" })).toBeVisible();
     await expect(page.getByRole("main")).toContainText("Uso assistentes de IA no desenvolvimento");
-    await expect(page.getByRole("heading", { name: "Trajetória" })).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Stack por evidência" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Stack por evidência" })).toBeVisible();
+    await expect(page.getByRole("main").getByRole("link", { name: "Fiado" }).first()).toHaveAttribute("href", "/pt/projetos/fiado/");
+  });
+
+  test("em inglês, a trajetória traz as datas em inglês", async ({ page }) => {
+    await page.goto("/en/sobre/");
+    await expect(page.getByRole("heading", { name: "Timeline" })).toBeVisible();
+    await expect(page.getByText("Nov 2016 – Jun 2018")).toBeVisible();
+    await expect(page.getByText("Jan 2026 – present")).toBeVisible();
   });
 });
 

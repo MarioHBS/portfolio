@@ -2,21 +2,21 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## conteudo-destaques
+## idioma-esperanto
 
-**Origin.** escopo-original
-**Context.** Estudos de caso de K Entre Nós, Hub de Gestão de Projetos, Antologias Biló, Fiado e Rebalanceamento Inteligente, com capturas e diagramas sem dados sensíveis. Depende das autorizações de clientes (Q-003), do escopo de ML/dados (Q-004), das datas (Q-005) e das demonstrações ao vivo (Q-007).
-**Footprints.** content/projects/**, public/projects/**
+**Origin.** mudanca-do-cliente (pedido do dono em 2026-12-04)
+**Context.** Terceiro idioma do site: Esperanto, por escolha pessoal do dono, que está estudando a língua. Muda decisão estrutural travada (D-002, D-003, D-010; ADR-002 e ADR-006, que fixam pt-BR e en), então exige antes uma nova decisão (ADR que complementa ou substitui o ADR-006) e a resposta à Q-010. Entra depois da 005, para traduzir só texto final e conferido, e antes de curriculo-e-github e seo-a11y-desempenho, que dependem da lista de idiomas (PDFs, hreflang, sitemap). Fora do escopo da 005.
+**Footprints.** src/i18n/**, src/app/**, src/components/**, messages/**, content/**, public/**, tests/**, docs/**
 
 **Tasks.**
 
-- [ ] Obter ou confirmar a autorização dos clientes dos projetos exibidos (Biló e demais)
-- [ ] Escrever o estudo de caso de cada um dos 5 destaques em pt-BR e en, com decisões técnicas e alternativas descartadas
-- [ ] Preparar capturas com dados fictícios ou desfocados e diagramas SVG (modelo de dados e controle de acesso)
-- [ ] Revisar cada texto e imagem contra a checklist de segurança da seção 10 do briefing
-- [ ] Modo conservador (D-012): marcar com `hideWhenConservative: true` todo projeto que destaque IA ou o sddkit e conferir que somem no build com `SITE_CONSERVATIVE_MODE=true`; as capturas ficam em `public/` e continuam acessíveis por URL (limitação registrada na spec da 003)
-- [ ] Herdado da 004: reescrever as asserções de `tests/build/projects.test.ts` e `tests/e2e/projects.spec.ts` que supõem o conteúdo real sem projeto (estado vazio e pasta `_vazio`) e seguir `docs/modelo-de-conteudo.md` ao escrever `Diagram` e links
-- [ ] Herdado da 004: revisar também `tests/e2e/pages.spec.ts`, cujo caso do Início supõe que não há destaques nem `article`
+- [ ] Responder a Q-010 (quem revisa a tradução, o que fica só em pt-BR/en, rótulo do seletor) e registrar a decisão (ADR) que amplia o ADR-006 para `/eo/`
+- [ ] Incluir `eo` em `routing.locales`, `LANGUAGE_NAMES` ("Esperanto"), `<html lang="eo">` e na detecção de idioma da raiz (`detect`); conferir fontes e `Intl` com `eo`
+- [ ] Criar `messages/eo.json` (mesmas chaves) e `content/site/eo.json` (mesmos campos)
+- [ ] Criar `content/projects/<slug>/eo.mdx` para os 5 destaques (mesmos campos e 7 seções) e para as fixtures de teste
+- [ ] Ampliar `checkContent`, `LanguageSwitcher` (3 idiomas, ≥ 44 px) e os testes de paridade, e2e e build, hoje escritos para 2 idiomas
+- [ ] Estender ao Esperanto os itens de idioma de curriculo-e-github (PDF) e seo-a11y-desempenho (hreflang, canonical, sitemap)
+- [ ] Conferir o conteúdo em eo com `conferir-conteudo` (sentido igual, sigilo, dado pessoal) e a revisão de quem domina a língua
 
 ## curriculo-e-github
 
@@ -27,8 +27,10 @@
 **Tasks.**
 
 - [ ] Publicar os PDFs em pt-BR e en e o botão de download no idioma ativo (RF-05)
-- [ ] Cadastrar os projetos públicos (Protocolo-SDD/sddkit, Article CO2, Placar interativo) com link para o código; o Protocolo-SDD/sddkit leva `hideWhenConservative: true` (D-012, modo conservador omite o destaque do sddkit)
-- [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas
+- [ ] Cadastrar os projetos públicos (Placar interativo) com link para o código; o Protocolo-SDD/sddkit virou destaque (conteudo-destaques) e o Article CO2 fica fora por ora (Q-004)
+- [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas; o App 60+ Conexão Babaçu virou destaque (conteudo-destaques)
+- [ ] Rebalanceamento Inteligente em linha de tabela (saiu dos destaques em 2026-11-27): 2026 (commits de 02/2026 a 04/2026), sem testes automatizados achados, sem link; nunca abrir planilhas, JSON de carteira nem chaves do projeto. Depois, acrescentar `Python` à stack por evidência de Sobre (o sddkit fica oculto no modo conservador)
+- [ ] IESM Controle de Frequência e Reserva Lugar: trabalhos para clientes, liberados pelo dono em 2026-11-27 (a declaração do dono vale como autorização; não pedir comprovante)
 - [ ] Aplicar as regras de curadoria (EBAC em uma linha na formação, nada sob sigilo)
 
 ## seo-a11y-desempenho
@@ -64,6 +66,7 @@
 - [ ] Conferir os links externos com rel="noopener noreferrer"
 - [ ] Configurar o domínio e publicar em produção
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
+- [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 
 ## vitrine-dinamica
 

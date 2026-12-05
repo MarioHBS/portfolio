@@ -1,0 +1,75 @@
+---
+title: Biló Anthologies
+summary: 'Website and system for Editora Biló to bring authors together in anthologies: submission with text upload, payment, editorial follow-up and author and staff dashboards.'
+areas: [web, backend-dados]
+type: cliente
+featured: true
+order: 1
+period:
+  start: 2026
+stack: [Next.js, React, TypeScript, styled-components, Supabase, PostgreSQL, Row Level Security, InfinitePay, Vitest, Playwright]
+links:
+  demo: https://www.editorabilo.com.br/
+screenshots:
+  - src: /projects/antologias-bilo/01-home-publica.webp
+    width: 1440
+    height: 900
+    alt: 'Editora Biló home page: headline “Sua história merece ser lida” (“Your story deserves to be read”), buttons to start a submission or see open anthologies, a sample anthology card and an illustrated whale over blue waves.'
+  - src: /projects/antologias-bilo/02-catalogo-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Public anthology catalog: filters for open and closed calls, a search box by title or theme and sample cards showing cover, filled slots, closing date and a “Ver edital” (view call) button.'
+  - src: /projects/antologias-bilo/03-edital-antologia.webp
+    width: 1440
+    height: 900
+    alt: 'Call page for a sample anthology, “Cartas ao Mar”: cover, open-submissions and limited-slots badges, remaining slots and deadline, accepted genres and a sample price panel with a “Send your text” button.'
+  - src: /projects/antologias-bilo/04-painel-autor-visao-geral.webp
+    width: 1440
+    height: 900
+    alt: 'Author dashboard with sample data: greeting, a notice that an approved work awaits fee payment, counters for works under review, in production and published, and a blue side menu.'
+  - src: /projects/antologias-bilo/05-painel-admin-inicio.webp
+    width: 1440
+    height: 900
+    alt: 'Admin dashboard home with sample data: indicators for open anthologies, texts awaiting curation and financial pending items, an ongoing call with slot usage and a list of pending tasks.'
+  - src: /projects/antologias-bilo/06-painel-admin-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Admin dashboard, Anthologies screen, with sample data: cards for open, closed and draft anthologies with submission window, genres, base fee, submissions, slots used and Edit, View call and Delete buttons.'
+---
+
+Antologias Biló is Editora Biló's web application for bringing authors together in themed books. The author signs up, submits a text and follows its progress, including payment; the publisher's team maintains the anthologies and reviews the submissions.
+
+## Context and problem
+
+The system brings author participation in anthologies together in one place: submission with text upload, payment, the editorial status of each work and administrative operations. It has a public site (home, catalog and call page for each anthology), an author dashboard and an admin dashboard. On 4 Dec 2026, the repository had 86 API routes and 45 database migrations. Its history starts on 8 Apr 2026.
+
+## My role
+
+I was hired by Editora Biló for the website, the system and the visual identity. I am the only developer on the project.
+
+## Technical decisions and why
+
+Each decision has its own record (ADR) in the repository.
+
+- **Payment on a hosted checkout.** The screen showed a static QR code and a copyable code that did not match a real charge, which confused the author. It now redirects to the InfinitePay checkout, with the webhook as the source of truth for the status. I discarded keeping the QR and the copy-and-paste code, and using a websocket for the status.
+- **`.docx` as the only manuscript format.** The call text promised formats that differed from what the validator and the storage accepted. I aligned the whole chain on `.docx`; whoever does not have one pastes the text. I discarded keeping `.doc` and `.txt`.
+- **Staff dashboard on its own subdomain.** It separates navigation and operation, in the same project and deploy. It is an operational separation, not access control: roles, two-step verification and database rules remain the authority. I discarded an independent deploy with single sign-on between the hosts.
+- **Optional two-step verification for the staff.** Only the password protected the dashboard. The second-factor requirement came to be checked in the database policies as well, and later became each person's choice. I discarded a second device as a complement and a switch in Settings, which a compromised administrator could turn off.
+
+## How it was tested
+
+On 4 Dec 2026, I ran the Vitest suite (394 files, 5,804 tests) on the local code, which included a stage not yet committed, with a fictitious environment and no external network. 5,789 passed and 15 failed from timeouts, while the machine was busy with other tasks. The 9 files that failed, run again, passed (295 of 295). I did not do a second full run.
+
+Left out: the end-to-end tests (Playwright), the real database, real payment and e-mail, lint and types, and the CI result on GitHub.
+
+## Result and status
+
+It is in production, at the demo address. The screenshots show the app in a local demo environment, with made-up data; I do not publish usage numbers.
+
+## Stack, links and screenshots
+
+The screenshots are from the public site, the author dashboard and the admin dashboard, in a local environment with fictitious anthologies, author and amounts. Prices, fees, slots and deadlines are made up and do not represent the publisher's actual pricing. None shows a real person, e-mail or phone number.
+
+## What I would do differently today
+
+What I would do differently is in the repository's backlog: improvements to payments and operations, plus admin dashboard items that were left out of the design. These are listed improvements, not promised deliveries.

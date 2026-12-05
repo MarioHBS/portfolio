@@ -1,5 +1,5 @@
 {
-  "kit_version": "v4.10.0",
+  "kit_version": "v4.10.2",
   "language": "pt-BR",
   "providers": [
     "claude",
@@ -26,7 +26,7 @@
     ".sdd/skills/sdd-specify/SKILL.md": "0f10c45c1223ef52",
     ".sdd/skills/sdd-track/SKILL.md": "db2ceaa131ca27d7",
     ".sdd/templates/adr.template.md": "3db4908ac9773561",
-    ".sdd/templates/audit.template.md": "f441054e277773ff",
+    ".sdd/templates/audit.template.md": "ac4ccf7926f0b4ef",
     ".sdd/templates/avaliacao-desempenho.template.md": "0a80d146ec02fa1e",
     ".sdd/templates/backlog.template.md": "efa844cef8067716",
     ".sdd/templates/CHANGELOG.template.md": "d0fd0db9b503fb11",
@@ -48,5 +48,5 @@
   },
   "created_at": "2026-11-25",
   "dashboard_renderer": "static",
-  "updated_at": "2026-11-25"
+  "updated_at": "2026-12-03"
 }

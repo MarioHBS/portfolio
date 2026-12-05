@@ -33,12 +33,107 @@
   },
   "about": {
     "summary": "Desenvolvedor Full-Stack / Backend júnior, formado em Ciência da Computação pela UFMA em 2018.",
-    "timeline": [],
+    "timeline": [
+      {
+        "period": "2011 – 2014",
+        "title": "Bolsista de iniciação científica (PIBIC), UFMA",
+        "description": "Pesquisa sobre detecção de ataques no Android com honeypots: desenvolvi em Java um framework e um honeypot que emula Telnet, HTTP e SMS e registra os ataques em um servidor de logs. A dissertação de mestrado sobre esse honeypot (UFMA, 2012) o apresenta como o primeiro honeypot virtual em nível de aplicação para o Android."
+      },
+      {
+        "period": "11/2016 – 06/2018",
+        "title": "Desenvolvedor Android, Big Labs",
+        "description": "Desenvolvi aplicativos Android, do desenho das telas à integração com APIs."
+      },
+      {
+        "period": "06/2018 – 10/2018",
+        "title": "Desenvolvedor Android à frente do desenvolvimento, Smart Mobile Pro",
+        "description": "Escolhi arquitetura e tecnologias, organizei o trabalho da equipe com Scrum e distribuí as tarefas."
+      },
+      {
+        "period": "2022 – atual",
+        "title": "Projetos próprios e freelas",
+        "description": "Aplicativos e sistemas próprios e sob encomenda, em Flutter, Python, React, TypeScript, Firebase e Supabase."
+      },
+      {
+        "period": "01/2026 – atual",
+        "title": "CTO do K Entre Nós, Smart Mobile Pro",
+        "description": "Responsável pela tecnologia do produto, como único desenvolvedor."
+      }
+    ],
     "method": {
       "text": "Trabalho com especificação (SDD), registros de decisão (ADR) e testes.",
       "aiStatement": "Uso assistentes de IA no desenvolvimento: a especificação e os registros de decisão são meus, a IA implementa em etapas pequenas, e a revisão e os testes também são meus."
     },
-    "stack": []
+    "stack": [
+      {
+        "area": "backend-dados",
+        "items": [
+          {
+            "name": "TypeScript",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "PostgreSQL",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Row Level Security",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Firestore",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "web",
+        "items": [
+          {
+            "name": "Next.js",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "mobile",
+        "items": [
+          {
+            "name": "Flutter",
+            "evidence": [
+              "app-60-conexao-babacu",
+              "fiado"
+            ]
+          },
+          {
+            "name": "Kotlin",
+            "evidence": [
+              "fiado"
+            ]
+          },
+          {
+            "name": "Jetpack Compose",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "contact": {
     "availability": "Remoto (Brasil ou exterior) e presencial em São Luís (MA); aberto a vagas de desenvolvedor júnior.",

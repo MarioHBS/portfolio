@@ -17,6 +17,7 @@ const config = [
       "out/**",
       "out-fixture/**",
       "out-fixture-conservative/**",
+      "out-conservative/**",
       "node_modules/**",
       "next-env.d.ts",
       "playwright-report/**",

@@ -38,28 +38,93 @@ function anchor(html: string, href: string): string {
   return found as string;
 }
 
-// Estas asserções supõem o conteúdo real sem projeto; a etapa conteudo-destaques as reescreve.
-describe("out/ (conteúdo real, sem projeto)", () => {
+// Conteúdo real (etapa 005): os 5 destaques de spec §4.1, na ordem de `order`. Os slugs existentes saem da
+// pasta `content/projects/`; `tests/unit/content-real.test.ts` é quem exige os 5.
+const REAL_ORDER = ["antologias-bilo", "app-60-conexao-babacu", "fiado", "hub-gestao-projetos", "sddkit"];
+const REAL_SLUGS = REAL_ORDER.filter((slug) => existsSync(join("content", "projects", slug)));
+const REAL_HIDDEN = ["sddkit"];
+const REAL_VISIBLE = REAL_SLUGS.filter((slug) => !REAL_HIDDEN.includes(slug));
+const AI_STATEMENT = {
+  pt: (JSON.parse(readFileSync("content/site/pt-BR.json", "utf8")) as { about: { method: { aiStatement: string } } }).about.method
+    .aiStatement,
+  en: (JSON.parse(readFileSync("content/site/en.json", "utf8")) as { about: { method: { aiStatement: string } } }).about.method
+    .aiStatement,
+};
+
+/** Links `/<idioma>/projetos/<slug>/` do Início, na ordem em que aparecem. */
+function homeCards(dir: string, locale: string): string[] {
+  const html = visible(dir, `${locale}/index.html`);
+  const articles = html.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+  return articles.map((article) => /href="\/[a-z]{2}\/projetos\/([a-z0-9-]+)\/"/.exec(article)?.[1] ?? "");
+}
+
+describe("out/ (conteúdo real, modo normal)", () => {
   const OUT = "out";
 
-  it.each(LOCALES)("a lista em %s mostra o estado vazio, sem filtros", (locale) => {
-    const html = visible(OUT, `${locale}/projetos/index.html`);
-    expect(html).toContain(EMPTY_TEXT[locale]);
-    expect(html).not.toContain('type="radio"');
-    expect(html).not.toContain("<table");
+  it.each(LOCALES)("em %s há uma pasta por estudo de caso e nenhuma sentinela", (locale) => {
+    expect(projectEntries(OUT, locale)).toEqual([...REAL_SLUGS].sort());
+    expect(existsSync(join(OUT, locale, "projetos", "_vazio"))).toBe(false);
   });
 
-  it.each(LOCALES)("em %s só existe a pasta sentinela, noindex e sem lista nem filtros", (locale) => {
-    expect(projectEntries(OUT, locale)).toEqual(["_vazio"]);
-    const html = visible(OUT, `${locale}/projetos/_vazio/index.html`);
-    expect(html).toContain('<meta name="robots" content="noindex"');
-    expect(html).not.toContain('type="radio"');
-    expect(html).not.toContain("<table");
+  it.each(LOCALES)("em %s a lista tem os cartões e os filtros, sem o estado vazio", (locale) => {
+    const html = visible(OUT, `${locale}/projetos/index.html`);
+    expect(html).not.toContain(EMPTY_TEXT[locale]);
+    expect(tags(html, "article")).toHaveLength(REAL_SLUGS.length);
+    expect(html).toContain('type="radio"');
+  });
+
+  it.each(LOCALES)("em %s cada estudo de caso tem um h1, sete h2 e ao menos uma imagem", (locale) => {
+    for (const slug of REAL_SLUGS) {
+      const html = visible(OUT, `${locale}/projetos/${slug}/index.html`);
+      const article = /<article\b[\s\S]*<\/article>/.exec(html)?.[0] ?? "";
+      expect(tags(html, "h1"), slug).toHaveLength(1);
+      expect(tags(article, "h2"), slug).toHaveLength(7);
+      expect(tags(article, "img").length, slug).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(LOCALES)("em %s o Início mostra os 3 primeiros destaques, na ordem", (locale) => {
+    expect(homeCards(OUT, locale)).toEqual(REAL_SLUGS.slice(0, 3));
+  });
+
+  it.each(LOCALES)("em %s o diagrama do Hub sai com nome acessível, o svg dentro e a legenda", (locale) => {
+    const html = visible(OUT, `${locale}/projetos/hub-gestao-projetos/index.html`);
+    const figure = /<figure\b[^>]*><div role="img" aria-label="([^"]+)"[^>]*>(<svg\b[\s\S]*?<\/svg>)<\/div><figcaption[^>]*>([^<]+)<\/figcaption><\/figure>/.exec(
+      html,
+    );
+    expect(figure).not.toBeNull();
+    const [, label, svg, caption] = figure as RegExpExecArray;
+    expect(label.length).toBeGreaterThan(40);
+    expect(caption.length).toBeGreaterThan(10);
+    expect(tags(svg, "text").length).toBeGreaterThanOrEqual(7);
+    expect(svg).not.toContain("<style");
+  });
+});
+
+describe("out-conservative/ (conteúdo real, modo conservador)", () => {
+  const DIR = "out-conservative";
+
+  it.each(LOCALES)("em %s não existe a página do sddkit", (locale) => {
+    expect(projectEntries(DIR, locale)).toEqual([...REAL_VISIBLE].sort());
+    expect(existsSync(join(DIR, locale, "projetos", "sddkit"))).toBe(false);
+  });
+
+  it.each(LOCALES)("em %s o Início mostra os destaques visíveis, sem o sddkit", (locale) => {
+    expect(homeCards(DIR, locale)).toEqual(REAL_VISIBLE.slice(0, 3));
+  });
+
+  it("nenhum html, txt ou js cita o sddkit, o Protocolo-SDD ou a frase sobre IA", () => {
+    for (const file of files(DIR).filter((name) => /\.(html|txt|js)$/.test(name))) {
+      const content = readFileSync(file, "utf8");
+      expect(content, file).not.toMatch(/sddkit|Protocolo-SDD/i);
+      expect(content, file).not.toContain(AI_STATEMENT.pt);
+      expect(content, file).not.toContain(AI_STATEMENT.en);
+    }
   });
 });
 
 describe("JavaScript do cliente", () => {
-  it.each(["out", "out-fixture", "out-fixture-conservative"])("os chunks de %s não levam o zod", (dir) => {
+  it.each(["out", "out-conservative", "out-fixture", "out-fixture-conservative"])("os chunks de %s não levam o zod", (dir) => {
     const chunks = files(join(dir, "_next", "static")).filter((file) => file.endsWith(".js"));
     expect(chunks.length).toBeGreaterThan(0);
     for (const file of chunks) expect(readFileSync(file, "utf8"), file).not.toContain("invalid_type");

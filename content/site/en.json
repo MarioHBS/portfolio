@@ -33,12 +33,107 @@
   },
   "about": {
     "summary": "Junior Full-Stack / Backend developer with a Computer Science degree from UFMA (2018).",
-    "timeline": [],
+    "timeline": [
+      {
+        "period": "2011 – 2014",
+        "title": "Undergraduate research fellow (PIBIC), UFMA",
+        "description": "Research on detecting attacks on Android with honeypots: I built, in Java, a framework and a honeypot that emulates Telnet, HTTP and SMS and records attacks on a log server. The master's dissertation on this honeypot (UFMA, 2012) presents it as the first virtual application-level honeypot for Android."
+      },
+      {
+        "period": "Nov 2016 – Jun 2018",
+        "title": "Android developer, Big Labs",
+        "description": "I built Android apps, from screen design to API integration."
+      },
+      {
+        "period": "Jun 2018 – Oct 2018",
+        "title": "Android developer in charge of development, Smart Mobile Pro",
+        "description": "I chose architecture and technologies, organized the team's work with Scrum and assigned tasks."
+      },
+      {
+        "period": "2022 – present",
+        "title": "Personal projects and freelance work",
+        "description": "Personal and commissioned apps and systems in Flutter, Python, React, TypeScript, Firebase and Supabase."
+      },
+      {
+        "period": "Jan 2026 – present",
+        "title": "CTO of K Entre Nós, Smart Mobile Pro",
+        "description": "Responsible for the product's technology, as its only developer."
+      }
+    ],
     "method": {
       "text": "I work with specifications (SDD), decision records (ADR) and tests.",
       "aiStatement": "I use AI assistants in development: the specification and decision records are mine, the AI implements in small steps, and the review and tests are mine too."
     },
-    "stack": []
+    "stack": [
+      {
+        "area": "backend-dados",
+        "items": [
+          {
+            "name": "TypeScript",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "PostgreSQL",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Row Level Security",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Firestore",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "web",
+        "items": [
+          {
+            "name": "Next.js",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "mobile",
+        "items": [
+          {
+            "name": "Flutter",
+            "evidence": [
+              "app-60-conexao-babacu",
+              "fiado"
+            ]
+          },
+          {
+            "name": "Kotlin",
+            "evidence": [
+              "fiado"
+            ]
+          },
+          {
+            "name": "Jetpack Compose",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "contact": {
     "availability": "Remote (Brazil or abroad) and on-site in São Luís (MA); open to junior developer roles.",

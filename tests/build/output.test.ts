@@ -56,7 +56,7 @@ describe("saída do build (out/)", () => {
     // Os chunks .js do React e do Next trazem hosts em strings (react.dev, nextjs.org...); não são varridos.
     // `href` externo vale para qualquer host, mas só em <a> com https:, rel="noopener noreferrer" e
     // target="_blank": os estudos de caso linkam para onde o conteúdo mandar (a fixture exercita isso).
-    const markup = ["out", "out-fixture", "out-fixture-conservative"]
+    const markup = ["out", "out-conservative", "out-fixture", "out-fixture-conservative"]
       .flatMap((dir) => files(dir))
       .filter((file) => /\.(html|css)$/.test(file));
     for (const file of markup) {

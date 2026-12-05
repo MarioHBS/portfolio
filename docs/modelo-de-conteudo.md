@@ -13,7 +13,7 @@ content/
 public/projects/<slug>/         # capturas do projeto
 ```
 
-O **slug** é o nome da pasta: minúsculas, números e hífen (`k-entre-nos`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
+O **slug** é o nome da pasta: minúsculas, números e hífen (`meu-projeto`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
 
 ## Como adicionar um projeto
 
@@ -67,6 +67,12 @@ Um projeto com `featured: true` ganha a página `/pt/projetos/<slug>/` (e `/en/p
 3. a stack e as capturas, que entram sozinhas no fim da 6ª seção.
 
 Por isso o texto da 6ª seção **não** repete a stack nem os links.
+
+### Capa e galeria
+
+- **Capa do cartão:** é a **primeira** captura do projeto, recortada em proporção 16:10 e alinhada ao topo (`object-fit: cover`). Uma captura em retrato aparece só na parte de cima; escolha como primeira a tela que melhor se reconhece assim.
+- **Galeria:** com todas as capturas em paisagem (ou mistas), cada uma ocupa a largura da coluna. Quando **todas** têm `height > width` (capturas de celular), a galeria passa a ter o leiaute em retrato: várias por linha, cada uma com no máximo 20 rem de largura. Não há ampliação ao clicar, carrossel nem animação.
+- Cada captura em `public/projects/<slug>/` tem até 300 KB e nenhum metadado (EXIF, XMP ou bloco de texto); o `npm test` confere.
 
 Um projeto com `featured: false` não tem página: aparece só como linha da tabela "Outros projetos", com título, resumo, stack, período e links.
 
@@ -146,4 +152,9 @@ As capturas de um projeto oculto continuam em `public/projects/<slug>/` e acess�
 
 ## Builds de variante
 
-O conteúdo real ainda não tem projetos nem todos os campos opcionais, então `npm run build:variants` exporta o site com o conteúdo de `tests/fixtures/content-valid/` em `out-fixture/` (modo normal) e `out-fixture-conservative/` (modo conservador). Os testes de build e o e2e usam essas saídas. Rode `npm run build && npm run build:variants` antes de `npm run test:e2e`.
+O conteúdo real não exercita todos os campos opcionais (e-mail, projeto fora dos destaques, projeto de IA), então `npm run build:variants` gera três saídas além de `out/`:
+
+- `out-fixture/` (modo normal) e `out-fixture-conservative/` (modo conservador), com o conteúdo de `tests/fixtures/content-valid/`;
+- `out-conservative/`: o **conteúdo real** em modo conservador. É essa saída que prova que o site sem o sddkit e sem a frase sobre IA não cita nenhum dos dois.
+
+Cada variante fixa a sua pasta de conteúdo (`SITE_CONTENT_DIR`) e não herda a do terminal. Os testes de build e o e2e usam essas saídas. Rode `npm run build && npm run build:variants` antes de `npm run test:e2e`.

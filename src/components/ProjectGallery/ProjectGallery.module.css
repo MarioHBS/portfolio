@@ -16,3 +16,13 @@
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
+
+/* Capturas em retrato: várias por linha, cada uma com largura limitada. */
+.gallery[data-layout="portrait"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+}
+
+.gallery[data-layout="portrait"] .image {
+  max-width: min(100%, 20rem);
+  margin-inline: auto;
+}
