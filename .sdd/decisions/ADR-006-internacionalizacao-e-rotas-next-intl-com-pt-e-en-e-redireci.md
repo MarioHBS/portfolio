@@ -1,11 +1,11 @@
 ---
 id: ADR-006
-status: implementada
+status: substituída
 date: 2026-11-25
 stage: 001-fundacao
 decision: D-002
 supersedes: []
-superseded_by: []
+superseded_by: [ADR-008]
 implemented_in: 001
 reconstructed: false
 source:

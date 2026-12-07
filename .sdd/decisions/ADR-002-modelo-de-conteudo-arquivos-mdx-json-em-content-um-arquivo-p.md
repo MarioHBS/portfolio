@@ -75,3 +75,12 @@ A decisão D-003 não muda e o esquema do front matter também não. A etapa pro
 - **Exportação estática sem estudo de caso:** o `output: "export"` exige ao menos uma rota, então existe a sentinela `/[locale]/projetos/_vazio/` (página de erro `noindex`), que some quando houver um estudo de caso real.
 - **Revisão do Amendment 2:** `featured: false` deixa de ser "só linha ou cartão" e passa a ser **só linha de tabela**, sem página.
 - **Onde está:** `src/content/` (`sections`, `href`, `links`, `period`, `taxonomy`, `check`), `src/app/[locale]/projetos/` e `docs/modelo-de-conteudo.md`.
+
+## Amendment 5 — 2026-12-04
+
+A decisão D-003 ganha o terceiro idioma, por pedido do dono (Q-010, ADR-008). O esquema do front matter e as regras do `checkContent` não mudam.
+
+- **Arquivos por idioma:** `content/projects/<slug>/{pt-BR,en,eo}.mdx` e `content/site/{pt-BR,en,eo}.json`; a pasta de projeto tem exatamente esses três arquivos.
+- **Paridade:** os campos invariantes, as 7 seções e a estrutura de `content/site` valem igual nos três; o pt-BR continua a base da comparação.
+- **Sem fallback:** nenhum idioma cai em outro; um arquivo faltando é erro de `checkContent`.
+- **Onde:** etapa 006-idioma-esperanto.

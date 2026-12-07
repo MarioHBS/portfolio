@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** SPECIFYING
+- **State:** IMPLEMENTING
 - **Active stage:** 006-idioma-esperanto
-- **Next action:** load the sdd-specify skill (começar pela Q-010 e por um ADR que estenda o ADR-006; ver backlog.md#idioma-esperanto)
-- **Last updated:** 2026-12-04
+- **Next action:** implement the active stage following stages/006-idioma-esperanto/spec.md (antes: o dono aprova o glossário da spec §4.3 e autoriza o commit local da especificação)
+- **Last updated:** 2026-12-05
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -73,9 +73,9 @@
 
 ## 1. Project vision
 
-- **What it is:** Site público estático e bilíngue (pt-BR e en) que prova com projetos reais o que o currículo de Mário Henrique Braga Santos afirma, com 4 áreas: Início, Projetos (lista e estudo de caso), Sobre e Contato.
+- **What it is:** Site público estático e multilíngue (pt-BR, en e Esperanto, este desde a etapa 006) que prova com projetos reais o que o currículo de Mário Henrique Braga Santos afirma, com 4 áreas: Início, Projetos (lista e estudo de caso), Sobre e Contato.
 - **Who it is for:** Quem avalia candidatos a desenvolvedor júnior: recrutadores, líderes técnicos e clientes de freela, que decidem se vale chamar o candidato para entrevista.
-- **Definition of done:** Em um celular, o visitante entende quem é o dono e o que ele faz em até 10 segundos e chega ao código ou a um estudo de caso em até 3 toques; pt-BR e en têm o mesmo conteúdo e a mesma navegação; os 5 destaques têm estudo de caso completo com ao menos uma captura e uma decisão técnica explicada; Lighthouse ≥ 90 nas quatro categorias no celular; checklist de segurança da seção 10 do briefing sem pendências; adicionar um projeto novo exige só arquivos de conteúdo.
+- **Definition of done:** Em um celular, o visitante entende quem é o dono e o que ele faz em até 10 segundos e chega ao código ou a um estudo de caso em até 3 toques; pt-BR, en e eo têm o mesmo conteúdo e a mesma navegação; os 5 destaques têm estudo de caso completo com ao menos uma captura e uma decisão técnica explicada; Lighthouse ≥ 90 nas quatro categorias no celular; checklist de segurança da seção 10 do briefing sem pendências; adicionar um projeto novo exige só arquivos de conteúdo.
 - **Delivery mode:** (x) MVP first, then evolve  ( ) straight to final product
 
 ---
@@ -86,11 +86,11 @@
 
 - **Stack / language:** TypeScript estrito, Next.js (App Router) com exportação estática, Node 24, CSS Modules com variáveis CSS (D-001, D-004).
 - **Architecture patterns:** site 100% estático, sem backend nem banco; conteúdo em `content/` (MDX/JSON), um arquivo por projeto e por idioma; adicionar um projeto não altera código (D-003, D-011).
-- **Code and naming conventions:** todo texto visível vem de `messages/` ou `content/`, nunca fixo no código; as duas línguas têm as mesmas chaves (D-002); cores, tipografia e raios vêm dos tokens da direção C (D-007).
-- **Data model — general rules:** o conteúdo é tipado e validado por teste; pt-BR e en têm os mesmos projetos e os mesmos campos (D-003).
+- **Code and naming conventions:** todo texto visível vem de `messages/` ou `content/`, nunca fixo no código; os três idiomas têm as mesmas chaves (D-002); cores, tipografia e raios vêm dos tokens da direção C (D-007).
+- **Data model — general rules:** o conteúdo é tipado e validado por teste; pt-BR, en e eo têm os mesmos projetos e os mesmos campos (D-003).
 - **Authentication / authorization:** não se aplica; não há login nem área privada (D-011).
 - **Error handling and logging:** não se aplica no servidor (site estático); a página 404 é amigável e não há log de acesso com dado pessoal (D-011).
-- **Testing — minimum policy:** Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), Lighthouse no CI com ≥ 90 nas quatro categorias no celular, ESLint e markdownlint (D-010).
+- **Testing — minimum policy:** Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI com ≥ 90 nas quatro categorias no celular, ESLint e markdownlint (D-010).
 - **External constraints (budget, deadlines, compliance, locale):** hospedagem gratuita na Vercel (D-005); sem cookies de rastreio nem scripts ou fontes de terceiros por padrão; WCAG 2.2 AA nos dois temas; layout a partir de 360 px; repositório privado até a etapa publicacao (D-009); sem prazo nem orçamento definidos.
 
 ---
@@ -110,15 +110,15 @@
 | ID    | Decision                     | Choice | Rationale | Locked on | Record |
 |-------|------------------------------|--------|-----------|-----------|--------|
 | D-001 | Framework do site | Next.js (App Router) com exportação estática e TypeScript estrito, Node 24 (.nvmrc) | Reaproveita a stack e a configuração de testes do Hub de Gestão de Projetos, sem curva de aprendizado; Lighthouse ≥ 90 é viável com export estático. | 2026-11-25 | [ADR-001](decisions/ADR-001-framework-do-site-next-js-app-router-com-exportacao-estatica.md) |
-| D-002 | Internacionalização e rotas | next-intl com rotas /pt e /en; rótulos da interface em messages/pt-BR.json e messages/en.json; pt-BR como padrão e detecção inicial pelo navegador; as duas línguas têm as mesmas chaves (teste); a raiz `/` redireciona no cliente, sem middleware (detalhe no ADR-006) | Navegação idêntica nos dois idiomas, rota preservada ao trocar e padrão já usado no Hub. | 2026-11-25 | [ADR-006](decisions/ADR-006-internacionalizacao-e-rotas-next-intl-com-pt-e-en-e-redireci.md) |
-| D-003 | Modelo de conteúdo | Arquivos MDX/JSON em content/: um arquivo por projeto e por idioma (content/projects/<slug>/{pt-BR,en}.mdx) e content/site/{pt-BR,en}.json para Início, Sobre e Contato; adicionar um projeto não mexe em código | Atende o requisito de manutenção (novo projeto = novos arquivos de dados) e permite validar o conteúdo por teste, sem backend. | 2026-11-25 | [ADR-002](decisions/ADR-002-modelo-de-conteudo-arquivos-mdx-json-em-content-um-arquivo-p.md) |
+| D-002 | Internacionalização e rotas | next-intl com rotas /pt, /en e /eo (Esperanto); mensagens em messages/{pt-BR,en,eo}.json; pt-BR padrão, detecção inicial pelo navegador; mesmas chaves nos três (teste); a raiz `/` redireciona no cliente, sem middleware (detalhe no ADR-008, que substitui o ADR-006) | Navegação idêntica nos idiomas e rota preservada ao trocar; Esperanto por pedido do dono (Q-010). | 2026-11-25 (emenda 2026-12-04) | [ADR-008](decisions/ADR-008-internacionalizacao-e-rotas-next-intl-com-pt-en-e-eo-esperan.md) |
+| D-003 | Modelo de conteúdo | Arquivos MDX/JSON em content/: um arquivo por projeto e por idioma (content/projects/<slug>/{pt-BR,en,eo}.mdx) e content/site/{pt-BR,en,eo}.json para Início, Sobre e Contato; adicionar um projeto não mexe em código | Atende o requisito de manutenção (novo projeto = novos arquivos de dados) e permite validar o conteúdo por teste, sem backend. | 2026-11-25 | [ADR-002](decisions/ADR-002-modelo-de-conteudo-arquivos-mdx-json-em-content-um-arquivo-p.md) |
 | D-004 | Estilo (CSS) | CSS Modules, com variáveis CSS (custom properties) para os tokens de tema | Sem runtime e nativo no App Router com exportação estática, o que ajuda o Lighthouse ≥ 90; os temas claro e escuro ficam como troca de variáveis. | 2026-11-25 | [ADR-003](decisions/ADR-003-estilo-css-css-modules-com-variaveis-css-custom-properties-p.md) |
 | D-005 | Hospedagem e deploy | Vercel, com deploy automático por push na branch principal, preview por branch e cabeçalhos de segurança (CSP, X-Content-Type-Options, Referrer-Policy) em vercel.json | Gratuito, com cabeçalhos HTTP configuráveis, preview por branch e repositório privado; mesmo provedor do Hub (alternativas no ADR-004). | 2026-11-25 | [ADR-004](decisions/ADR-004-hospedagem-e-deploy-vercel-com-deploy-automatico-por-push-na.md) |
 | D-006 | Tema claro e escuro | Segue a preferência do sistema na primeira visita, com botão para alternar entre claro, escuro e sistema, e escolha lembrada; sem flash de tema errado no carregamento; contraste WCAG AA conferido nos dois temas; paleta, tipografia e layout vêm da direção C (decisão de direção visual) | Cumpre o RF-07 (respeitar o sistema) e dá controle ao visitante. | 2026-11-25 |  |
 | D-007 | Direção visual do MVP (design system) | Direção C, faixa azul: faixa azul cheia no topo do Início com posicionamento e Ficha resumida ao lado; resto neutro, botões em pílula, cantos de 12 px; Space Grotesk e Inter autohospedadas. Paletas e valores completos no ADR-005 | Escolhida entre três direções prototipadas; mantém o azul do currículo, é sóbria para recrutadores; contraste AA nos dois temas. | 2026-11-25 | [ADR-005](decisions/ADR-005-direcao-visual-do-mvp-design-system-direcao-c-faixa-azul-fai.md) |
 | D-008 | Contato | Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio | Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve a questão do formulário de contato (Q-004 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
 | D-009 | Visibilidade do repositório | Repositório privado até a etapa publicacao; só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
-| D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação nos dois idiomas), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação bilíngue, Lighthouse ≥ 90). | 2026-11-25 |  |
+| D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação em todos os idiomas, Lighthouse ≥ 90). | 2026-11-25 |  |
 | D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
 | D-012 | Modo conservador do site | Padrão: não conservador (frase sobre IA na página Sobre e sddkit em destaque). A variável de ambiente `SITE_CONSERVATIVE_MODE=true`, definida na Vercel e lida no build, omite a frase sobre IA e o destaque do sddkit; mudar exige redeploy (detalhe no ADR-007) | O dono quer poder ligar e desligar a versão conservadora sem mexer no código, mantendo o site estático; resolve a Q-006. | 2026-11-26 | [ADR-007](decisions/ADR-007-modo-conservador-do-site-por-variavel-de-ambiente-site-conse.md) |
 
@@ -143,7 +143,7 @@
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | resolved (2026-11-27: demo do Biló em editorabilo.com.br; Fiado sem endereço, com capturas) |
 | Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
 | Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? | no | resolved (informados pelo dono em 2026-11-26; Emenda 1 da 003) |
-| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? A decisão (ADR que amplia o ADR-006) nasce nessa etapa. | no | open |
+| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? | no | resolved (2026-12-04: o dono revisa e eu faço o rascunho e as checagens; tudo vira eo, sem fallback; botão EO com nome "Esperanto"; a raiz detecta eo; ADR-008 supera o ADR-006) |
 
 ---
 
@@ -204,7 +204,7 @@
 | 003 | paginas-base | done | — | |
 | 004 | projetos | done | — | |
 | 005 | conteudo-destaques | done | — | |
-| 006 | idioma-esperanto | pending | — | |
+| 006 | idioma-esperanto | in progress | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -248,7 +248,7 @@
 | 2026-11-25         | 2026-11-25   | Gate aberto: decisões D-001 a D-011 travadas após auditoria | `CHANGELOG.md`  |
 | 2026-11-26         | 2026-11-26   | Fecho da 001 com divergências; referências Q/etapa reconciliadas; ações externas | `CHANGELOG.md`  |
 | 2026-11-27         | 2026-11-27   | Q-003, Q-004, Q-005 e Q-007 resolvidas; composição dos destaques mudou | `CHANGELOG.md`  |
-| 2026-12-04         | 2026-12-04   | Pedido do Esperanto como 3º idioma: Q-010 e etapa idioma-esperanto na fila | `CHANGELOG.md`  |
+| 2026-12-04         | 2026-12-04   | Esperanto como 3º idioma: Q-010 resolvida; D-002, D-003 e D-010 ajustadas; ADR-008 supera o ADR-006 | `CHANGELOG.md`  |
 
 ---
 

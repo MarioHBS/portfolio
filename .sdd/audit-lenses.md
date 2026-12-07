@@ -2,7 +2,7 @@
 
 ## Extra lenses
 
-- Paridade bilíngue: todo texto novo está em messages/ ou content/ nos dois idiomas, com as mesmas chaves e campos (§2, D-002, D-003) e o mesmo sentido? O que o teste de chaves não cobre tem critério próprio?
+- Paridade entre idiomas (pt-BR, en e eo): todo texto novo está em messages/ ou content/ nos três idiomas, com as mesmas chaves e campos (§2, D-002, D-003) e o mesmo sentido? O que o teste de chaves não cobre tem critério próprio?
 - Modo conservador (D-012): cada rota, link, destaque e asset novo tem comportamento definido nos builds normal e conservador, com teste? O que continua acessível por URL em public/ está registrado como limitação?
 - Dados pessoais: página, metadado, sitemap, captura ou PDF de currículo expõe e-mail em claro, telefone, endereço ou dado de terceiros (D-008)?
 - Sigilo de clientes: todo projeto, texto e imagem de cliente tem autorização confirmada pelo dono e não mostra dado sensível, nem no histórico do Git (D-009)?
