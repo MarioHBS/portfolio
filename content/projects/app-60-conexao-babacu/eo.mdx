@@ -1,0 +1,71 @@
+---
+title: App 60+ Conexão Babaçu
+summary: Alfabetiga aplikaĵo por plenkreskuloj, precipe por homoj 60-jaraj aŭ pli aĝaj, kun ses moduloj de ekzercoj kun sono kaj bildo. Prototipo, ligita al la programvoko Centelha II.
+areas: [mobile]
+type: produto
+featured: true
+order: 2
+period:
+  start: 2023
+  end: 2024
+stack: [Flutter, Dart, flutter_modular, audioplayers, flutter_tts]
+links: {}
+screenshots:
+  - src: /projects/app-60-conexao-babacu/01-capa-consoantes.webp
+    width: 672
+    height: 420
+    alt: 'Supra eltranĉo de la Modulo 01: la instrukcio "Toque para ouvir as consoantes" ("Tuŝu por aŭdi la konsonantojn") kaj la unuaj literoj, majuskla kaj minuskla, sur kartoj.'
+  - src: /projects/app-60-conexao-babacu/02-ouvir-vogais.webp
+    width: 677
+    height: 568
+    alt: 'Modulo 01, ekrano 01/04: kvin kartoj kun la vokaloj, majuskla kaj minuskla, kaj la butono por pluiri.'
+  - src: /projects/app-60-conexao-babacu/03-ouvir-consoantes.webp
+    width: 677
+    height: 568
+    alt: 'Modulo 01, ekrano 02/04: la konsonantoj sur kartoj aranĝitaj en krado, kaj la butono por pluiri.'
+  - src: /projects/app-60-conexao-babacu/04-ligar-imagem-letra.webp
+    width: 677
+    height: 568
+    alt: 'Modulo 03, ekrano 03/04: komencaj literoj maldekstre kaj, dekstre, bildoj de oranĝo, avokado, vinberoj kaj pomoj por ligi al la komenca litero.'
+  - src: /projects/app-60-conexao-babacu/05-formar-palavra.webp
+    width: 677
+    height: 568
+    alt: 'Modulo 04, ekrano 04/04: bildo de arbo, ses malplenaj spacoj kaj kartoj kun literoj por ordigi kaj formi la vorton.'
+---
+
+App 60+ Conexão Babaçu estas alfabetiga aplikaĵo por plenkreskuloj, precipe por homoj 60-jaraj aŭ pli aĝaj. La persono aŭskultas literojn, ligas literojn al bildoj kaj formas vortojn, en ekzercoj kun sono kaj bildo.
+
+## Kunteksto kaj problemo
+
+La aplikaĵo estas ligita al la programvoko Centelha II. La problemo: alfabetigi plenkreskulojn, precipe tiujn, kiuj estas 60-jaraj aŭ pli aĝaj. Ĝi havas 6 modulojn, kun 4 aktivecoj en ĉiu, kaj 11 specojn de ekzerco.
+
+La historio en Git komenciĝas la 17-an de novembro 2023, kaj 291 el la 298 commit-oj estas de 11/2023 ĝis 08/2024. Poste estas sep commit-oj, en 2025 kaj 2026, pri konstruado, dependecoj, README, restrukturado de kodo, testoj kaj plano de plibonigoj. La historio ne montras, kie finiĝas la programado kaj komenciĝas la prizorgado. La versio en la manifesto estas 1.1.5.
+
+## Mia rolo
+
+Mi programis la aplikaĵon, kun dezajno de dungita dezajnisto.
+
+## Teknikaj decidoj kaj iliaj kialoj
+
+- **Flutter.** Ĝi produktas indiĝenajn aplikaĵojn por pluraj platformoj el unu sola kodo.
+- **flutter_modular.** Ĝi estis elektita por faciligi la organizadon kaj la prizorgadon de la kodo.
+- **Loka enhavo en la kodo.** Tiel la datumoj estas disponeblaj sen reto. En la komenca fazo de testado, ju malpli da eksteraj dependecoj, des pli bone. La aplikaĵo ne havas servilon, datumbazon nek konton de uzanto, kaj ne konservas la progreson.
+- **Bildoj ŝargataj komence.** La komenca ekrano ŝargas la bildojn tuj, por teni ilin en kaŝmemoro (commit de la 28-a de aŭgusto 2024).
+
+## Kiel ĝi estis testita
+
+Malmultaj lernantoj testis ĝin, kun fokuso sur uzebleco. Ne estis taksitaj la pedagogia efikeco, nek la ebleco, ke instruisto uzu la aplikaĵon kiel helpilon.
+
+La 4-an de decembro 2026, `flutter test` plenumis 10 testojn, kaj ĉiuj sukcesis. Du el la kvar testaj dosieroj ne kompileblas kun la versio de `google_fonts` fiksita en la projekto (6.3.0) kaj tute ne rulis. En kopio kun loka alĝustigo de kongrueco, 10 testoj sukcesis kaj 4 malsukcesis. `flutter test` ne kovras integrajn testojn, rulon sur fizikaj aparatoj, nek validigon de la uzado.
+
+## Rezulto kaj stato
+
+Prototipo, en la versio 1.1.5. Ne ekzistas registro pri publikigo en aplikaĵvendejo nek pri efektiva uzado; la retejo asertas neniun el la du.
+
+## Teknologioj, ligiloj kaj ekrankopioj
+
+La ekrankopioj montras la aplikaĵon rulantan en retumilo, en labora kopio kun alĝustigoj de kongrueco faritaj nur por la kaptado; ili ne montras aparaton. Ili estas ekranoj de la moduloj 1, 3 kaj 4: aŭskulti vokalojn kaj konsonantojn, ligi literojn al bildoj kaj formi vorton. En ili ne estas personaj datumoj.
+
+## Kion mi farus alie hodiaŭ
+
+Tio, kion mi farus alie, estas en la listo de atendantaj taskoj de la projekto: pliampleksigi la aŭtomatajn testojn, strukturi la traktadon de eraroj kaj la protokolojn, reorganizi la arkitekturon en tavolojn kaj progresi pri alirebleco (ekranlegilo, klavaro, kontrasto kaj pli grandaj literoj). Ili estas listigitaj plibonigoj, ne promesitaj liveroj.

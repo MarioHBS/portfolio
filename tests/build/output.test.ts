@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { HTML_LANG, routing } from "../../src/i18n/routing";
 
 const OUT = "out";
 
@@ -22,10 +23,9 @@ describe("saída do build (out/)", () => {
   it("tem as páginas, o 404 e o script de tema", () => {
     for (const path of [
       "index.html",
-      "pt/index.html",
-      "en/index.html",
-      "pt/projetos/index.html",
-      "en/projetos/index.html",
+      ...routing.locales.flatMap((locale) =>
+        ["", "projetos/", "sobre/", "contato/"].map((page) => `${locale}/${page}index.html`),
+      ),
       "404.html",
       "theme-init.js",
     ]) {
@@ -34,8 +34,17 @@ describe("saída do build (out/)", () => {
   });
 
   it("marca o idioma de cada página", () => {
-    expect(read("pt/index.html")).toContain('<html lang="pt-BR"');
-    expect(read("en/index.html")).toContain('<html lang="en"');
+    for (const locale of routing.locales) {
+      expect(read(`${locale}/index.html`), locale).toContain(`<html lang="${HTML_LANG[locale]}"`);
+    }
+  });
+
+  it("a raiz (sem JavaScript) e o 404 têm um link para cada idioma", () => {
+    for (const path of ["index.html", "404.html"]) {
+      for (const locale of routing.locales) {
+        expect(read(path), `${path} ${locale}`).toContain(`href="/${locale}/"`);
+      }
+    }
   });
 
   it("autohospeda as fontes (.woff2)", () => {

@@ -1,0 +1,58 @@
+---
+title: sddkit
+summary: 'Komandlinia ilo en Python, kiu instalas en projekton ilaron por specifogvidata programado, destinitan al AI-agentoj, kaj aŭditas la rezulton.'
+areas: [dados-ia]
+type: produto
+featured: true
+order: 5
+period:
+  start: 2026
+stack: [Python, pytest]
+links:
+  code: https://github.com/MarioHBS/Protocolo-SDD
+screenshots:
+  - src: /projects/sddkit/painel.webp
+    width: 760
+    height: 1351
+    alt: 'Panelo generita de sddkit en demonstra projekto: superrigardo kun sano 90 el 100, grandeco de la sekcioj de la constitution, unu etapo en laboro kaj du avertoj de doctor, ĉiu kun la komando por korekti.'
+  - src: /projects/sddkit/doctor.webp
+    width: 792
+    height: 430
+    alt: 'Eligo de sddkit doctor en demonstra projekto, montrata en HTML-paĝo: sukcesaj kontroloj kaj du avertoj, unu sama etapo sen todo.md kaj sen evals.md; la averto pri evals enhavas la komandon por korekti.'
+hideWhenConservative: true
+---
+
+sddkit instalas en projekton ilaron por specifogvidata programado, destinitan al AI-agentoj, kaj aŭditas la rezulton. Ĝi estas komandlinia ilo en Python, kun la permesilo MIT.
+
+## Kunteksto kaj problemo
+
+En SDD (Spec-Driven Development), la projekto konservas la decidojn en dosieroj: la agento trapasas statojn (decidi, plani, specifi, realigi kaj fermi), la constitution kaj la specifoj de la etapoj estas la fonto de vero kaj la disko estas la juĝanto.
+
+sddkit komenciĝis el la ideo de alia SDD-ilaro, kiu jam ekzistis. Mi kreis la mian kun pli da funkcioj, komandoj kaj procezoj, celante pli precizan rezulton; tiu celo ankoraŭ ne estis mezurita.
+
+## Mia rolo
+
+Mi estas la sola programisto de sddkit kaj uzas ĝin en miaj propraj projektoj. Mi ne asertas, ke ekzistas aliaj uzantoj.
+
+## Teknikaj decidoj kaj iliaj kialoj
+
+- **La komandlinia ilo nur kopias, registras kaj aŭditas.** La rezonado troviĝas en la instrukcioj, kiuj rulas ene de la agento, ne en la kodo de la ilo. La baza instalo ne havas dependecojn krom la norma biblioteko de Python.
+- **La dosieroj de la ilaro kaj la dosieroj de la projekto estas apartigitaj.** Manifesto registras la administratajn dosierojn, detektas manajn ŝanĝojn kaj faras sekurkopion antaŭ ol anstataŭigi; la constitution, la roadmap kaj la etapoj neniam estas surskribataj.
+- **Python, distribuata per `pipx` aŭ `uv`**, kaj ne per npm, ĉar Python faciligas la lokan uzadon. Publikigi en npm restas ebleco por la estonteco, ne forlasita decido.
+- **`doctor` aŭditas la projekton sen ŝanĝi ĝin** kaj montras la komandon por korekti ĉe la trovaĵoj, kiuj havas tian komandon.
+
+## Kiel ĝi estis testita
+
+La 4-an de decembro 2026, ĉe la commit `e52cca8`, mi rulis la testaron per `pytest` en klono de la deponejo, kun Python 3.12 en Windows: en la dua kompleta rulo, 847 testoj sukcesis kaj 2 estis preterlasitaj, ĉar ili dependas de nedevigaj pakaĵoj de la panelo. En unua rulo, testo pri samtempeco inter procezoj malsukcesis pro dosierŝloso en Windows kaj sukcesis, kiam ĝi estis ripetita. La daŭra integrado de la projekto rulas en Linux, kun Python 3.12 kaj 3.13.
+
+## Rezulto kaj stato
+
+En programado, por propra uzado. La kodo estas publika en GitHub, kun la permesilo MIT.
+
+## Teknologioj, ligiloj kaj ekrankopioj
+
+La ekrankopioj estis generitaj en demonstra projekto kreita nur por tio: la panelo de `sddkit dashboard --ui web` kaj la eligo de `sddkit doctor`, montrata en HTML-paĝo kun eltiraĵo de la teksto de la vera eligo (sen la linioj pri loka vojo, plenumebla dosiero kaj versio), kaj ne kiel bildo de terminalo.
+
+## Kion mi farus alie hodiaŭ
+
+Estas plibonigoj jam listigitaj en la listo de atendantaj taskoj de la deponejo, ĉiu prokrastita kun kondiĉo por repreni ĝin: kontrolo de tipoj en la daŭra integrado, kuna raporto pri pluraj projektoj kaj panelo kun tuja ĝisdatigo. Ili estas intencoj, sen dato de livero.

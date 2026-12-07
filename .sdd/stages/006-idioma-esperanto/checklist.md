@@ -44,4 +44,20 @@
 - **E-018 em `messages/eo.json`:** `asistanto` derrubou a guarda de termos de IA; revertido
 - **Conferente:** `conferir-conteudo.md` compara os três idiomas. A definição carregada nesta sessão é anterior à mudança, então cada chamada repete a instrução no pedido
 
+## Scenario 6 — estudos de caso e conferente (tarefas 9 a 12 e 15, E-008)
+
+- **Executed:** 2026-12-07
+- **Relatório 1 (Biló):** `APTO`, comparado com pt-BR e en; 592 palavras de 600 (contagem manual do conferente); 4 observações aplicadas
+- **Relatório 2 (Fiado, Hub, sddkit e App 60+):** `NÃO APTO` por 1 item (o `alt` do formulário do Fiado não citava os rótulos da tela); App 60+, Hub e sddkit sem item a corrigir. Corrigido o item e 3 observações (e-mail no Hub, "para agentes de IA" no sddkit, "commit-oj" no Fiado). Fica para o dono: o nome do Hub em `eo`
+- **Relatório 3 (final):** `APTO` para todo o `eo`: `messages/eo.json` e `content/site/eo.json` por inteiro, e os trechos alterados dos estudos de caso, com as 3 capturas dos `alt` alterados reabertas; K Entre Nós só na entrada da linha do tempo. Fica para o dono: "protokola servilo" (servidor de logs)
+- **Divergência da spec §4.4:** 3 chamadas ao conferente em vez de uma por projeto (os 4 últimos projetos foram juntos), para gastar menos; cada arquivo foi conferido antes do commit
+- **Diagrama do Hub a 360 px:** conferido por captura nos temas claro e escuro; nenhum rótulo cortado (também há e2e)
+- **E-018 em `eo.mdx` não-sddkit:** `asistanto` no Fiado derrubou a guarda de termos de IA; revertido
+
+## Scenario 7 — testes e documentação (tarefas 13 e 14, E-014)
+
+- **Executed:** 2026-12-07
+- **`grep` do E-014:** só acha `tests/e2e/helpers/real-content.ts` (`"pt-BR" | "en" | "eo"`, que já inclui `eo`). A troca de pt para en em `pages.spec.ts` é de um idioma específico e tem comentário
+- **Documentação:** `docs/modelo-de-conteudo.md`, `README.md` e `conferir-conteudo.md` com três idiomas; as linhas sobre `eo` em `curriculo-e-github` e `seo-a11y-desempenho` já estavam no backlog desde a especificação
+
 > A contagem de palavras dos `.mdx` já foi medida na especificação (spec §6, tabela "To measure"). Ainda vão para cá: as mutações do E-007 e do E-018, as rodadas A e B do dono (E-012, E-016), o `grep` do E-014 e o `git status` do E-017.

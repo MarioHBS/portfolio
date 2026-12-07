@@ -157,7 +157,7 @@ test.describe("Projetos: lista", () => {
   test.describe("360 px de largura", () => {
     test.use({ viewport: { width: 360, height: 740 } });
 
-    for (const path of ["/pt/projetos/", "/en/projetos/", "/pt/projetos/exemplo-destaque/", "/en/projetos/exemplo-destaque/"]) {
+    for (const path of ["pt", "en", "eo"].flatMap((lang) => [`/${lang}/projetos/`, `/${lang}/projetos/exemplo-destaque/`])) {
       test(`${path} não rola na horizontal`, async ({ page }) => {
         await page.goto(path);
         await page.waitForLoadState("networkidle");

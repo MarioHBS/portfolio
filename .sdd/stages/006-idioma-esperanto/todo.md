@@ -19,13 +19,13 @@
 - [x] 6. **Rodada A do dono:** entregar `messages/eo.json`, `content/site/eo.json` e a lista curta de escolhas duvidosas; incluir a confirmação do dono sobre a entrada do K Entre Nós em `eo`; aplicar as correções — *verified by:* aprovação do dono registrada no `checklist.md` (E-016 parte A, E-012)
 - [x] 7. Fixture e testes de unidade (spec §4.5): `eo.mdx` das 3 fixtures, `eo.json` da fixture, laços de dois arquivos em `content-check`, `content-load` e `content-schema`, `detect.test.ts` e os termos de IA em `eo` nas guardas — *verified by:* testes de fixture e de detecção verdes (por arquivo, não o `npm test` inteiro); as 3 mutações do E-007 (sobre a fixture) e a do E-018 em `messages/eo.json` derrubam o teste e são revertidas; a mutação do E-018 sobre um `eo.mdx` de projeto que não é o sddkit fica para a tarefa 12
 - [x] 8. Atualizar `.claude/agents/conferir-conteudo.md` (seção 1 e linha 58, três idiomas) antes de usá-lo como gate; se a definição só valer depois de recarregar a sessão, pedir isso ao dono — *verified by:* leitura do arquivo; o próximo relatório do conferente compara `eo` com pt-BR e en
-- [ ] 9. `eo.mdx` do Antologias Biló (o que mais arrisca o teto de palavras) — *verified by:* teste filtrado de contagem e de limites de `alt`, `summary` e `title` do projeto (spec §4.5), `eo-*.test.ts` e `conferir-conteudo` APTO
-- [ ] 10. `eo.mdx` do Fiado — *verified by:* idem
-- [ ] 11. `eo.mdx` do Hub de Gestão de Projetos, com o diagrama de RLS — *verified by:* idem, diagrama conferido a 360 px nos dois temas
-- [ ] 12. `eo.mdx` do sddkit e do App 60+ Conexão Babaçu — *verified by:* idem, mais a mutação do E-018 sobre um `eo.mdx` não-sddkit (reverter depois); daqui em diante `npm test` inteiro e `npm run build` voltam a valer (os 5 `eo.mdx` existem)
-- [ ] 13. Testes de build e e2e (spec §4.5), inclusive modo conservador, 360 px, seletor, 404, raiz, fonte, plural e Header — *verified by:* `npm run verify` verde
-- [ ] 14. Documentação e backlog (spec §4.6), com as frases listadas — *verified by:* `npm run lint:md` verde; leitura do backlog (`curriculo-e-github` e `seo-a11y-desempenho` com a linha sobre `eo`)
-- [ ] 15. Conferência final: `conferir-conteudo` sobre todo o `eo`, `grep` do E-014, com evidências no `checklist.md` — *verified by:* veredito APTO e saída do `grep`
+- [x] 9. `eo.mdx` do Antologias Biló (o que mais arrisca o teto de palavras) — *verified by:* teste filtrado de contagem e de limites de `alt`, `summary` e `title` do projeto (spec §4.5), `eo-*.test.ts` e `conferir-conteudo` APTO
+- [x] 10. `eo.mdx` do Fiado — *verified by:* idem
+- [x] 11. `eo.mdx` do Hub de Gestão de Projetos, com o diagrama de RLS — *verified by:* idem, diagrama conferido a 360 px nos dois temas
+- [x] 12. `eo.mdx` do sddkit e do App 60+ Conexão Babaçu — *verified by:* idem, mais a mutação do E-018 sobre um `eo.mdx` não-sddkit (reverter depois); daqui em diante `npm test` inteiro e `npm run build` voltam a valer (os 5 `eo.mdx` existem)
+- [x] 13. Testes de build e e2e (spec §4.5), inclusive modo conservador, 360 px, seletor, 404, raiz, fonte, plural e Header — *verified by:* `npm run verify` verde
+- [x] 14. Documentação e backlog (spec §4.6), com as frases listadas — *verified by:* `npm run lint:md` verde; leitura do backlog (`curriculo-e-github` e `seo-a11y-desempenho` com a linha sobre `eo`)
+- [x] 15. Conferência final: `conferir-conteudo` sobre todo o `eo`, `grep` do E-014, com evidências no `checklist.md` — *verified by:* veredito APTO e saída do `grep`
 - [ ] 16. **Rodada B do dono:** entregar os 5 `eo.mdx` e as escolhas duvidosas; aplicar as correções; rodar de novo os testes e o `conferir-conteudo` sobre o que mudou — *verified by:* aprovação registrada no `checklist.md` (E-016 parte B)
 
 ## Final check (before closing)

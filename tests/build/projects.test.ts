@@ -1,15 +1,16 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { MESSAGES_FILE, routing } from "../../src/i18n/routing";
 
 // Rode `npm run build && npm run build:variants` antes. Asserções de texto visível usam o HTML sem os blocos
 // <script> (as mensagens são serializadas neles); as de vazamento olham o arquivo inteiro.
 
-const LOCALES = ["pt", "en"] as const;
-const EMPTY_TEXT = {
-  pt: (JSON.parse(readFileSync("messages/pt-BR.json", "utf8")) as { Projects: { empty: string } }).Projects.empty,
-  en: (JSON.parse(readFileSync("messages/en.json", "utf8")) as { Projects: { empty: string } }).Projects.empty,
-};
+const LOCALES = routing.locales;
+const catalog = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+const EMPTY_TEXT = Object.fromEntries(
+  LOCALES.map((locale) => [locale, catalog(`messages/${MESSAGES_FILE[locale]}.json`).Projects.empty as string]),
+);
 
 function files(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
@@ -44,12 +45,9 @@ const REAL_ORDER = ["antologias-bilo", "app-60-conexao-babacu", "fiado", "hub-ge
 const REAL_SLUGS = REAL_ORDER.filter((slug) => existsSync(join("content", "projects", slug)));
 const REAL_HIDDEN = ["sddkit"];
 const REAL_VISIBLE = REAL_SLUGS.filter((slug) => !REAL_HIDDEN.includes(slug));
-const AI_STATEMENT = {
-  pt: (JSON.parse(readFileSync("content/site/pt-BR.json", "utf8")) as { about: { method: { aiStatement: string } } }).about.method
-    .aiStatement,
-  en: (JSON.parse(readFileSync("content/site/en.json", "utf8")) as { about: { method: { aiStatement: string } } }).about.method
-    .aiStatement,
-};
+const AI_STATEMENTS = LOCALES.map(
+  (locale) => catalog(`content/site/${MESSAGES_FILE[locale]}.json`).about.method.aiStatement as string,
+);
 
 /** Links `/<idioma>/projetos/<slug>/` do Início, na ordem em que aparecem. */
 function homeCards(dir: string, locale: string): string[] {
@@ -117,8 +115,7 @@ describe("out-conservative/ (conteúdo real, modo conservador)", () => {
     for (const file of files(DIR).filter((name) => /\.(html|txt|js)$/.test(name))) {
       const content = readFileSync(file, "utf8");
       expect(content, file).not.toMatch(/sddkit|Protocolo-SDD/i);
-      expect(content, file).not.toContain(AI_STATEMENT.pt);
-      expect(content, file).not.toContain(AI_STATEMENT.en);
+      for (const statement of AI_STATEMENTS) expect(content, file).not.toContain(statement);
     }
   });
 });
@@ -153,6 +150,7 @@ describe("out-fixture/ (modo normal)", () => {
     expect(tags(page(), "h1")).toHaveLength(1);
     expect(tags(article(), "h2")).toHaveLength(7);
     expect(visible(DIR, "en/projetos/exemplo-destaque/index.html")).toContain("<title>Example Project · Mário Santos</title>");
+    expect(visible(DIR, "eo/projetos/exemplo-destaque/index.html")).toContain("<title>Ekzempla Projekto · Mário Santos</title>");
   });
 
   it("a introdução vem antes do primeiro h2", () => {
@@ -222,6 +220,7 @@ describe("out-fixture-conservative/ (modo conservador)", () => {
       const content = readFileSync(file, "utf8");
       expect(content, file).not.toContain("exemplo-ia");
       expect(content, file).not.toContain("Projeto de Exemplo de IA");
+      expect(content, file).not.toContain("Ekzempla Projekto pri AI");
     }
   });
 });

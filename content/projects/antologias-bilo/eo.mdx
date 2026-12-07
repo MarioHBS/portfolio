@@ -1,0 +1,75 @@
+---
+title: Antologias Biló
+summary: 'Retejo kaj sistemo de la eldonejo Editora Biló por kunigi aŭtorojn en antologioj: aliĝo kun sendo de teksto, pago, sekvado de la redakta laboro kaj paneloj por la aŭtoro kaj la teamo.'
+areas: [web, backend-dados]
+type: cliente
+featured: true
+order: 1
+period:
+  start: 2026
+stack: [Next.js, React, TypeScript, styled-components, Supabase, PostgreSQL, Row Level Security, InfinitePay, Vitest, Playwright]
+links:
+  demo: https://www.editorabilo.com.br/
+screenshots:
+  - src: /projects/antologias-bilo/01-home-publica.webp
+    width: 1440
+    height: 900
+    alt: 'Hejmpaĝo de Editora Biló: titolo “Sua história merece ser lida.” (“Via historio meritas esti legata”), butonoj por aliĝi kaj vidi malfermitajn antologiojn, karto de ekzempla antologio kaj ilustrita baleno super bluaj ondoj.'
+  - src: /projects/antologias-bilo/02-catalogo-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Publika katalogo de antologioj: filtriloj por malfermitaj kaj fermitaj aliĝoj, serĉo laŭ titolo aŭ temo kaj ekzemplaj kartoj kun kovrilo, okupitaj lokoj, limdato kaj la butono “Ver edital” (vidi la regularon).'
+  - src: /projects/antologias-bilo/03-edital-antologia.webp
+    width: 1440
+    height: 900
+    alt: 'Regulara paĝo de ekzempla antologio, “Cartas ao Mar”: kovrilo, markoj pri malfermitaj aliĝoj kaj limigitaj lokoj, restantaj lokoj kaj limdato, akceptataj ĝenroj kaj ekzempla prezpanelo kun la butono “Envie seu texto” (sendu vian tekston).'
+  - src: /projects/antologias-bilo/04-painel-autor-visao-geral.webp
+    width: 1440
+    height: 900
+    alt: 'Panelo de la aŭtoro kun ekzemplaj datumoj: saluto, avizo, ke aprobita verko atendas la pagon de la kotizo, nombriloj de verkoj sub analizo, en produktado kaj eldonitaj, kaj blua flanka menuo.'
+  - src: /projects/antologias-bilo/05-painel-admin-inicio.webp
+    width: 1440
+    height: 900
+    alt: 'Administra panelo, komenca ekrano, kun ekzemplaj datumoj: indikiloj de malfermitaj antologioj, tekstoj atendantaj selekton kaj financaj pritraktendaĵoj, kuranta aliĝperiodo kun lokoj kaj listo de farendaĵoj.'
+  - src: /projects/antologias-bilo/06-painel-admin-antologias.webp
+    width: 1440
+    height: 900
+    alt: 'Administra panelo, ekrano de antologioj, kun ekzemplaj datumoj: kartoj de malfermita, fermita kaj malneta antologio, kun aliĝoj, ĝenroj, baza kotizo, senditaj tekstoj, okupitaj lokoj kaj la butonoj “Editar”, “Ver edital” kaj “Excluir”.'
+---
+
+Antologias Biló estas la reta aplikaĵo de la eldonejo Editora Biló por kunigi aŭtorojn en temaj libroj. La aŭtoro aliĝas, sendas la tekston kaj sekvas ĝian progreson, inkluzive de la pago; la teamo de la eldonejo prizorgas la antologiojn kaj analizas la senditajn tekstojn.
+
+## Kunteksto kaj problemo
+
+La sistemo kunigas en unu loko la partoprenon de aŭtoroj en antologioj: aliĝo kun sendo de teksto, pago, redakta stato de ĉiu verko kaj administra laboro. Ĝi havas publikan retejon (hejmpaĝo, katalogo kaj regularo de ĉiu antologio), panelon de la aŭtoro kaj administran panelon. La 4-an de decembro 2026, la deponejo havis 86 API-itinerojn kaj 45 datumbazajn migradojn. La historio komenciĝas la 8-an de aprilo 2026.
+
+## Mia rolo
+
+Editora Biló dungis min por la retejo, la sistemo kaj la vida identeco. Mi estas la sola programisto de la projekto.
+
+## Teknikaj decidoj kaj iliaj kialoj
+
+Ĉiu decido havas propran registron (ADR) en la deponejo.
+
+- **Pago per gastigata pagpaĝo.** La ekrano montris statikan QR-kodon kaj kopieblan kodon, kiuj ne kongruis kun vera pagpostulo, kaj tio konfuzis la aŭtoron. Nun ĝi alidirektas al la pagpaĝo de InfinitePay, kaj la webhook estas la fonto de vero pri la stato. Mi forlasis la ideojn konservi la QR-kodon kaj la kopieblan kodon kaj uzi websocket por la stato.
+- **`.docx` kiel la sola formato de manuskripto.** La teksto de la regularo promesis formatojn malsamajn ol tiuj, kiujn la validigilo kaj la konservejo akceptis. Mi unuecigis la tutan ĉenon al `.docx`; kiu ne havas tian dosieron, algluas la tekston. Mi forlasis la ideon konservi `.doc` kaj `.txt`.
+- **Panelo de la teamo sur propra subdomajno.** Ĝi apartigas la navigadon kaj la laboron, en la sama projekto kaj deplojo. Ĝi estas funkcia apartigo, ne alirkontrolo: la roloj, la dupaŝa kontrolo kaj la reguloj de la datumbazo restas la aŭtoritato. Mi forlasis sendependan deplojon kun ununura ensaluto inter la gastigaj nomoj.
+- **Nedeviga dupaŝa kontrolo por la teamo.** Nur la pasvorto protektis la panelon. La postulo de la dua faktoro komencis esti kontrolata ankaŭ en la politikoj de la datumbazo kaj poste fariĝis elekto de ĉiu persono. Mi forlasis duan aparaton kiel kompletigon kaj ŝaltilon en la agordoj, kiun kompromitita administranto povus malŝalti.
+
+## Kiel ĝi estis testita
+
+La 4-an de decembro 2026, mi rulis la testaron de Vitest (394 dosieroj, 5 804 testoj) sur la loka kodo, kiu enhavis etapon ankoraŭ ne enmetitan en la deponejon, en fikcia medio kaj sen ekstera reto. 5 789 sukcesis kaj 15 malsukcesis pro tempolimo, dum la komputilo faris aliajn taskojn. La 9 dosieroj kun malsukceso sukcesis, kiam mi rulis ilin denove (295 el 295). Mi ne faris duan kompletan rulon.
+
+Ne estis inkluditaj: la testoj de la tuta fluo (Playwright), la vera datumbazo, veraj pagoj kaj retmesaĝoj, lint kaj tipoj, kaj la rezulto de CI en GitHub.
+
+## Rezulto kaj stato
+
+Ĝi funkcias en produktado, ĉe la adreso de la demonstraĵo. La ekrankopioj montras la aplikaĵon en loka demonstra medio, kun elpensitaj datumoj; mi ne publikigas nombrojn pri uzado.
+
+## Teknologioj, ligiloj kaj ekrankopioj
+
+La ekrankopioj estas de la publika retejo, de la panelo de la aŭtoro kaj de la administra panelo, en loka medio kun fikciaj antologioj, aŭtorino kaj sumoj. Prezoj, kotizoj, lokoj kaj limdatoj estas elpensitaj kaj ne reprezentas la verajn prezojn de la eldonejo. Neniu montras veran personon, retpoŝtadreson aŭ telefonnumeron.
+
+## Kion mi farus alie hodiaŭ
+
+Tio, kion mi farus alie, estas en la listo de atendantaj taskoj de la deponejo: plibonigoj pri pagoj kaj funkciado, kaj ankaŭ elementoj de la administra panelo, kiuj ne eniris la dezajnon. Ili estas listigitaj plibonigoj, ne promesitaj liveroj.

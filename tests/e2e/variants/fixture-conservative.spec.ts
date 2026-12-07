@@ -23,7 +23,7 @@ test("a lista de projetos tem um cartão e uma linha, sem o filtro de uma área 
   ]);
 });
 
-for (const locale of ["pt", "en"]) {
+for (const locale of ["pt", "en", "eo"]) {
   test(`/${locale}/projetos/exemplo-ia/ devolve 404`, async ({ page }) => {
     const response = await page.goto(`/${locale}/projetos/exemplo-ia/`);
     expect(response?.status()).toBe(404);
@@ -36,7 +36,7 @@ test("o estudo de caso que não está oculto abre normalmente", async ({ page })
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projeto de Exemplo");
 });
 
-for (const path of ["/pt/", "/en/", "/pt/sobre/", "/pt/contato/", "/pt/projetos/", "/pt/projetos/exemplo-destaque/"]) {
+for (const path of ["/pt/", "/en/", "/eo/", "/eo/sobre/", "/eo/projetos/", "/pt/sobre/", "/pt/contato/", "/pt/projetos/", "/pt/projetos/exemplo-destaque/"]) {
   test(`${path} não cita o projeto oculto nem a frase sobre IA`, async ({ page }) => {
     await page.goto(path);
     const text = (await page.locator("body").innerText()) + (await page.content());
@@ -45,6 +45,8 @@ for (const path of ["/pt/", "/en/", "/pt/sobre/", "/pt/contato/", "/pt/projetos/
     expect(text).not.toContain("exemplo-ia");
     expect(text).not.toContain("Frase de exemplo sobre o uso de IA.");
     expect(text).not.toContain("Example sentence about the use of AI.");
+    expect(text).not.toContain("Ekzempla Projekto pri AI");
+    expect(text).not.toContain("Ekzempla frazo pri la uzo de AI.");
   });
 }
 
