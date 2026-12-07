@@ -44,7 +44,7 @@
 
 **Tasks.**
 
-- [ ] Conferir o e-mail público e a URL do LinkedIn em `content/site/{pt-BR,en}.json` (informados em 2026-11-26, Q-009) e o Contato e o rodapé em produção
+- [ ] Conferir o e-mail público e a URL do LinkedIn em `content/site/{pt-BR,en,eo}.json` (informados em 2026-11-26, Q-009) e o Contato e o rodapé em produção
 - [ ] Varrer todo o histórico em busca de segredos (.env, google-services.json, local.properties, keystores, chaves) com gitleaks
 - [ ] Confirmar que não há dado pessoal de terceiros, telefone nem endereço residencial no site
 - [ ] Conferir os links externos com rel="noopener noreferrer"

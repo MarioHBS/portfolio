@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 006-idioma-esperanto
-- **Next action:** implement the active stage following stages/006-idioma-esperanto/spec.md (antes: o dono aprova o glossário da spec §4.3 e autoriza o commit local da especificação)
-- **Last updated:** 2026-12-05
+- **State:** SPECIFYING
+- **Active stage:** 007-curriculo-e-github
+- **Next action:** load the sdd-specify skill
+- **Last updated:** 2026-12-07
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -204,7 +204,8 @@
 | 003 | paginas-base | done | — | |
 | 004 | projetos | done | — | |
 | 005 | conteudo-destaques | done | — | |
-| 006 | idioma-esperanto | in progress | — | |
+| 006 | idioma-esperanto | done | — | |
+| 007 | curriculo-e-github | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -228,7 +229,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| curriculo-e-github | pending | — | Currículo e dados do GitHub; Origin: escopo-original | |
 | seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original | |
 | publicacao | pending | — | Publicação; Origin: escopo-original | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |

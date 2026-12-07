@@ -26,11 +26,11 @@
 - [x] 13. Testes de build e e2e (spec §4.5), inclusive modo conservador, 360 px, seletor, 404, raiz, fonte, plural e Header — *verified by:* `npm run verify` verde
 - [x] 14. Documentação e backlog (spec §4.6), com as frases listadas — *verified by:* `npm run lint:md` verde; leitura do backlog (`curriculo-e-github` e `seo-a11y-desempenho` com a linha sobre `eo`)
 - [x] 15. Conferência final: `conferir-conteudo` sobre todo o `eo`, `grep` do E-014, com evidências no `checklist.md` — *verified by:* veredito APTO e saída do `grep`
-- [ ] 16. **Rodada B do dono:** entregar os 5 `eo.mdx` e as escolhas duvidosas; aplicar as correções; rodar de novo os testes e o `conferir-conteudo` sobre o que mudou — *verified by:* aprovação registrada no `checklist.md` (E-016 parte B)
+- [x] 16. **Rodada B do dono:** entregar os 5 `eo.mdx` e as escolhas duvidosas; aplicar as correções; rodar de novo os testes e o `conferir-conteudo` sobre o que mudou — *verified by:* aprovação registrada no `checklist.md` (E-016 parte B)
 
 ## Final check (before closing)
 
-- [ ] All evaluations in `evals.md` resolved, with evidence
-- [ ] Ground truth confirmed (os arquivos `eo` existem; `out/eo/` existe no build)
-- [ ] Nothing delivered by earlier stages was broken (`npm run verify` verde, com pelo menos os mesmos testes de pt/en)
-- [ ] Nenhuma ação externa feita (E-017); o ADR-008 passa de `proposta` a `aceita` no travamento e a `implementada` no fechamento
+- [x] All evaluations in `evals.md` resolved, with evidence
+- [x] Ground truth confirmed (os arquivos `eo` existem; `out/eo/` existe no build)
+- [x] Nothing delivered by earlier stages was broken (`npm run verify` verde, com pelo menos os mesmos testes de pt/en)
+- [x] Nenhuma ação externa feita (E-017); o ADR-008 passa de `proposta` a `aceita` no travamento e a `implementada` no fechamento

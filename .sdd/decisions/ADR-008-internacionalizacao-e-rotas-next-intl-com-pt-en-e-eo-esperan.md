@@ -1,12 +1,12 @@
 ---
 id: ADR-008
-status: aceita
+status: implementada
 date: 2026-12-04
 stage: 006-idioma-esperanto
 decision: D-002
 supersedes: [ADR-006]
 superseded_by: []
-implemented_in:
+implemented_in: 006-idioma-esperanto
 reconstructed: false
 source:
 ---

@@ -28,7 +28,8 @@
 - **Rodada A:** aprovada pelo dono em 2026-12-07 ("ok"), sem mudanças. Arquivos: `messages/eo.json` e `content/site/eo.json`. Escolhas mantidas: juniora, distance, mielkaptilo (honeypot), Vendejo, Mobile e Web em inglês
 - **K Entre Nós (E-012):** na mesma resposta, o dono confirmou que a entrada em `eo` diz o mesmo que o texto mostrado à empresa
 - **Commits:** na mesma resposta, o dono autorizou commits locais até o fim da etapa, sem push
-- **Rodada B:** [pendente]
+- **Rodada B:** aprovada pelo dono em 2026-12-07, com uma mudança ("use `servilo de protokoloj`, e resto permanece"). Arquivos: os 5 `content/projects/*/eo.mdx`. A mudança é em `content/site/eo.json` (servidor de logs, na linha do tempo). Mantidos: nome "Centro de Projektadministrado", "Antologias Biló" e "commit-oj"
+- **Depois da correção:** testes rodados de novo (Scenario 8). O conferente não foi chamado outra vez: a frase usada é a que ele mesmo sugeriu no relatório 3
 
 ## Scenario 4 — testes novos e o mapa do que quebrou (tarefas 3 e 4)
 
@@ -59,5 +60,24 @@
 - **Executed:** 2026-12-07
 - **`grep` do E-014:** só acha `tests/e2e/helpers/real-content.ts` (`"pt-BR" | "en" | "eo"`, que já inclui `eo`). A troca de pt para en em `pages.spec.ts` é de um idioma específico e tem comentário
 - **Documentação:** `docs/modelo-de-conteudo.md`, `README.md` e `conferir-conteudo.md` com três idiomas; as linhas sobre `eo` em `curriculo-e-github` e `seo-a11y-desempenho` já estavam no backlog desde a especificação
+
+## Scenario 8 — fechamento (E-001, E-017 e mapa de evidências)
+
+- **Executed:** 2026-12-07
+- **E-001:** `npm run verify` sobre o conteúdo final, Node 24.22.3, de `P:\`, código 0: 340 testes de unidade, 57 de build, 136 e2e, `lint:md` sem problema
+
+| Eval | Evidência |
+| --- | --- |
+| E-002, E-005 | `tests/build/output.test.ts` e `projects.test.ts`; e2e do 404 em `i18n.spec.ts` |
+| E-003, E-004 | `i18n.spec.ts`, `layout.spec.ts` e `detect.test.ts` |
+| E-006, E-009 | `messages-parity.test.ts`, `eo-untranslated.test.ts` e `eo-orthography.test.ts` (Scenario 4) |
+| E-007, E-018 | `content-check.test.ts`, `content-real.test.ts` (Scenarios 5 e 6) |
+| E-008 | Scenario 6 |
+| E-010, E-019 | Scenarios 1 e 2; e2e das fontes em `i18n.spec.ts` |
+| E-011 | `tests/build/pages.test.ts` e `projects.test.ts`; `fixture-conservative.spec.ts` |
+| E-012, E-016 | Scenario 3; teste do K Entre Nós em `content-real.test.ts`, que percorre os três idiomas |
+| E-013 | `layout.spec.ts`, `pages.spec.ts` e `projects.spec.ts` a 360 px |
+| E-014, E-015 | Scenario 7 |
+| E-020 | `theme.spec.ts` (registro no `evals.md`) |
 
 > A contagem de palavras dos `.mdx` já foi medida na especificação (spec §6, tabela "To measure"). Ainda vão para cá: as mutações do E-007 e do E-018, as rodadas A e B do dono (E-012, E-016), o `grep` do E-014 e o `git status` do E-017.
