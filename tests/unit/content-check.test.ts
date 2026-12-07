@@ -3,7 +3,14 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { checkContent } from "@/content/check";
 import { loadProjects } from "@/content/load";
+import { MESSAGES_FILE, routing } from "@/i18n/routing";
 import { editJson, FIXTURE_CONTENT, FIXTURE_PUBLIC, makeTree, type Tree } from "./helpers/content-tree";
+
+/** Nomes de arquivo por idioma; o primeiro (pt-BR) é a base das comparações. */
+const FILE_NAMES = routing.locales.map((locale) => MESSAGES_FILE[locale]);
+const MDX_FILES = FILE_NAMES.map((name) => `${name}.mdx`);
+const JSON_FILES = FILE_NAMES.map((name) => `${name}.json`);
+const TRANSLATIONS = FILE_NAMES.slice(1);
 
 let tree: Tree;
 
@@ -33,10 +40,10 @@ describe("checkContent: fixture válida", () => {
 });
 
 describe("checkContent: projetos", () => {
-  it("acusa a falta de en.mdx", async () => {
+  it.each(TRANSLATIONS)("acusa a falta de %s.mdx", async (name) => {
     fresh();
-    rmSync(path.join(tree.contentDir, "projects/exemplo-destaque/en.mdx"));
-    expectProblem(await check(), "content/projects/exemplo-destaque/en.mdx", "arquivo não existe");
+    rmSync(path.join(tree.contentDir, `projects/exemplo-destaque/${name}.mdx`));
+    expectProblem(await check(), `content/projects/exemplo-destaque/${name}.mdx`, "arquivo não existe");
   });
 
   it("acusa arquivo extra na pasta e não entra nos passos seguintes", async () => {
@@ -78,10 +85,10 @@ describe("checkContent: projetos", () => {
     expectProblem(await check(), "content/projects/exemplo-destaque/en.mdx", "type:");
   });
 
-  it("acusa campo não traduzível diferente entre idiomas (areas)", async () => {
+  it.each(TRANSLATIONS)("acusa campo não traduzível diferente entre idiomas (areas, %s)", async (name) => {
     fresh();
-    tree.edit("projects/exemplo-destaque/en.mdx", (text) => text.replace("areas: [web, backend-dados]", "areas: [web]"));
-    expectProblem(await check(), "exemplo-destaque/en.mdx", '"areas" difere de pt-BR.mdx');
+    tree.edit(`projects/exemplo-destaque/${name}.mdx`, (text) => text.replace("areas: [web, backend-dados]", "areas: [web]"));
+    expectProblem(await check(), `exemplo-destaque/${name}.mdx`, '"areas" difere de pt-BR.mdx');
   });
 
   it("acusa largura de captura diferente entre idiomas", async () => {
@@ -150,7 +157,7 @@ describe("checkContent: projetos", () => {
 
   it("acusa captura com o slug de outra pasta", async () => {
     fresh();
-    for (const file of ["pt-BR.mdx", "en.mdx"]) {
+    for (const file of MDX_FILES) {
       tree.edit(`projects/exemplo-destaque/${file}`, (text) =>
         text.replace("/projects/exemplo-destaque/captura.svg", "/projects/outro/captura.svg"),
       );
@@ -158,11 +165,11 @@ describe("checkContent: projetos", () => {
     expectProblem(await check(), "exemplo-destaque/pt-BR.mdx", "deveria estar em /projects/exemplo-destaque/");
   });
 
-  it("acrescentar um projeto não exige mudança em código: só os dois arquivos", async () => {
+  it("acrescentar um projeto não exige mudança em código: só um arquivo por idioma", async () => {
     fresh();
     const novo = path.join(tree.contentDir, "projects/terceiro-projeto");
     mkdirSync(novo);
-    for (const file of ["pt-BR.mdx", "en.mdx"]) {
+    for (const file of MDX_FILES) {
       cpSync(path.join(tree.contentDir, "projects/exemplo-secundario", file), path.join(novo, file));
     }
     expect(await check()).toEqual([]);
@@ -303,27 +310,27 @@ describe("checkContent: corpo do estudo de caso", () => {
 });
 
 describe("checkContent: site", () => {
-  it("acusa chave a menos no en.json", async () => {
+  it.each(TRANSLATIONS)("acusa chave a menos no %s.json", async (name) => {
     fresh();
-    editJson(tree, "site/en.json", (site) => delete site.about.method.aiStatement);
-    expectProblem(await check(), "content/site/en.json", "about.method.aiStatement: só em A");
+    editJson(tree, `site/${name}.json`, (site) => delete site.about.method.aiStatement);
+    expectProblem(await check(), `content/site/${name}.json`, "about.method.aiStatement: só em A");
   });
 
-  it("acusa timeline de comprimento diferente", async () => {
+  it.each(TRANSLATIONS)("acusa timeline de comprimento diferente (%s)", async (name) => {
     fresh();
-    editJson(tree, "site/en.json", (site) => (site.about.timeline = []));
-    expectProblem(await check(), "content/site/en.json", "about.timeline: comprimento 1 ≠ 0");
+    editJson(tree, `site/${name}.json`, (site) => (site.about.timeline = []));
+    expectProblem(await check(), `content/site/${name}.json`, "about.timeline: comprimento 1 ≠ 0");
   });
 
-  it("acusa github diferente entre idiomas", async () => {
+  it.each(TRANSLATIONS)("acusa github diferente entre idiomas (%s)", async (name) => {
     fresh();
-    editJson(tree, "site/en.json", (site) => (site.contact.github = "https://github.com/Outro"));
-    expectProblem(await check(), "content/site/en.json", '"contact.github" difere');
+    editJson(tree, `site/${name}.json`, (site) => (site.contact.github = "https://github.com/Outro"));
+    expectProblem(await check(), `content/site/${name}.json`, '"contact.github" difere');
   });
 
   it("acusa evidence para projeto que não existe", async () => {
     fresh();
-    for (const file of ["pt-BR.json", "en.json"]) {
+    for (const file of JSON_FILES) {
       editJson(tree, `site/${file}`, (site) => (site.about.stack[0].items[0].evidence = ["nao-existe"]));
     }
     expectProblem(await check(), "content/site/pt-BR.json", 'cita o projeto "nao-existe"');

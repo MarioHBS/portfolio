@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContentError } from "@/content/frontmatter";
 import { listProjectSlugs, loadProject, loadProjects, loadSite } from "@/content/load";
 import { splitBody } from "@/content/sections";
+import { MESSAGES_FILE, routing } from "@/i18n/routing";
 import { FIXTURE_CONTENT, makeTree, type Tree } from "./helpers/content-tree";
 
 const opts = { contentDir: FIXTURE_CONTENT };
@@ -94,7 +95,7 @@ describe("loadProjects", () => {
 
   it("desempata pelo slug", async () => {
     tree = makeTree();
-    for (const file of ["pt-BR.mdx", "en.mdx"]) {
+    for (const file of routing.locales.map((locale) => `${MESSAGES_FILE[locale]}.mdx`)) {
       tree.edit(`projects/exemplo-secundario/${file}`, (text) => text.replace("order: 3", "order: 1"));
     }
     expect((await loadProjects("en", { contentDir: tree.contentDir })).map((project) => project.slug)).toEqual([
@@ -115,8 +116,9 @@ describe("loadSite", () => {
   it("devolve o conteúdo tipado de cada idioma", async () => {
     const pt = await loadSite("pt", opts);
     const en = await loadSite("en", opts);
+    const eo = await loadSite("eo", opts);
+    expect(new Set([pt, en, eo].map((site) => site.home.title)).size).toBe(routing.locales.length);
     expect(pt.home.name).toBe("Mário Henrique Braga Santos");
-    expect(pt.home.title).not.toBe(en.home.title);
     expect(pt.contact.email).toEqual({ user: "nome", domain: "example.com" });
     expect(pt.about.stack[0].items[0].evidence).toEqual(["exemplo-destaque"]);
   });
@@ -180,8 +182,9 @@ describe("modo conservador (D-012)", () => {
     const expectedLabels = {
       pt: ["Foco", "Stack", "Mobile", "Método", "Local", "Vaga"],
       en: ["Focus", "Stack", "Mobile", "Method", "Location", "Role"],
+      eo: ["Fokuso", "Teknologioj", "Mobile", "Metodo", "Loko", "Posteno"],
     } as const;
-    for (const locale of ["pt", "en"] as const) {
+    for (const locale of routing.locales) {
       const site = await loadSite(locale);
       expect(site.home.facts.map((fact) => fact.label)).toEqual(expectedLabels[locale]);
       expect(site.about.method.aiStatement).toBeTruthy();

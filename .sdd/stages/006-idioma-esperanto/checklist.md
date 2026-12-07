@@ -37,4 +37,11 @@
 - **Exceção além de termo técnico e placeholder:** "Tipo" é a mesma palavra em português e em Esperanto (duas chaves)
 - **Depois de `eo` entrar em `routing.locales`:** `npm run typecheck` verde; `npm test` com 93 falhas e 225 aprovados, só em `content-check.test.ts` (88, a fixture não tem `eo`) e `content-real.test.ts` (5, faltam os `eo.mdx`), como previsto na spec §4.5
 
+## Scenario 5 — fixture, testes e conferente (tarefas 7 e 8)
+
+- **Executed:** 2026-12-07
+- **Mutações do E-007:** viraram casos permanentes de `content-check.test.ts`, sobre a fixture, para `en` e `eo`: arquivo ausente, campo invariante diferente (`areas`) e estrutura do `eo.json` diferente; todos acusados
+- **E-018 em `messages/eo.json`:** `asistanto` derrubou a guarda de termos de IA; revertido
+- **Conferente:** `conferir-conteudo.md` compara os três idiomas. A definição carregada nesta sessão é anterior à mudança, então cada chamada repete a instrução no pedido
+
 > A contagem de palavras dos `.mdx` já foi medida na especificação (spec §6, tabela "To measure"). Ainda vão para cá: as mutações do E-007 e do E-018, as rodadas A e B do dono (E-012, E-016), o `grep` do E-014 e o `git status` do E-017.

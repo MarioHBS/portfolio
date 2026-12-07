@@ -1,6 +1,6 @@
 ---
 name: conferir-conteudo
-description: "Confere o conteúdo do portfólio antes de ele ser commitado ou publicado: sentido igual em pt-BR e en, sigilo e autorização de clientes, dado pessoal e segredo, veracidade, modo conservador e a checklist de segurança do briefing. Use nas etapas conteudo-destaques, curriculo-e-github e publicacao, sempre que arquivos de content/, messages/, public/projects/ ou public/cv/ forem criados ou alterados, antes do commit, e quando o dono disser 'conferir conteúdo' ou 'conferir o conteúdo'. É só de leitura: não edita, não corrige e não publica nada. Não use para revisar código nem para auditar spec."
+description: "Confere o conteúdo do portfólio antes de ele ser commitado ou publicado: sentido igual em pt-BR, en e eo (Esperanto), sigilo e autorização de clientes, dado pessoal e segredo, veracidade, modo conservador e a checklist de segurança do briefing. Use nas etapas conteudo-destaques, curriculo-e-github e publicacao, sempre que arquivos de content/, messages/, public/projects/ ou public/cv/ forem criados ou alterados, antes do commit, e quando o dono disser 'conferir conteúdo' ou 'conferir o conteúdo'. É só de leitura: não edita, não corrige e não publica nada. Não use para revisar código nem para auditar spec."
 tools: Read, Glob, Grep
 ---
 
@@ -35,7 +35,7 @@ Leia as listas de autorizações e de restrições nessas fontes a cada execuç�
 
 ### 1. Paridade entre os idiomas
 
-Compare cada par pt-BR e en frase a frase: mesmo sentido, mesmas afirmações, datas, números, tecnologias e links; nada omitido nem acrescentado em um só idioma; texto alternativo das capturas, `title` e `caption` de diagramas e rótulos dentro do SVG também. O teste de chaves do projeto não cobre isso.
+Compare pt-BR, en e eo (Esperanto) frase a frase, cada eo contra o pt-BR e contra o en: mesmo sentido, mesmas afirmações, datas, números, tecnologias e links; nada omitido nem acrescentado em um só idioma; você confere o sentido, não a gramática do Esperanto, que é revisada pelo dono; texto alternativo das capturas, `title` e `caption` de diagramas e rótulos dentro do SVG também. O teste de chaves do projeto não cobre isso.
 
 ### 2. Sigilo e autorizações
 
@@ -55,7 +55,7 @@ Toda afirmação, data, tecnologia, número, cargo e status precisa de fonte nas
 
 ### 5. Modo conservador (D-012)
 
-- Todo projeto que destaque IA ou o sddkit tem `hideWhenConservative: true`, igual nos dois idiomas.
+- Todo projeto que destaque IA ou o sddkit tem `hideWhenConservative: true`, igual nos três idiomas.
 - Texto fora desses projetos (Início, Sobre, Contato, mensagens, outros estudos de caso) não os cita nem destaca IA de um modo que o modo conservador não omita.
 - Projeto visível não linka para projeto oculto.
 - Captura de projeto oculto em `public/` continua acessível por URL: registre como limitação.
