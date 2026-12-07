@@ -1,0 +1,126 @@
+{
+  "Metadata": {
+    "title": "Mário Henrique Braga Santos · Programisto Full-Stack / Backend"
+  },
+  "Common": {
+    "siteName": "Mário Santos",
+    "skipToContent": "Salti al la enhavo",
+    "nav": {
+      "label": "Ĉefa",
+      "projects": "Projektoj",
+      "about": "Pri mi",
+      "contact": "Kontakto"
+    },
+    "language": {
+      "label": "Lingvo"
+    },
+    "theme": {
+      "label": "Aspekto",
+      "system": "Laŭ la sistemo",
+      "light": "Hela",
+      "dark": "Malhela"
+    },
+    "footer": {
+      "copyright": "© {year} {name}"
+    },
+    "external": "(malfermiĝas en nova langeto)",
+    "links": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "Home": {
+    "facts": {
+      "title": "Mallonga superrigardo"
+    },
+    "highlights": {
+      "title": "Elstaraj projektoj",
+      "all": "Vidi ĉiujn projektojn"
+    }
+  },
+  "Projects": {
+    "title": "Projektoj",
+    "intro": "Kompletaj kazesploradoj kaj pli malgrandaj projektoj. Filtru laŭ fako kaj laŭ tipo.",
+    "empty": "La kazesploradoj estas preparataj.",
+    "filters": {
+      "area": "Fako",
+      "type": "Tipo",
+      "allAreas": "Ĉiuj fakoj",
+      "allTypes": "Ĉiuj tipoj"
+    },
+    "count": "{count, plural, =0 {Neniu projekto} one {# projekto} other {# projektoj}}",
+    "noResults": "Neniu projekto kongruas kun ĉi tiuj filtriloj.",
+    "clear": "Forigi la filtrilojn",
+    "featured": {
+      "title": "Kazesploradoj"
+    },
+    "others": {
+      "title": "Aliaj projektoj"
+    },
+    "table": {
+      "project": "Projekto",
+      "period": "Periodo",
+      "links": "Ligiloj",
+      "noLinks": "Sen publika ligilo"
+    },
+    "period": {
+      "single": "{start}",
+      "range": "{start}–{end}",
+      "ongoing": "{start} – nun"
+    },
+    "links": {
+      "code": "Kodo",
+      "demo": "Demonstraĵo",
+      "store": "Vendejo"
+    }
+  },
+  "Project": {
+    "back": "← Ĉiuj projektoj",
+    "meta": {
+      "period": "Periodo",
+      "type": "Tipo",
+      "areas": "Fakoj"
+    },
+    "stack": "Teknologioj",
+    "screenshots": "Ekrankopioj"
+  },
+  "Types": {
+    "produto": "Produkto",
+    "cliente": "Kliento",
+    "estudo": "Studo"
+  },
+  "NotFound": {
+    "title": "Paĝo ne trovita",
+    "body": "La adreso, kiun vi malfermis, ne ekzistas en ĉi tiu retejo.",
+    "home": "Iri al la hejmpaĝo"
+  },
+  "About": {
+    "title": "Pri mi",
+    "timeline": {
+      "title": "Kronologio"
+    },
+    "method": {
+      "title": "Kiel mi laboras"
+    },
+    "stack": {
+      "title": "Teknologioj kun pruvoj",
+      "evidence": "Projektoj, kiuj tion pruvas"
+    }
+  },
+  "Contact": {
+    "title": "Kontakto",
+    "email": {
+      "label": "Retpoŝto",
+      "hidden": "Ŝaltu JavaScript-on por vidi la adreson."
+    },
+    "links": {
+      "title": "Profiloj"
+    }
+  },
+  "Areas": {
+    "backend-dados": "Backend/datumoj",
+    "web": "Web",
+    "mobile": "Mobile",
+    "dados-ia": "Datumoj/AI"
+  }
+}

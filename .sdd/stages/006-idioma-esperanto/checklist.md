@@ -16,16 +16,25 @@
 
 ## Scenario 2 — Playwright e Intl no Chromium (tarefa 4, E-019)
 
-- **Executed:** [pendente]
+- **Executed:** 2026-12-07, Node 24.22.3
 - **Call / action:** `locale: "eo"` do Playwright e `Intl.PluralRules("eo")` no Chromium do projeto
 - **Expected:** `navigator.languages` com `eo`; plural correto em `/eo/projetos/`
-- **Obtained:** [pendente]
-- **Verdict:** [pendente]
+- **Obtained:** `navigator.languages = ["eo"]`; `supportedLocalesOf` e locale resolvido = `eo`; 1 = `one`; 0, 2, 5 e 21 = `other`. O plural na página `/eo/projetos/` fica para o e2e (tarefa 13)
+- **Verdict:** passou; não é preciso `addInitScript` para fixar `navigator.languages`
 
 ## Scenario 3 — revisão do dono (E-012, E-016)
 
 - **Glossário (spec §4.3):** aprovado pelo dono sem mudanças em 2026-12-07 ("Ok")
-- **Rodada A:** [pendente]
+- **Rodada A:** aprovada pelo dono em 2026-12-07 ("ok"), sem mudanças. Arquivos: `messages/eo.json` e `content/site/eo.json`. Escolhas mantidas: juniora, distance, mielkaptilo (honeypot), Vendejo, Mobile e Web em inglês
+- **K Entre Nós (E-012):** na mesma resposta, o dono confirmou que a entrada em `eo` diz o mesmo que o texto mostrado à empresa
+- **Commits:** na mesma resposta, o dono autorizou commits locais até o fim da etapa, sem push
 - **Rodada B:** [pendente]
+
+## Scenario 4 — testes novos e o mapa do que quebrou (tarefas 3 e 4)
+
+- **Executed:** 2026-12-07
+- **Mutações:** em `messages/eo.json`, cópia do en derrubou só `eo-untranslated`; `Cxefa` derrubou só "sem sistema x"; `Ĉ` decomposto derrubou só "em Unicode NFC". Revertidas: 8 de 8 verdes
+- **Exceção além de termo técnico e placeholder:** "Tipo" é a mesma palavra em português e em Esperanto (duas chaves)
+- **Depois de `eo` entrar em `routing.locales`:** `npm run typecheck` verde; `npm test` com 93 falhas e 225 aprovados, só em `content-check.test.ts` (88, a fixture não tem `eo`) e `content-real.test.ts` (5, faltam os `eo.mdx`), como previsto na spec §4.5
 
 > A contagem de palavras dos `.mdx` já foi medida na especificação (spec §6, tabela "To measure"). Ainda vão para cá: as mutações do E-007 e do E-018, as rodadas A e B do dono (E-012, E-016), o `grep` do E-014 e o `git status` do E-017.

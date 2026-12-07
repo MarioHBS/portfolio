@@ -1,0 +1,147 @@
+{
+  "home": {
+    "name": "Mário Henrique Braga Santos",
+    "title": "Programisto Full-Stack / Backend",
+    "positioning": "Juniora programisto Full-Stack / Backend kun TypeScript kaj PostgreSQL, kaj poŝtelefona programado (Flutter/Android) kiel dua akso.",
+    "availability": "Distance, São Luís (MA), malferma al junioraj postenoj.",
+    "facts": [
+      {
+        "label": "Fokuso",
+        "value": "Full-Stack kaj Backend"
+      },
+      {
+        "label": "Teknologioj",
+        "value": "TypeScript kaj PostgreSQL"
+      },
+      {
+        "label": "Mobile",
+        "value": "Flutter kaj Android"
+      },
+      {
+        "label": "Metodo",
+        "value": "SDD, ADR-oj kaj testoj"
+      },
+      {
+        "label": "Loko",
+        "value": "São Luís (MA), distance"
+      },
+      {
+        "label": "Posteno",
+        "value": "Juniora programisto"
+      }
+    ]
+  },
+  "about": {
+    "summary": "Juniora programisto Full-Stack / Backend, diplomiĝinta pri komputiko ĉe UFMA en 2018.",
+    "timeline": [
+      {
+        "period": "2011 – 2014",
+        "title": "Studenta esplorstipendiulo (PIBIC), UFMA",
+        "description": "Esplorado pri detektado de atakoj kontraŭ Android per mielkaptiloj (honeypot): mi programis en Java programkadron kaj mielkaptilon, kiu imitas Telnet, HTTP kaj SMS kaj registras la atakojn en protokola servilo. La magistra disertacio pri ĉi tiu mielkaptilo (UFMA, 2012) prezentas ĝin kiel la unuan virtualan aplikaĵnivelan mielkaptilon por Android."
+      },
+      {
+        "period": "nov. 2016 – jun. 2018",
+        "title": "Android-programisto, Big Labs",
+        "description": "Mi programis Android-aplikaĵojn, de la desegnado de la ekranoj ĝis la integrado kun API-oj."
+      },
+      {
+        "period": "jun. 2018 – okt. 2018",
+        "title": "Android-programisto gvidanta la programadon, Smart Mobile Pro",
+        "description": "Mi elektis la arkitekturon kaj la teknologiojn, organizis la laboron de la teamo per Scrum kaj disdonis la taskojn."
+      },
+      {
+        "period": "2022 – nun",
+        "title": "Propraj projektoj kaj sendependaj laboroj",
+        "description": "Propraj kaj menditaj aplikaĵoj kaj sistemoj, per Flutter, Python, React, TypeScript, Firebase kaj Supabase."
+      },
+      {
+        "period": "jan. 2026 – nun",
+        "title": "CTO de K Entre Nós, Smart Mobile Pro",
+        "description": "Respondeca pri la teknologio de la produkto, kiel la sola programisto."
+      }
+    ],
+    "method": {
+      "text": "Mi laboras kun specifoj (SDD), decidregistroj (ADR) kaj testoj.",
+      "aiStatement": "Mi uzas AI-asistantojn en la programado: la specifo kaj la decidregistroj estas miaj, la AI realigas en malgrandaj etapoj, kaj ankaŭ la revizio kaj la testoj estas miaj."
+    },
+    "stack": [
+      {
+        "area": "backend-dados",
+        "items": [
+          {
+            "name": "TypeScript",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "PostgreSQL",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Row Level Security",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          },
+          {
+            "name": "Firestore",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "web",
+        "items": [
+          {
+            "name": "Next.js",
+            "evidence": [
+              "antologias-bilo",
+              "hub-gestao-projetos"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "mobile",
+        "items": [
+          {
+            "name": "Flutter",
+            "evidence": [
+              "app-60-conexao-babacu",
+              "fiado"
+            ]
+          },
+          {
+            "name": "Kotlin",
+            "evidence": [
+              "fiado"
+            ]
+          },
+          {
+            "name": "Jetpack Compose",
+            "evidence": [
+              "fiado"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "availability": "Distance (en Brazilo aŭ eksterlande) kaj surloke en São Luís (MA); malferma al postenoj por juniora programisto.",
+    "github": "https://github.com/MarioHBS",
+    "linkedin": "https://www.linkedin.com/in/m%C3%A1rio-henrique-braga-79993927/",
+    "email": {
+      "user": "developer.mario.santos",
+      "domain": "gmail.com"
+    }
+  }
+}

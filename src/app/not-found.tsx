@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ThemeScript from "@/components/ThemeScript/ThemeScript";
 import en from "../../messages/en.json";
+import eo from "../../messages/eo.json";
 import pt from "../../messages/pt-BR.json";
 import styles from "./not-found.module.css";
 import "@/styles/global.css";
@@ -8,9 +9,10 @@ import "@/styles/global.css";
 const BLOCKS = [
   { locale: "pt", messages: pt.NotFound },
   { locale: "en", messages: en.NotFound },
+  { locale: "eo", messages: eo.NotFound },
 ] as const;
 
-// O 404 estático não tem o provider do next-intl: mostra os dois idiomas, lidos direto dos catálogos.
+// O 404 estático não tem o provider do next-intl: mostra os idiomas do site, lidos direto dos catálogos.
 export default function NotFound() {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
