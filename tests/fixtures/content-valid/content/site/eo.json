@@ -1,0 +1,62 @@
+{
+  "home": {
+    "name": "Mário Henrique Braga Santos",
+    "title": "Programisto Full-Stack / Backend",
+    "positioning": "Juniora programisto Full-Stack / Backend kun TypeScript kaj PostgreSQL, kaj poŝtelefona programado (Flutter/Android) kiel dua akso.",
+    "availability": "Distance, São Luís (MA), malferma al junioraj postenoj.",
+    "facts": [
+      {
+        "label": "Fokuso",
+        "value": "Backend kaj datumoj"
+      }
+    ]
+  },
+  "about": {
+    "summary": "Juniora programisto Full-Stack / Backend, diplomiĝinta pri komputiko ĉe UFMA en 2018.",
+    "timeline": [
+      {
+        "period": "2024",
+        "title": "Ekzempla mejloŝtono",
+        "description": "Ekzempla priskribo."
+      }
+    ],
+    "method": {
+      "text": "Mi laboras kun specifoj (SDD), decidregistroj (ADR) kaj testoj.",
+      "aiStatement": "Ekzempla frazo pri la uzo de AI."
+    },
+    "stack": [
+      {
+        "area": "web",
+        "items": [
+          {
+            "name": "TypeScript",
+            "evidence": [
+              "exemplo-destaque"
+            ]
+          }
+        ]
+      },
+      {
+        "area": "dados-ia",
+        "items": [
+          {
+            "name": "Python",
+            "evidence": [
+              "exemplo-ia",
+              "exemplo-secundario"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "availability": "Distance (en Brazilo aŭ eksterlande) kaj surloke en São Luís (MA); malferma al postenoj por juniora programisto.",
+    "github": "https://github.com/MarioHBS",
+    "linkedin": "https://example.com/linkedin",
+    "email": {
+      "user": "nome",
+      "domain": "example.com"
+    }
+  }
+}

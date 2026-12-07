@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useSyncExternalStore } from "react";
+import { useLayoutEffect, useSyncExternalStore } from "react";
 import styles from "./ThemeToggle.module.css";
 
 type Mode = "system" | "light" | "dark";
@@ -45,6 +45,13 @@ export default function ThemeToggle() {
   const t = useTranslations("Common.theme");
   const mode = useSyncExternalStore<Mode | null>(subscribe, readMode, () => null);
   const label = mode ? `${t("label")} · ${t(mode)}` : t("label");
+
+  // A troca de idioma recria o <html> sem o data-theme e o theme-init.js não roda de novo:
+  // reaplica a escolha salva antes da pintura.
+  useLayoutEffect(() => {
+    const stored = readMode();
+    if (stored !== "system") document.documentElement.dataset.theme = stored;
+  }, []);
 
   function cycle() {
     const current = mode ?? "system";

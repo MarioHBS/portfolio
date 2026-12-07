@@ -12,7 +12,7 @@ function field(raw: string, key: string): string {
   return (match?.[1] ?? "").trim();
 }
 
-export function realProjects(locale: "pt-BR" | "en"): RealProject[] {
+export function realProjects(locale: "pt-BR" | "en" | "eo"): RealProject[] {
   return ORDER.filter((slug) => existsSync(join("content", "projects", slug))).map((slug) => {
     const raw = readFileSync(join("content", "projects", slug, `${locale}.mdx`), "utf8");
     return {

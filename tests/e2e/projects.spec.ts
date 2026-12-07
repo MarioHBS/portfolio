@@ -1,10 +1,22 @@
+import { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { realProjects } from "./helpers/real-content";
 
 // Conteúdo real em modo normal (porta 3200): os destaques de content/projects/ (etapa 005, spec §4.9).
+// Os rótulos em Esperanto vêm do catálogo, porque o dono pode mudar o glossário.
+const eo = JSON.parse(readFileSync("messages/eo.json", "utf8"));
 const LOCALES = [
   { path: "pt", content: "pt-BR", title: "Projetos", area: "Área", all: "Todas as áreas", mobile: "Mobile", cards: "Estudos de caso" },
   { path: "en", content: "en", title: "Projects", area: "Area", all: "All areas", mobile: "Mobile", cards: "Case studies" },
+  {
+    path: "eo",
+    content: "eo",
+    title: eo.Projects.title as string,
+    area: eo.Projects.filters.area as string,
+    all: eo.Projects.filters.allAreas as string,
+    mobile: eo.Areas.mobile as string,
+    cards: eo.Projects.featured.title as string,
+  },
 ] as const;
 
 const horizontalOverflow = (page: Page) =>
@@ -78,7 +90,7 @@ test.describe("360 px de largura", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
   const paths = ["", "projetos/", "sobre/", ...realProjects("pt-BR").map((project) => `projetos/${project.slug}/`)];
-  for (const lang of ["pt", "en"]) {
+  for (const lang of ["pt", "en", "eo"]) {
     for (const path of paths) {
       test(`/${lang}/${path} não rola na horizontal`, async ({ page }) => {
         await page.goto(`/${lang}/${path}`);
@@ -87,8 +99,14 @@ test.describe("360 px de largura", () => {
     }
   }
 
-  test("o diagrama do Hub cabe e fica legível", async ({ page }) => {
-    await page.goto("/pt/projetos/hub-gestao-projetos/");
+  test("a contagem de projetos em Esperanto usa o plural certo", async ({ page }) => {
+    const plural = /other \{# ([^}]*)\}/.exec(eo.Projects.count)?.[1];
+    await page.goto("/eo/projetos/");
+    await expect(page.locator('p[role="status"]')).toHaveText(`${realProjects("eo").length} ${plural}`);
+  });
+
+  for (const lang of ["pt", "eo"]) test(`o diagrama do Hub cabe e fica legível (${lang})`, async ({ page }) => {
+    await page.goto(`/${lang}/projetos/hub-gestao-projetos/`);
     const figure = page.locator("figure").first();
     await figure.scrollIntoViewIfNeeded();
     const svg = figure.locator("svg");
@@ -96,5 +114,15 @@ test.describe("360 px de largura", () => {
     expect(box!.width).toBeLessThanOrEqual(360);
     // Escala do desenho (viewBox de 320): abaixo de 0,85 o texto de 14 unidades passa a menos de 12 px.
     expect(box!.width / 320).toBeGreaterThanOrEqual(0.85);
+    // Nenhum rótulo passa da largura do desenho.
+    const clipped = await svg.evaluate((root: SVGSVGElement) =>
+      [...root.querySelectorAll("text")]
+        .filter((text) => {
+          const { x, width } = text.getBBox();
+          return x < 0 || x + width > root.viewBox.baseVal.width;
+        })
+        .map((text) => text.textContent),
+    );
+    expect(clipped).toEqual([]);
   });
 });

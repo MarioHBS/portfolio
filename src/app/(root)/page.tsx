@@ -19,7 +19,7 @@ export default function RootRedirectPage() {
     window.location.replace(`/${locale}/`);
   }, []);
 
-  // Também serve sem JavaScript: o HTML estático já traz os dois links.
+  // Também serve sem JavaScript: o HTML estático já traz os links de todos os idiomas.
   return (
     <main className={styles.page}>
       <p>
@@ -29,6 +29,10 @@ export default function RootRedirectPage() {
         ·{" "}
         <Link href="/en/" prefetch={false}>
           {LANGUAGE_NAMES.en}
+        </Link>{" "}
+        ·{" "}
+        <Link href="/eo/" prefetch={false}>
+          {LANGUAGE_NAMES.eo}
         </Link>
       </p>
     </main>

@@ -44,6 +44,7 @@ test.describe("navegação", () => {
     });
   }
 
+  // Troca de pt para en, de propósito; a troca para eo está em i18n.spec.ts.
   for (const [from, to] of [
     ["/pt/sobre/", "/en/sobre/"],
     ["/pt/contato/", "/en/contato/"],
@@ -143,7 +144,7 @@ test.describe("rodapé", () => {
 test.describe("360 px de largura", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  for (const path of ["/pt/sobre/", "/en/sobre/", "/pt/contato/", "/en/contato/"]) {
+  for (const path of ["pt", "en", "eo"].flatMap((lang) => [`/${lang}/sobre/`, `/${lang}/contato/`])) {
     test(`${path} não rola na horizontal`, async ({ page }) => {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

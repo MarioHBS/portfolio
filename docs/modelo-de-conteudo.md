@@ -8,16 +8,18 @@ O conteúdo do site vive em arquivos, não em código. Adicionar um projeto é c
 content/
   projects/<slug>/pt-BR.mdx     # estudo de caso em português
   projects/<slug>/en.mdx        # o mesmo projeto em inglês
+  projects/<slug>/eo.mdx        # o mesmo projeto em Esperanto
   site/pt-BR.json               # textos de Início, Sobre e Contato
   site/en.json
+  site/eo.json
 public/projects/<slug>/         # capturas do projeto
 ```
 
-O **slug** é o nome da pasta: minúsculas, números e hífen (`meu-projeto`). Cada pasta de projeto tem **exatamente** os dois arquivos `pt-BR.mdx` e `en.mdx`.
+O **slug** é o nome da pasta: minúsculas, números e hífen (`meu-projeto`). Cada pasta de projeto tem **exatamente** os três arquivos `pt-BR.mdx`, `en.mdx` e `eo.mdx`.
 
 ## Como adicionar um projeto
 
-1. Crie `content/projects/<slug>/` com `pt-BR.mdx` e `en.mdx`. O mais fácil é copiar os dois arquivos de `tests/fixtures/content-valid/content/projects/exemplo-destaque/` e trocar o texto.
+1. Crie `content/projects/<slug>/` com `pt-BR.mdx`, `en.mdx` e `eo.mdx`. O mais fácil é copiar os três arquivos de `tests/fixtures/content-valid/content/projects/exemplo-destaque/` e trocar o texto.
 2. Copie as capturas para `public/projects/<slug>/` e liste cada uma em `screenshots`.
 3. Rode `npm test`. Se algo estiver fora do modelo, o teste `conteúdo real` aponta o arquivo e o campo.
 4. Antes de qualquer commit, confira a seção de segurança abaixo.
@@ -40,27 +42,27 @@ Cada arquivo começa com um bloco YAML entre duas linhas `---`, seguido do corpo
 | `screenshots` | lista de `src`, `width`, `height` e `alt` | só `alt` |
 | `hideWhenConservative` | opcional; `true` omite o projeto do site no modo conservador (use no sddkit e no que destaca IA); veja "Modo conservador" | não |
 
-Os campos "não traduzidos" precisam ser **iguais** nos dois arquivos; o teste acusa a diferença. Um `featured: true` exige ao menos uma captura. O `src` de cada captura é `/projects/<slug>/<arquivo>` (png, jpg, webp, avif ou svg) e o arquivo precisa existir em `public/`.
+Os campos "não traduzidos" precisam ser **iguais** nos três arquivos; o teste acusa a diferença. Um `featured: true` exige ao menos uma captura. O `src` de cada captura é `/projects/<slug>/<arquivo>` (png, jpg, webp, avif ou svg) e o arquivo precisa existir em `public/`.
 
 ## Corpo do estudo de caso
 
 Em `featured: true`, o corpo tem **exatamente 7 títulos `##`**, nesta ordem, sem título `#` e sem `import` nem `export`. Antes do primeiro `##` pode haver uma introdução. Em `featured: false`, o corpo fica vazio. Os títulos recomendados:
 
-| # | pt-BR | en |
-| --- | --- | --- |
-| 1 | Contexto e problema | Context and problem |
-| 2 | Meu papel | My role |
-| 3 | Decisões técnicas e o porquê | Technical decisions and why |
-| 4 | Como foi testado | How it was tested |
-| 5 | Resultado e status | Result and status |
-| 6 | Stack, links e capturas | Stack, links and screenshots |
-| 7 | O que faria diferente hoje | What I would do differently today |
+| # | pt-BR | en | eo |
+| --- | --- | --- | --- |
+| 1 | Contexto e problema | Context and problem | Kunteksto kaj problemo |
+| 2 | Meu papel | My role | Mia rolo |
+| 3 | Decisões técnicas e o porquê | Technical decisions and why | Teknikaj decidoj kaj iliaj kialoj |
+| 4 | Como foi testado | How it was tested | Kiel ĝi estis testita |
+| 5 | Resultado e status | Result and status | Rezulto kaj stato |
+| 6 | Stack, links e capturas | Stack, links and screenshots | Teknologioj, ligiloj kaj ekrankopioj |
+| 7 | O que faria diferente hoje | What I would do differently today | Kion mi farus alie hodiaŭ |
 
 O texto dos títulos é livre; a validação conta os títulos, não compara o texto.
 
 ## Como o estudo de caso aparece
 
-Um projeto com `featured: true` ganha a página `/pt/projetos/<slug>/` (e `/en/projetos/<slug>/`) e um cartão na lista. A página mostra, nesta ordem:
+Um projeto com `featured: true` ganha a página `/pt/projetos/<slug>/` (e `/en/projetos/<slug>/` e `/eo/projetos/<slug>/`) e um cartão na lista. A página mostra, nesta ordem:
 
 1. o cabeçalho: título, resumo, período, tipo, áreas e os botões dos links (`code`, `demo`, `store`);
 2. a introdução (o texto antes do primeiro `##`, se houver) e as 7 seções do corpo;
@@ -119,17 +121,42 @@ Blocos de código largos rolam sozinhos e recebem foco pelo teclado.
 
 ## Textos da interface
 
-Os textos que não são do conteúdo ficam em `messages/pt-BR.json` e `messages/en.json`, com as mesmas chaves: os rótulos dos tipos em `Types.*` (`produto`, `cliente`, `estudo`), os das áreas em `Areas.*`, os da lista (filtros, contador, tabela, período e links) em `Projects.*` e os da página do estudo de caso em `Project.*`.
+Os textos que não são do conteúdo ficam em `messages/pt-BR.json`, `messages/en.json` e `messages/eo.json`, com as mesmas chaves: os rótulos dos tipos em `Types.*` (`produto`, `cliente`, `estudo`), os das áreas em `Areas.*`, os da lista (filtros, contador, tabela, período e links) em `Projects.*` e os da página do estudo de caso em `Project.*`.
 
 ## O que o `npm test` acusa
 
-Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o campo "areas" difere de pt-BR.mdx`. Os casos mais comuns: falta um dos dois idiomas, campo fora do modelo, número de seções diferente de 7, construção não permitida no corpo, link para um projeto sem página, captura inexistente, e estrutura diferente entre `pt-BR.json` e `en.json`.
+Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o campo "areas" difere de pt-BR.mdx`. Os casos mais comuns: falta um dos três idiomas, campo fora do modelo, número de seções diferente de 7, construção não permitida no corpo, link para um projeto sem página, captura inexistente, e estrutura diferente entre `pt-BR.json` e os outros dois.
 
 ## Arquivos de `content/site`
 
 `home` (nome, título, posicionamento, disponibilidade e a ficha resumida em pares `label`/`value`), `about` (resumo, linha do tempo, método e stack por área, com `evidence` apontando para slugs de projetos que existem) e `contact` (disponibilidade, `github`, `linkedin` opcional e `email` opcional).
 
-O e-mail fica **dividido** em `user` (letras, números e `._%+-`) e `domain` (ASCII, com TLD), para que o endereço completo não apareça num arquivo de conteúdo; a página de Contato o codifica no build (`encodeEmail`) e só o navegador monta o `mailto:`. Isso protege contra coleta ingênua, não contra quem decodifica. Em exemplos de documentação use `usuario@dominio`, sem TLD. As duas línguas precisam ter a mesma estrutura: as mesmas chaves e o mesmo número de itens em cada lista.
+O e-mail fica **dividido** em `user` (letras, números e `._%+-`) e `domain` (ASCII, com TLD), para que o endereço completo não apareça num arquivo de conteúdo; a página de Contato o codifica no build (`encodeEmail`) e só o navegador monta o `mailto:`. Isso protege contra coleta ingênua, não contra quem decodifica. Em exemplos de documentação use `usuario@dominio`, sem TLD. Os três idiomas precisam ter a mesma estrutura: as mesmas chaves e o mesmo número de itens em cada lista.
+
+## Esperanto
+
+- Use as letras reais ĉ ĝ ĥ ĵ ŝ ŭ, em Unicode NFC. O sistema x (`cx`, `gx`…) e o sistema h não são aceitos.
+- O `npm test` acusa valor copiado do pt-BR ou do en (em `messages/eo.json` e `content/site/eo.json`), sistema x e letra decomposta. Ele **não** confere gramática.
+- Texto novo ou alterado em Esperanto passa pela revisão do dono antes de ser publicado.
+- Nomes próprios, tecnologias e siglas não se traduzem. Glossário aprovado pelo dono em 2026-12-07:
+
+| Português | Esperanto |
+| --- | --- |
+| Início, Projetos | Hejmo, Projektoj |
+| Sobre, Contato | Pri mi, Kontakto |
+| estudo de caso | kazesplorado |
+| currículo | vivresumo |
+| idioma | lingvo |
+| tema (claro, escuro, sistema) | aspekto (hela, malhela, laŭ la sistemo) |
+| pular para o conteúdo | salti al la enhavo |
+| linha do tempo | kronologio |
+| stack, tecnologias | teknologioj |
+| desenvolvedor | programisto |
+| código-fonte | fontkodo |
+| demonstração | demonstraĵo |
+| produto, cliente, estudo | produkto, kliento, studo |
+| inteligência artificial, IA | artefarita inteligento, AI |
+| assistente (de IA) | asistanto |
 
 ## Segurança
 

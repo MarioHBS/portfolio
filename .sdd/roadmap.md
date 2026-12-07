@@ -6,7 +6,7 @@
 
 # Roadmap — Portfólio
 
-**Goal:** Site público estático e bilíngue (pt-BR e en) que prova com projetos reais o que o currículo de Mário Henrique Braga Santos afirma, para quem avalia candidatos a desenvolvedor júnior (recrutadores, líderes técnicos e clientes de freela).
+**Goal:** Site público estático em três idiomas (pt-BR, en e Esperanto) que prova com projetos reais o que o currículo de Mário Henrique Braga Santos afirma, para quem avalia candidatos a desenvolvedor júnior (recrutadores, líderes técnicos e clientes de freela).
 **Delivery mode:** (x) MVP first  ( ) straight to final product
 
 > Source of truth: `constitution.md` section 5. A stage is done only if
@@ -23,7 +23,8 @@
 | 003   | paginas-base       | done    | —          | Início (faixa azul, Ficha, destaques), Sobre, Contato com e-mail ofuscado, navegação, rodapé e o modo conservador (`SITE_CONSERVATIVE_MODE`, D-012); builds de variante para provar os dois modos |
 | 004   | projetos           | done    | —          | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
 | 005   | conteudo-destaques | done    | —          | 5 estudos de caso (Biló, App 60+, Fiado, Hub, sddkit), linha do tempo e stack por evidência |
-| 006   | idioma-esperanto   | pending | —          | Esperanto como 3º idioma (`/eo/`), antes de curriculo-e-github. Q-010. See backlog.md#idioma-esperanto |
+| 006   | idioma-esperanto   | done    | —          | Esperanto como 3º idioma (`/eo/`): interface, páginas e os 5 estudos de caso, revisados pelo dono. Q-010 |
+| 007   | curriculo-e-github | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
 
 ---
 
@@ -34,7 +35,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| curriculo-e-github  | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
 | seo-a11y-desempenho | pending | —          | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | publicacao          | pending | —          | Checklist de segurança, domínio, produção. Q-002. See backlog.md#publicacao |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
@@ -45,9 +45,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 5    | 0           | 5       | 10    |
+| 6    | 0           | 4       | 10    |
 
-**Last updated:** 2026-12-04 (regenerated from section 5).
+**Last updated:** 2026-12-07 (regenerated from section 5).
 
 ## Legend
 

@@ -1,0 +1,103 @@
+---
+title: Centro de Projektadministrado
+summary: 'Privata retejo por administri projektojn faritajn por aliuloj, kun centro de la administranto, spaco por ĉiu projekto, ensaluto per Google nur por rajtigitaj retadresoj kaj apartigo de la klientoj en la datumbazo (RLS).'
+areas: [web, backend-dados]
+type: produto
+featured: true
+order: 4
+period:
+  start: 2026
+stack: [Next.js, TypeScript, PostgreSQL, Row Level Security, Drizzle, Auth.js, Vitest, Playwright]
+links: {}
+screenshots:
+  - src: /projects/hub-gestao-projetos/central.png
+    width: 1200
+    height: 760
+    alt: 'Centro de la administranto, en la portugallingva interfaco: listo de tri ekzemplaj projektoj, unu el ili arkivita, kaj la formularo por nova projekto, kun nomo kaj adreso.'
+  - src: /projects/hub-gestao-projetos/projeto-admin.png
+    width: 1200
+    height: 760
+    alt: 'Administra paĝo de ekzempla projekto, kun la stato aktiva, la butono por arkivi, du fikciaj permesitaj retadresoj kaj la kampo por aldoni retadreson.'
+  - src: /projects/hub-gestao-projetos/projeto-cliente.png
+    width: 1200
+    height: 760
+    alt: 'Vido de rajtigita kliento: la titolo de la projekto kaj la avizo, ke ĝi estas konstruata, sur preskaŭ malplena paĝo.'
+  - src: /projects/hub-gestao-projetos/acesso-negado.png
+    width: 1200
+    height: 760
+    alt: 'Ekrano de nerajtigita aliro, kun la mesaĝo, ke ne eblis ensaluti per ĉi tiu konto, kaj butono por reprovi.'
+  - src: /projects/hub-gestao-projetos/login.png
+    width: 1200
+    height: 760
+    alt: 'Ensaluta ekrano, kun la teksto, ke oni eniru per la rajtigita Google-konto, kaj butono por ensaluti per Google.'
+---
+
+Privata retejo por administri projektojn, kiujn mi programas por aliuloj: centro nur por la administranto kaj spaco por ĉiu projekto, en la brazila portugala kaj en la angla.
+
+## Kunteksto kaj problemo
+
+Esenca postulo de la Centro estas, ke kliento neniam vidu la datumojn de alia, ĉar ĝi konservas personajn datumojn de klientoj. La Centro havas privatan spacon de la administranto kaj, por ĉiu projekto, propran spacon ĉe `/p/<slug>`, kun ensaluto per Google nur por la retadresoj, kiujn la administranto rajtigis. Neniu povas mem krei konton.
+
+La fokuso de ĉi tiu kazesplorado estas la apartigo inter klientoj.
+
+## Mia rolo
+
+Mi estas la sola programisto de la Centro.
+
+## Teknikaj decidoj kaj iliaj kialoj
+
+La apartigo ne dependas nur de la kodo de la aplikaĵo. La datumbazo aplikas RLS (sekurecon sur la nivelo de vico), kun apartaj roloj por la datumoj kaj por la aŭtentigo, **krom** la kontroloj en la kodo: se unu el ili malsukcesas, la alia ankoraŭ protektas (tavola defendo). La identeco de ĉiu peto atingas la datumbazon, kaj fremda, arkivita aŭ neekzistanta projekto redonas la saman 404, sen montri, ke ĝi ekzistas.
+
+La diagramo montras la vojon: la servilo kontrolas la seancon, la transakcio diras al la datumbazo, kiu estas la uzanto, la RLS-politiko filtras la vicojn, kaj nur propra projekto respondas.
+
+<Diagram title="Fluo de la apartigo per RLS: la peto de la kliento atingas la servilon, kiu kontrolas la seancon; la transakcio diras al la datumbazo, kiu estas la uzanto; la politiko de sekureco sur la nivelo de vico filtras la vicojn; propra projekto respondas kaj fremda projekto redonas 404." caption="La vojo de peto de kliento ĝis la datumo.">
+  <svg viewBox="0 0 320 344" width="320" height="344" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <defs>
+      <marker id="seta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto">
+        <path d="M0 0 L8 4 L0 8 z" fill="currentColor" stroke="none" />
+      </marker>
+    </defs>
+    <rect x="4" y="4" width="312" height="48" rx="6" />
+    <text x="160" y="33" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Peto de la kliento</text>
+    <line x1="160" y1="52" x2="160" y2="76" markerEnd="url(#seta)" />
+    <rect x="4" y="76" width="312" height="48" rx="6" />
+    <text x="160" y="105" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">La servilo kontrolas la seancon</text>
+    <line x1="160" y1="124" x2="160" y2="148" markerEnd="url(#seta)" />
+    <rect x="4" y="148" width="312" height="48" rx="6" />
+    <text x="160" y="168" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">La transakcio diras al la datumbazo,</text>
+    <text x="160" y="186" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">kiu estas la uzanto</text>
+    <line x1="160" y1="196" x2="160" y2="220" markerEnd="url(#seta)" />
+    <rect x="4" y="220" width="312" height="48" rx="6" />
+    <text x="160" y="249" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">La RLS-politiko filtras la vicojn</text>
+    <line x1="120" y1="268" x2="84" y2="292" markerEnd="url(#seta)" />
+    <line x1="200" y1="268" x2="236" y2="292" markerEnd="url(#seta)" />
+    <rect x="4" y="292" width="152" height="48" rx="6" />
+    <text x="80" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Propra projekto:</text>
+    <text x="80" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">respondas</text>
+    <rect x="164" y="292" width="152" height="48" rx="6" strokeDasharray="5 4" />
+    <text x="240" y="312" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">Fremda projekto:</text>
+    <text x="240" y="330" fontSize="14" textAnchor="middle" fill="currentColor" stroke="none">404</text>
+  </svg>
+</Diagram>
+
+Aliaj elektoj, ĉiu kun sia kialo:
+
+- **Auth.js kun Google kaj seanco en la datumbazo, sen pasvorto.** Ĝi estas la norma biblioteko de Next.js kaj evitas la ensaluton per retadreso kaj pasvorto: mi konservas nenies pasvorton.
+- **Drizzle, kun eksplicita SQL por la politikoj** kaj la identeco de la uzanto fiksita ene de ĉiu transakcio, kio funkcias kun la konektaro de la senservila datumbazo.
+- **Testoj de apartigo en forĵetebla loka Postgres, sen Docker**, pro manko de spaco sur la disko.
+
+## Kiel ĝi estis testita
+
+La metodo kombinas testojn de unuoj kun vera forĵetebla datumbazo, testojn de apartigo inter projektoj, kiuj estas devigaj por fermi ĉiun etapon, kiu tuŝas datumojn, kaj testojn de la tuta fluo en la retumilo.
+
+## Rezulto kaj stato
+
+En programado. Jam funkcias la ensaluto per Google limigita al rajtigitaj retadresoj, la centro de la administranto, la administrado de aliro por ĉiu projekto, la spaco de la kliento kaj la ŝanĝo inter la brazila portugala kaj la angla. Ankoraŭ ne ekzistas demandaroj, progreso, pagoj, dosieroj de klientoj, aspektoj por ĉiu projekto, nek publika ligilo. La dupaŝa kontrolo de la administranto estas la sekva planita paŝo.
+
+## Teknologioj, ligiloj kaj ekrankopioj
+
+La ekrankopioj montras la ensalutan ekranon, la rifuzitan aliron, la centron de la administranto, la administradon de projekto kaj la vidon de la kliento, kun fikciaj datumoj.
+
+## Kion mi farus alie hodiaŭ
+
+Nuntempe nenion: la projekto ankoraŭ estas programata.

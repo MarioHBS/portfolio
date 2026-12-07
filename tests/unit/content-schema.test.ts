@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 import { formatZodIssues, splitFrontmatter } from "@/content/frontmatter";
 import { AREAS, PROJECT_TYPES, projectFrontmatterSchema, siteSchema } from "@/content/schema";
 import * as taxonomy from "@/content/taxonomy";
+import { MESSAGES_FILE, routing } from "@/i18n/routing";
 import { FIXTURE_CONTENT } from "./helpers/content-tree";
+
+const FILE_NAMES = routing.locales.map((locale) => MESSAGES_FILE[locale]);
 
 function fixtureFrontmatter(slug: string, file: string): Record<string, any> {
   const raw = readFileSync(path.join(FIXTURE_CONTENT, "projects", slug, file), "utf8");
@@ -24,9 +27,9 @@ function errorFields(schema: typeof projectFrontmatterSchema | typeof siteSchema
 }
 
 describe("projectFrontmatterSchema", () => {
-  it("aceita o front matter dos dois projetos da fixture, nos dois idiomas", () => {
+  it("aceita o front matter dos projetos da fixture, em todos os idiomas", () => {
     for (const slug of ["exemplo-destaque", "exemplo-ia", "exemplo-secundario"]) {
-      for (const file of ["pt-BR.mdx", "en.mdx"]) {
+      for (const file of FILE_NAMES.map((name) => `${name}.mdx`)) {
         expect(errorFields(projectFrontmatterSchema, fixtureFrontmatter(slug, file)), `${slug}/${file}`).toEqual([]);
       }
     }
@@ -83,8 +86,8 @@ describe("taxonomia", () => {
 });
 
 describe("siteSchema", () => {
-  it("aceita os dois JSON da fixture e os dois JSON reais", () => {
-    for (const file of ["pt-BR.json", "en.json"]) {
+  it("aceita os JSON da fixture e os reais, em todos os idiomas", () => {
+    for (const file of FILE_NAMES.map((name) => `${name}.json`)) {
       expect(errorFields(siteSchema, fixtureSite(file)), file).toEqual([]);
       const real = JSON.parse(readFileSync(path.join("content", "site", file), "utf8"));
       expect(errorFields(siteSchema, real), `real ${file}`).toEqual([]);

@@ -1,6 +1,6 @@
 # Portfólio
 
-Site público, estático e bilíngue (pt-BR e en) de Mário Henrique Braga Santos, desenvolvedor Full-Stack / Backend. Next.js (App Router, exportação estática), TypeScript estrito e `next-intl`.
+Site público, estático e em três idiomas (pt-BR, en e Esperanto) de Mário Henrique Braga Santos, desenvolvedor Full-Stack / Backend. Next.js (App Router, exportação estática), TypeScript estrito e `next-intl`.
 
 O projeto segue Spec-Driven Development: a especificação e as decisões ficam em `.sdd/`.
 

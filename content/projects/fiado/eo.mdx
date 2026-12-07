@@ -1,0 +1,71 @@
+---
+title: Fiado
+summary: Aplikaĵo, per kiu etaj butikoj kaj servoprovizantoj kontrolas la vendojn je kredito, kun klientoj, aĉetoj, pagoj, saldo kaj historio, anstataŭ la kajero.
+areas: [mobile]
+type: produto
+featured: true
+order: 3
+period:
+  start: 2022
+stack: [Flutter, Dart, Riverpod, Firebase, Firestore, Kotlin, Jetpack Compose]
+links: {}
+screenshots:
+  - src: /projects/fiado/01-lista-clientes.webp
+    width: 720
+    height: 1605
+    alt: 'Ekrano "Devedores" (ŝuldantoj) de la aplikaĵo, kun serĉo kaj fikciaj nomoj grupigitaj laŭ litero, ĉiu kun saldo kaj stato. Ana, Bento kaj Dora ankoraŭ ŝuldas; Capivara Teste ŝuldas nenion.'
+  - src: /projects/fiado/02-detalhe-cliente.webp
+    width: 720
+    height: 1605
+    alt: 'Profilo de Ana Exemplo kun ŝuldo de R$ 54,00, butonoj por WhatsApp, kontoeltiro kaj Pix-ŝlosilo, kaj enskriboj de novembro 2026, inter ili pago de R$ 30,00.'
+  - src: /projects/fiado/03-nova-compra.webp
+    width: 720
+    height: 1605
+    alt: 'Formularo "Novo lançamento" (nova enskribo) kun la elekto "A dever" (ŝuldata), sumo R$ 23,50, priskribo "Frutas e verduras" (fruktoj kaj legomoj), dato 27/11/2026 kaj butono "Confirmar lançamento" (konfirmi la enskribon).'
+  - src: /projects/fiado/05-resumo.webp
+    width: 720
+    height: 1605
+    alt: 'Ekrano de resumo: R$ 349,55 ricevotaj, 5 klientoj kun ŝuldo, 2 sen ŝuldo kaj 8 registritaj, kaj la listo de la plej grandaj ŝuldantoj, ĉiuj kun fikciaj nomoj.'
+  - src: /projects/fiado/06-historico.webp
+    width: 720
+    height: 1605
+    alt: 'Ekrano de historio kun fikciaj enskriboj grupigitaj laŭ dato, de la 27-a ĝis la 24-a de novembro 2026: pagoj verde kaj unu aĉeto ruĝe.'
+---
+
+Fiado estis pensita por anstataŭigi la kajeron, en kiu etaj butikoj kaj servoprovizantoj notas tion, kion ili vendas je kredito. Ĝi konservas klientojn, aĉetojn, pagojn, saldon kaj historion.
+
+## Kunteksto kaj problemo
+
+La aplikaĵo naskiĝis el la ideo de unu persono, kiu testis ĝin en eta butiko, de 2022 ĝis la mezo de 2025. La problemo: kiu vendas je kredito, tiu bezonas scii, kiom ĉiu kliento ŝuldas kaj kion li aŭ ŝi jam pagis.
+
+La aplikaĵo havis tri generaciojn. La unua, en Flutter, daŭris de 09/2022 ĝis 03/2023. Poste venis prototipo kaj indiĝena versio en Kotlin kun Jetpack Compose, kun commit-oj en 2023, 2025 kaj 2026. De 05/2026 mi programas la duan version en Flutter, la nunan.
+
+## Mia rolo
+
+Mi estas la sola programisto de Fiado.
+
+## Teknikaj decidoj kaj iliaj kialoj
+
+- **Reveni al Flutter.** La unua versio haltis pro konflikto inter bibliotekoj. Compose ne liveris la saman aspekton kaj la samajn funkciojn, kaj tial la dua versio revenis al Flutter.
+- **Loka aŭ Nuba.** La aplikaĵo funkcias sen konto (loka reĝimo) aŭ sinkronigite (nuba reĝimo), kun abstrakta deponejo por ĉiu funkcio. Tiel la sperto estas la sama en ambaŭ reĝimoj. En la unua versio la datumoj estis konservataj loke, en Hive, ĉar la testanto ne volis retan sinkronigon; Hive montriĝis malstabila kaj ĝia arkitekturo ne helpis konstrui kompleksajn rilatojn. Mi ankaŭ anstataŭigis SQLite per Hive kaj Cloudinary per Firebase Storage, ĉiufoje pro limoj de la bibliotekoj, kiuj ne sufiĉis por la projekto.
+- **Saldo en kaŝmemoro.** La saldo de ĉiu kliento estas konservata kaj ĝisdatigata en atoma aro de skriboj, anstataŭ esti rekalkulata el la tuta historio.
+- **Enskriboj en la kolekto de la butiko.** Ili troviĝas en unu kolekto de la butiko, ne ene de ĉiu kliento, por ne duobligi datumojn kaj por ebligi ĝeneralan historion.
+- **Lokaj sciigoj.** En la MVP, nur lokaj; la sendado per push estis prokrastita.
+
+## Kiel ĝi estis testita
+
+La 27-an de novembro 2026, 134 testoj de unuoj kaj de fenestraĵoj sukcesis. La 9-an de novembro 2026, 10 integraj testoj, en 8 fluoj, sukcesis sur fizika aparato, en la loka reĝimo; tiu testaro trovis difekton, kiu malhelpis konservi la PIN-kodon de la ŝlosado, korektitan en la sama fazo de la projekto.
+
+Ekster la aŭtomataj testoj restas la nuba reĝimo, la biometrio, la kontaktoj, la galerio, la kunhavigo kaj la eksportado al CSV, kaj la projekto ne havas daŭran integradon. La nuba reĝimo funkciis ĉe mia lasta kontrolo.
+
+## Rezulto kaj stato
+
+En programado. Unu persono neformale testis la aplikaĵon, en eta butiko, de 2022 ĝis la mezo de 2025. La 27-an de novembro 2026, ne ekzistis registro pri uzado de la nova versio, nek pri publikigo en aplikaĵvendejo. La intenco estas fari ĝin pli vasta produkto, por aliaj homoj.
+
+## Teknologioj, ligiloj kaj ekrankopioj
+
+La ekrankopioj montras la novan version sur Android-aparato, kun elpensitaj nomoj kaj sumoj: la liston de klientoj, la profilon de kliento, la formularon de enskribo, la resumon kaj la historion.
+
+## Kion mi farus alie hodiaŭ
+
+Mi kreus aŭtomatajn testojn por la nuba reĝimo, por eviti regresojn, kaj revizius la arkitekturon, por faciligi la prizorgadon.

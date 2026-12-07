@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { diffKeys, flattenKeys } from "@/i18n/keys";
 import en from "../../messages/en.json";
+import eo from "../../messages/eo.json";
 import pt from "../../messages/pt-BR.json";
 
 describe("flattenKeys", () => {
@@ -26,12 +27,12 @@ describe("diffKeys", () => {
 });
 
 describe("catálogos", () => {
-  it("pt-BR e en têm exatamente as mesmas chaves", () => {
-    expect(diffKeys(pt, en)).toEqual({ onlyInA: [], onlyInB: [] });
+  it.each([["en", en], ["eo", eo]])("pt-BR e %s têm exatamente as mesmas chaves", (_, other) => {
+    expect(diffKeys(pt, other)).toEqual({ onlyInA: [], onlyInB: [] });
   });
 
   it("nenhum valor está vazio", () => {
-    for (const catalog of [pt, en]) {
+    for (const catalog of [pt, en, eo]) {
       for (const key of flattenKeys(catalog)) {
         const value = key.split(".").reduce<unknown>((acc, part) => (acc as Record<string, unknown>)[part], catalog);
         expect(typeof value === "string" && value.trim().length > 0, key).toBe(true);

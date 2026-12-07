@@ -83,6 +83,19 @@ test.describe("botão de tema", () => {
     expect(await stored()).toBeNull();
     await expect(page.locator("html")).not.toHaveAttribute("data-theme");
   });
+
+  test("a escolha continua valendo depois de trocar de idioma", async ({ page }) => {
+    await page.goto("/pt/");
+    const button = page.getByRole("button", { name: /^Tema/ });
+    await button.click();
+    await button.click();
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+
+    await page.getByRole("link", { name: "English" }).click();
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    expect(await background(page)).toBe(DARK_BG);
+  });
 });
 
 test.describe("fontes", () => {

@@ -37,7 +37,7 @@ export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** Caminho público de uma captura: `/projects/<slug>/<arquivo>`. */
 export const SCREENSHOT_SRC_PATTERN = /^\/projects\/[a-z0-9-]+\/[A-Za-z0-9._-]+\.(png|jpe?g|webp|avif|svg)$/;
 
-/** Campos do front matter que não mudam de idioma e por isso precisam ser iguais nos dois arquivos. */
+/** Campos do front matter que não mudam de idioma e por isso precisam ser iguais nos arquivos de todos os idiomas. */
 export const PROJECT_INVARIANT_KEYS = ["areas", "type", "featured", "order", "period", "stack", "links", "hideWhenConservative"] as const;
 
 const text = (max?: number) => {
