@@ -1,5 +1,5 @@
 {
-  "kit_version": "v4.10.2",
+  "kit_version": "v4.10.3",
   "language": "pt-BR",
   "providers": [
     "claude",
@@ -48,5 +48,5 @@
   },
   "created_at": "2026-11-25",
   "dashboard_renderer": "static",
-  "updated_at": "2026-12-03"
+  "updated_at": "2026-12-07"
 }
