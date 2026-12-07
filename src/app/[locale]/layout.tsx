@@ -6,6 +6,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
+import ThemeScript from "@/components/ThemeScript/ThemeScript";
 import { HTML_LANG, routing } from "@/i18n/routing";
 import "@/styles/global.css";
 
@@ -47,8 +48,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       suppressHydrationWarning
     >
       <head>
-        {/* eslint-disable-next-line @next/next/no-sync-scripts -- precisa bloquear a pintura (sem flash de tema) */}
-        <script src="/theme-init.js" />
+        <ThemeScript />
       </head>
       <body>
         <NextIntlClientProvider>

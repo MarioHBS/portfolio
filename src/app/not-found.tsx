@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeScript from "@/components/ThemeScript/ThemeScript";
 import en from "../../messages/en.json";
 import pt from "../../messages/pt-BR.json";
 import styles from "./not-found.module.css";
@@ -14,8 +15,7 @@ export default function NotFound() {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
-        {/* eslint-disable-next-line @next/next/no-sync-scripts -- precisa bloquear a pintura (sem flash de tema) */}
-        <script src="/theme-init.js" />
+        <ThemeScript />
       </head>
       <body>
         <main className={styles.page}>
