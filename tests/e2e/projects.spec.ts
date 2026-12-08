@@ -24,15 +24,20 @@ const horizontalOverflow = (page: Page) =>
 
 for (const locale of LOCALES) {
   const projects = realProjects(locale.content);
-  const mobile = projects.filter((project) => project.areas.includes("mobile"));
+  const cards = projects.filter((project) => project.featured);
+  const rows = projects.filter((project) => !project.featured);
+  const isMobile = (project: { areas: string[] }) => project.areas.includes("mobile");
 
   test.describe(`/${locale.path}/projetos/`, () => {
-    test("mostra um cartão por estudo de caso, em ordem, com Projetos marcado no Header", async ({ page }) => {
+    test("mostra um cartão por estudo de caso e uma linha por outro projeto, em ordem, com Projetos marcado no Header", async ({ page }) => {
       await page.goto(`/${locale.path}/projetos/`);
       const main = page.getByRole("main");
       await expect(main.getByRole("heading", { level: 1 })).toHaveText(locale.title);
-      await expect(main.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(projects.map((p) => p.title));
-      await expect(page.getByRole("table")).toHaveCount(0);
+      await expect(main.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(cards.map((p) => p.title));
+      const table = page.getByRole("table").locator("tbody tr");
+      await expect(table).toHaveCount(rows.length);
+      for (const [index, project] of rows.entries()) await expect(table.nth(index)).toContainText(project.title);
+      await expect(page.locator('p[role="status"]')).toContainText(String(projects.length));
       await expect(page.getByRole("radio").first()).toBeEnabled();
       await expect(page.getByRole("banner").getByRole("link", { name: locale.title, exact: true })).toHaveAttribute(
         "aria-current",
@@ -44,9 +49,11 @@ for (const locale of LOCALES) {
       await page.goto(`/${locale.path}/projetos/`);
       const areas = page.getByRole("group", { name: locale.area });
       await areas.getByRole("radio", { name: locale.mobile }).check();
-      await expect(page.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(mobile.map((p) => p.title));
+      await expect(page.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(cards.filter(isMobile).map((p) => p.title));
+      await expect(page.getByRole("table").locator("tbody tr")).toHaveCount(rows.filter(isMobile).length);
       await areas.getByRole("radio", { name: locale.all }).check();
-      await expect(page.getByRole("article")).toHaveCount(projects.length);
+      await expect(page.getByRole("article")).toHaveCount(cards.length);
+      await expect(page.getByRole("table").locator("tbody tr")).toHaveCount(rows.length);
     });
   });
 }
@@ -89,7 +96,7 @@ test.describe("capa e galeria (spec §4.6)", () => {
 test.describe("360 px de largura", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  const paths = ["", "projetos/", "sobre/", ...realProjects("pt-BR").map((project) => `projetos/${project.slug}/`)];
+  const paths = ["", "projetos/", "sobre/", ...realProjects("pt-BR").filter((project) => project.featured).map((project) => `projetos/${project.slug}/`)];
   for (const lang of ["pt", "en", "eo"]) {
     for (const path of paths) {
       test(`/${lang}/${path} não rola na horizontal`, async ({ page }) => {

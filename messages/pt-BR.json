@@ -30,6 +30,9 @@
     }
   },
   "Home": {
+    "cv": {
+      "download": "Baixar currículo (PDF)"
+    },
     "facts": {
       "title": "Ficha resumida"
     },

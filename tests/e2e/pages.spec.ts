@@ -73,14 +73,36 @@ test.describe("Início (conteúdo real)", () => {
     await expectSafeExternal(page, LINKEDIN);
   });
 
-  test("mostra os 3 primeiros destaques, em ordem, e não tem botão de currículo", async ({ page }) => {
+  test("mostra os 3 primeiros destaques, em ordem", async ({ page }) => {
     await page.goto("/pt/");
-    await expect(page.getByRole("link", { name: /currículo/i })).toHaveCount(0);
     await expect(page.getByRole("heading", { name: "Projetos em destaque" })).toBeVisible();
-    const expected = realProjects("pt-BR").slice(0, 3).map((project) => project.title);
+    const expected = realProjects("pt-BR").filter((project) => project.featured).slice(0, 3).map((project) => project.title);
     await expect(page.getByRole("article").getByRole("heading", { level: 3 })).toHaveText(expected);
     await expect(page.getByRole("link", { name: "Ver todos os projetos" })).toHaveAttribute("href", "/pt/projetos/");
   });
+
+  // Em Esperanto vai o currículo em inglês, e o botão avisa.
+  for (const [lang, file, cvLanguage, catalog] of [
+    ["pt", "curriculo-mario-henrique-pt.pdf", "pt", "pt-BR"],
+    ["en", "resume-mario-henrique-en.pdf", "en", "en"],
+    ["eo", "resume-mario-henrique-en.pdf", "en", "eo"],
+  ]) {
+    test(`o botão de currículo em ${lang} baixa o PDF certo`, async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 });
+      await page.goto(`/${lang}/`);
+      const label: string = JSON.parse(readFileSync(`messages/${catalog}.json`, "utf8")).Home.cv.download;
+      const link = page.locator(".band").getByRole("link", { name: label });
+      await expect(link).toHaveAttribute("href", `/cv/${file}`);
+      await expect(link).toHaveAttribute("hreflang", cvLanguage);
+      expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+      const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+      expect(download.suggestedFilename()).toBe(file);
+      const response = await page.request.get(`/cv/${file}`);
+      expect(response.headers()["content-type"]).toContain("application/pdf");
+    });
+  }
 
   test("em inglês, a Ficha tem os rótulos em inglês", async ({ page }) => {
     await page.goto("/en/");
