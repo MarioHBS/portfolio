@@ -21,3 +21,16 @@
 - **Expected:** testes verdes e `APTO`
 - **Obtained:** 352 testes verdes; `APTO`, com 2 observações: "aportes" = "kontribuojn" em `eo` (o dono decide na rodada B) e, no modo conservador, a única evidência de Python é uma linha sem link (previsto na spec)
 - **Verdict:** pass
+
+## Scenario 3 — PDFs públicos (tarefa 1)
+
+- **Executed:** 2026-12-07
+- **Call / action:** geração com o comando da spec §4.1; script de conferência fora do repositório sobre os 4 PDFs (padrões da §4.3 e busca por detalhes internos, projeto de cliente sem autorização e integração ligada a ele)
+- **Expected:** 4 PDFs sem nenhum problema; originais sem mudança
+- **Obtained:** 4 PDFs de 2 páginas, nenhum problema; 0 originais alterados. O inglês saiu primeiro com 3 páginas porque o `resume.css` do dono força quebra antes de `#professional-experience`; o arquivo novo usa o identificador `#experience`, sem mudar o CSS
+- **Verdict:** pass
+
+## Scenario 4 — revisão do dono (E-012)
+
+- **Rodada A (PDFs):** [pendente]
+- **Rodada B (tabela e botão):** [pendente]
