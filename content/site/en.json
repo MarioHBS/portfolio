@@ -94,6 +94,13 @@
             "evidence": [
               "fiado"
             ]
+          },
+          {
+            "name": "Python",
+            "evidence": [
+              "sddkit",
+              "rebalanceamento-inteligente"
+            ]
           }
         ]
       },

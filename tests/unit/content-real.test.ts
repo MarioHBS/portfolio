@@ -7,7 +7,7 @@ import { routing, type Locale } from "@/i18n/routing";
 // Conteúdo real da etapa 005 (spec §4.1, §4.8 e §4.9). Lê `content/`, `messages/` e `public/` do projeto.
 const LOCALES: readonly Locale[] = routing.locales;
 
-/** Os 5 destaques, na ordem de `order` (spec §4.1). */
+/** Os 5 destaques, na ordem de `order` (etapa 005, spec §4.1). */
 const EXPECTED_SLUGS = ["antologias-bilo", "app-60-conexao-babacu", "fiado", "hub-gestao-projetos", "sddkit"] as const;
 
 /**
@@ -16,7 +16,19 @@ const EXPECTED_SLUGS = ["antologias-bilo", "app-60-conexao-babacu", "fiado", "hu
  */
 const PENDING_SLUGS: readonly string[] = [];
 
+/** Linhas da tabela "Outros projetos", na ordem de `order` (etapa 007, spec §4.4). */
+const TABLE_SLUGS = [
+  "rebalanceamento-inteligente",
+  "placar-interativo",
+  "pacman-party",
+  "iesm-controle-frequencia",
+  "reserva-lugar",
+  "honeypot-labsac",
+];
+
 const EXPECTED_LINKS: Record<string, Record<string, string>> = {
+  ...Object.fromEntries(TABLE_SLUGS.map((slug) => [slug, {}])),
+  "placar-interativo": { code: "https://github.com/MarioHBS/placar_iterativo_app" },
   "antologias-bilo": { demo: "https://www.editorabilo.com.br/" },
   "app-60-conexao-babacu": {},
   fiado: {},
@@ -25,6 +37,7 @@ const EXPECTED_LINKS: Record<string, Record<string, string>> = {
 };
 
 const PRESENT_SLUGS = EXPECTED_SLUGS.filter((slug) => !PENDING_SLUGS.includes(slug));
+const ALL_SLUGS: string[] = [...PRESENT_SLUGS, ...TABLE_SLUGS];
 
 const TEXT_EXTENSIONS = new Set([".json", ".mdx", ".md", ".svg", ".txt", ".ts", ".tsx", ".css"]);
 
@@ -48,8 +61,8 @@ describe("conteúdo real: projetos (§4.1)", () => {
   for (const locale of LOCALES) {
     it(`${locale}: os destaques existentes estão nos slugs e na ordem esperados`, async () => {
       const projects = await loadProjects(locale, { conservative: false });
-      expect(projects.every((project) => project.featured)).toBe(true);
-      expect(projects.map((project) => project.slug)).toEqual(PRESENT_SLUGS);
+      expect(projects.map((project) => project.slug)).toEqual(ALL_SLUGS);
+      expect(projects.filter((project) => project.featured).map((project) => project.slug)).toEqual(PRESENT_SLUGS);
     });
 
     it(`${locale}: só o sddkit é oculto no modo conservador`, async () => {
@@ -65,8 +78,9 @@ describe("conteúdo real: projetos (§4.1)", () => {
       }
     });
 
-    it(`${locale}: cada corpo tem de 250 a 600 palavras`, async () => {
-      for (const project of await loadProjects(locale, { conservative: false })) {
+    it(`${locale}: cada estudo de caso tem de 250 a 600 palavras`, async () => {
+      const projects = await loadProjects(locale, { conservative: false });
+      for (const project of projects.filter((project) => project.featured)) {
         const words = countWords(project.body);
         expect(words, `${project.slug} (${locale})`).toBeGreaterThanOrEqual(250);
         expect(words, `${project.slug} (${locale})`).toBeLessThanOrEqual(600);
@@ -103,10 +117,9 @@ describe("conteúdo real: stack por evidência (§4.8)", () => {
     });
   }
 
-  it("não há grupo dados-ia nem Python na stack desta etapa", async () => {
+  it("não há grupo dados-ia na stack", async () => {
     const site = await loadSite(LOCALES[0], { conservative: false });
     expect(site.about.stack.map((group) => group.area)).not.toContain("dados-ia");
-    expect(site.about.stack.flatMap((group) => group.items.map((item) => item.name))).not.toContain("Python");
   });
 });
 
@@ -163,7 +176,7 @@ describe("conteúdo real: dados pessoais e menções proibidas", () => {
   it("o texto do site e dos 4 projetos fora o sddkit não cita IA, Claude nem assistentes (só a frase aiStatement de Sobre, que o modo conservador omite)", () => {
     const FORBIDDEN = /\b(IA|AI)\b|Claude|assistente|assistant|asistant|[Aa]rtefarit\p{L}* inteligent/u;
     const files = [...textFiles(path.join("content", "site"))];
-    for (const slug of PRESENT_SLUGS.filter((slug) => slug !== "sddkit")) {
+    for (const slug of ALL_SLUGS.filter((slug) => slug !== "sddkit")) {
       files.push(...textFiles(path.join("content", "projects", slug)));
     }
     for (const file of files) {
@@ -184,11 +197,18 @@ describe("conteúdo real: dados pessoais e menções proibidas", () => {
   it("o texto do site e dos outros 4 projetos não cita sddkit nem Protocolo-SDD (a página do sddkit é a exceção)", () => {
     const FORBIDDEN = /sddkit|Protocolo-SDD/i;
     const files = [...textFiles(path.join("content", "site")), ...textFiles("messages")];
-    for (const slug of PRESENT_SLUGS.filter((slug) => slug !== "sddkit")) {
+    for (const slug of ALL_SLUGS.filter((slug) => slug !== "sddkit")) {
       files.push(...textFiles(path.join("content", "projects", slug)));
     }
     for (const file of files) {
-      expect(FORBIDDEN.test(readFileSync(file, "utf8")), posix(file)).toBe(false);
+      let text = readFileSync(file, "utf8");
+      if (posix(file).startsWith("content/site/")) {
+        // O slug pode aparecer só como evidência da stack, que o modo conservador filtra.
+        const data = JSON.parse(text) as { about: { stack: { items: { evidence: string[] }[] }[] } };
+        for (const group of data.about.stack) for (const item of group.items) item.evidence = [];
+        text = JSON.stringify(data);
+      }
+      expect(FORBIDDEN.test(text), posix(file)).toBe(false);
     }
   });
 });

@@ -2,21 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## curriculo-e-github
-
-**Origin.** escopo-original
-**Context.** Download dos PDFs do currículo no idioma ativo, links do GitHub e do LinkedIn, projetos públicos com link direto para o código e projetos secundários em tabela.
-**Footprints.** public/cv/**, content/projects/**, content/site/**, src/components/**
-
-**Tasks.**
-
-- [ ] Publicar os PDFs em pt-BR e en e o botão de download no idioma ativo (RF-05); decidir com o dono se há também PDF em Esperanto (`eo`, etapa 006)
-- [ ] Cadastrar os projetos públicos (Placar interativo) com link para o código; o Protocolo-SDD/sddkit virou destaque (conteudo-destaques) e o Article CO2 fica fora por ora (Q-004)
-- [ ] Cadastrar os projetos secundários em tabela, só com datas confirmadas; o App 60+ Conexão Babaçu virou destaque (conteudo-destaques)
-- [ ] Rebalanceamento Inteligente em linha de tabela (saiu dos destaques em 2026-11-27): 2026 (commits de 02/2026 a 04/2026), sem testes automatizados achados, sem link; nunca abrir planilhas, JSON de carteira nem chaves do projeto. Depois, acrescentar `Python` à stack por evidência de Sobre (o sddkit fica oculto no modo conservador)
-- [ ] IESM Controle de Frequência e Reserva Lugar: trabalhos para clientes, liberados pelo dono em 2026-11-27 (a declaração do dono vale como autorização; não pedir comprovante)
-- [ ] Aplicar as regras de curadoria (EBAC em uma linha na formação, nada sob sigilo)
-
 ## seo-a11y-desempenho
 
 **Origin.** escopo-original
@@ -50,7 +35,7 @@
 - [ ] Conferir os links externos com rel="noopener noreferrer"
 - [ ] Configurar o domínio e publicar em produção
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
-- [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
+- [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós e as menções a projeto de cliente sem autorização (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 
 ## vitrine-dinamica
 
