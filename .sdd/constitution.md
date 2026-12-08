@@ -43,9 +43,9 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 007-curriculo-e-github
-- **Next action:** implement the active stage following stages/007-curriculo-e-github/spec.md
+- **State:** SPECIFYING
+- **Active stage:** 008-seo-a11y-desempenho
+- **Next action:** load the sdd-specify skill (antes: o dono confirma a criação da skill de ação externa)
 - **Last updated:** 2026-12-07
 
 > States and flow are in `README.md`. No production code while the state is
@@ -205,7 +205,8 @@
 | 004 | projetos | done | — | |
 | 005 | conteudo-destaques | done | — | |
 | 006 | idioma-esperanto | done | — | |
-| 007 | curriculo-e-github | in progress | — | |
+| 007 | curriculo-e-github | done | — | |
+| 008 | seo-a11y-desempenho | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -229,7 +230,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| seo-a11y-desempenho | pending | — | SEO, acessibilidade e desempenho; Origin: escopo-original | |
 | publicacao | pending | — | Publicação; Origin: escopo-original | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 
@@ -249,6 +249,7 @@
 | 2026-11-26         | 2026-11-26   | Fecho da 001 com divergências; referências Q/etapa reconciliadas; ações externas | `CHANGELOG.md`  |
 | 2026-11-27         | 2026-11-27   | Q-003, Q-004, Q-005 e Q-007 resolvidas; composição dos destaques mudou | `CHANGELOG.md`  |
 | 2026-12-04         | 2026-12-04   | Esperanto como 3º idioma: Q-010 resolvida; D-002, D-003 e D-010 ajustadas; ADR-008 supera o ADR-006 | `CHANGELOG.md`  |
+| 2026-12-07         | 2026-12-07   | Currículo entra no modelo de conteúdo e no modo conservador (ADR-002 e ADR-007) | `CHANGELOG.md`  |
 
 ---
 
