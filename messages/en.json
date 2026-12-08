@@ -30,6 +30,9 @@
     }
   },
   "Home": {
+    "cv": {
+      "download": "Download résumé (PDF)"
+    },
     "facts": {
       "title": "Quick facts"
     },

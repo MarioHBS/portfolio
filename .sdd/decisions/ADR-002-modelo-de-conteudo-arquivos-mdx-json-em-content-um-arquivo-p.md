@@ -84,3 +84,9 @@ A decisão D-003 ganha o terceiro idioma, por pedido do dono (Q-010, ADR-008). O
 - **Paridade:** os campos invariantes, as 7 seções e a estrutura de `content/site` valem igual nos três; o pt-BR continua a base da comparação.
 - **Sem fallback:** nenhum idioma cai em outro; um arquivo faltando é erro de `checkContent`.
 - **Onde:** etapa 006-idioma-esperanto.
+
+## Amendment 6 — 2026-12-07
+
+- **Currículo:** `content/cv/{pt-BR,en}[.conservador].pdf` entra no modelo de conteúdo; `checkContent` exige exatamente esses 4 PDFs, de até 300 KB cada.
+- **Por que não `public/cv/`** (previsto no `BRIEFING.md`): em `public/` as duas variantes teriam URL e o modo conservador não esconderia a outra. A rota estática `/cv/<arquivo>` copia só a do modo.
+- **Onde:** etapa 007-curriculo-e-github.

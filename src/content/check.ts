@@ -4,6 +4,7 @@ import { compile, createProcessor } from "@mdx-js/mdx";
 import { MESSAGES_FILE, routing, type Locale } from "@/i18n/routing";
 import { ContentError, formatZodIssues, parseProjectFile } from "./frontmatter";
 import { classifyHref, projectSlugOf } from "./href";
+import { CV_MAX_BYTES, CV_SOURCE_FILES } from "./cv";
 import { contentLabel } from "./load";
 import {
   MDX_COMPONENTS,
@@ -442,8 +443,33 @@ async function checkSite(contentDir: string, slugs: string[], problems: string[]
   }
 }
 
+/** `content/cv/` tem exatamente os PDFs do currículo, cada um um PDF de tamanho razoável. */
+async function checkCv(contentDir: string, problems: string[]): Promise<void> {
+  const cvDir = path.join(contentDir, "cv");
+  const entries = await listEntries(cvDir);
+  if (entries === null) {
+    problems.push(`${contentLabel(contentDir, "cv")}: pasta não existe`);
+    return;
+  }
+  for (const entry of entries.filter((item) => !item.name.startsWith("."))) {
+    if (!CV_SOURCE_FILES.includes(entry.name) || entry.isDirectory) {
+      problems.push(`${contentLabel(contentDir, "cv", entry.name)}: entrada inesperada (a pasta só tem ${CV_SOURCE_FILES.join(", ")})`);
+    }
+  }
+  for (const fileName of CV_SOURCE_FILES) {
+    const label = contentLabel(contentDir, "cv", fileName);
+    if (!(await exists(path.join(cvDir, fileName)))) {
+      problems.push(`${label}: arquivo não existe`);
+      continue;
+    }
+    const bytes = await readFile(path.join(cvDir, fileName));
+    if (!bytes.subarray(0, 5).equals(Buffer.from("%PDF-"))) problems.push(`${label}: não é um PDF`);
+    if (bytes.length > CV_MAX_BYTES) problems.push(`${label}: passa de ${CV_MAX_BYTES / 1024} KB`);
+  }
+}
+
 /**
- * Valida o conteúdo inteiro (projetos e site) e devolve a lista de problemas; vazia = ok.
+ * Valida o conteúdo inteiro (projetos, site e currículo) e devolve a lista de problemas; vazia = ok.
  * Não lança por problema de conteúdo.
  */
 export async function checkContent({ contentDir, publicDir }: CheckOptions): Promise<string[]> {
@@ -451,5 +477,6 @@ export async function checkContent({ contentDir, publicDir }: CheckOptions): Pro
   const problems: string[] = [];
   const slugs = await checkProjects(contentDir, publicDir, problems);
   await checkSite(contentDir, slugs, problems);
+  await checkCv(contentDir, problems);
   return problems;
 }

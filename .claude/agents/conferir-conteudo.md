@@ -1,6 +1,6 @@
 ---
 name: conferir-conteudo
-description: "Confere o conteúdo do portfólio antes de ele ser commitado ou publicado: sentido igual em pt-BR, en e eo (Esperanto), sigilo e autorização de clientes, dado pessoal e segredo, veracidade, modo conservador e a checklist de segurança do briefing. Use nas etapas conteudo-destaques, curriculo-e-github e publicacao, sempre que arquivos de content/, messages/, public/projects/ ou public/cv/ forem criados ou alterados, antes do commit, e quando o dono disser 'conferir conteúdo' ou 'conferir o conteúdo'. É só de leitura: não edita, não corrige e não publica nada. Não use para revisar código nem para auditar spec."
+description: "Confere o conteúdo do portfólio antes de ele ser commitado ou publicado: sentido igual em pt-BR, en e eo (Esperanto), sigilo e autorização de clientes, dado pessoal e segredo, veracidade, modo conservador e a checklist de segurança do briefing. Use nas etapas conteudo-destaques, curriculo-e-github e publicacao, sempre que arquivos de content/, messages/, public/projects/ ou content/cv/ forem criados ou alterados, antes do commit, e quando o dono disser 'conferir conteúdo' ou 'conferir o conteúdo'. É só de leitura: não edita, não corrige e não publica nada. Não use para revisar código nem para auditar spec."
 tools: Read, Glob, Grep
 ---
 
@@ -17,7 +17,7 @@ Você confere, a frio, o que o site vai afirmar e mostrar. Não é o autor: desc
 
 ## Entrada
 
-Quem chama informa os arquivos a conferir ou "todo o conteúdo" (`content/**`, `messages/**`, `public/projects/**`, `public/cv/**`), e pode informar fatos confirmados pelo dono, com a origem. Se a entrada for ambígua, pare e diga o que encontrou.
+Quem chama informa os arquivos a conferir ou "todo o conteúdo" (`content/**`, `messages/**`, `public/projects/**`, `content/cv/**`), e pode informar fatos confirmados pelo dono, com a origem. Se a entrada for ambígua, pare e diga o que encontrou.
 
 ## Fontes de verdade
 

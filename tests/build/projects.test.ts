@@ -81,6 +81,17 @@ describe("out/ (conteúdo real, modo normal)", () => {
     }
   });
 
+  it.each(LOCALES)("em %s a tabela traz os outros projetos, e só o Placar com link", (locale) => {
+    const table = /<table\b[\s\S]*<\/table>/.exec(visible(OUT, `${locale}/projetos/index.html`))?.[0] ?? "";
+    expect(table.match(/<th scope="row"/g)).toHaveLength(6);
+    expect(tags(table, "a")).toHaveLength(1);
+    expect(anchor(table, "https://github.com/MarioHBS/placar_iterativo_app")).toContain('rel="noopener noreferrer"');
+  });
+
+  it.each(["out", "out-conservative"])("%s mostra Python na stack de Sobre, com evidência", (dir) => {
+    expect(visible(dir, "pt/sobre/index.html")).toMatch(/Python[\s\S]*Rebalanceamento Inteligente/);
+  });
+
   it.each(LOCALES)("em %s o Início mostra os 3 primeiros destaques, na ordem", (locale) => {
     expect(homeCards(OUT, locale)).toEqual(REAL_SLUGS.slice(0, 3));
   });

@@ -360,6 +360,28 @@ describe("checkContent: site", () => {
   });
 });
 
+describe("checkContent: currículo", () => {
+  it("acusa PDF que falta, arquivo extra, arquivo que não é PDF e PDF grande demais", async () => {
+    fresh();
+    const cv = path.join(tree.contentDir, "cv");
+    rmSync(path.join(cv, "en.pdf"));
+    writeFileSync(path.join(cv, "curriculo.docx"), "x");
+    writeFileSync(path.join(cv, "pt-BR.pdf"), "texto qualquer");
+    writeFileSync(path.join(cv, "en.conservador.pdf"), Buffer.concat([Buffer.from("%PDF-1.4"), Buffer.alloc(301 * 1024)]));
+    const problems = await check();
+    expectProblem(problems, "content/cv/en.pdf", "arquivo não existe");
+    expectProblem(problems, "content/cv/curriculo.docx", "entrada inesperada");
+    expectProblem(problems, "content/cv/pt-BR.pdf", "não é um PDF");
+    expectProblem(problems, "content/cv/en.conservador.pdf", "passa de 300 KB");
+  });
+
+  it("acusa a falta da pasta", async () => {
+    fresh();
+    rmSync(path.join(tree.contentDir, "cv"), { recursive: true });
+    expectProblem(await check(), "content/cv", "pasta não existe");
+  });
+});
+
 describe("conteúdo real (content/)", () => {
   it("é válido", async () => {
     expect(await checkContent({ contentDir: "content", publicDir: "public" })).toEqual([]);

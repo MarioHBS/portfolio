@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import ExternalLink from "@/components/ExternalLink/ExternalLink";
 import ProjectCard from "@/components/ProjectCard/ProjectCard";
+import { CV } from "@/content/cv";
 import { pickHighlights } from "@/content/highlights";
 import { loadProjects, loadSite } from "@/content/load";
 import { Link } from "@/i18n/navigation";
@@ -20,6 +21,7 @@ export default async function HomePage({ params }: Props) {
   const common = await getTranslations("Common");
   const { home, contact } = await loadSite(locale);
   const highlights = pickHighlights(await loadProjects(locale));
+  const cv = CV[locale];
 
   return (
     <>
@@ -30,6 +32,11 @@ export default async function HomePage({ params }: Props) {
             <p className={styles.role}>{home.title}</p>
             <p className={styles.positioning}>{home.positioning}</p>
             <ul className={styles.actions}>
+              <li>
+                <a href={`/cv/${cv.file}`} className={styles.button} download type="application/pdf" hrefLang={cv.language}>
+                  {t("cv.download")}
+                </a>
+              </li>
               <li>
                 <ExternalLink href={contact.github} className={styles.button}>
                   {common("links.github")}

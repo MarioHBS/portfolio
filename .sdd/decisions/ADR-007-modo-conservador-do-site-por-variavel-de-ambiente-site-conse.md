@@ -39,3 +39,8 @@ Rationale: dá ao dono o controle sem mexer em conteúdo nem em código, e mant�
 - Fica mais difícil: o site é estático, então a mudança **não é instantânea**: vale a partir do próximo build (redeploy na Vercel). Cada página que mostra algo ligado ao modo precisa tratar os dois casos, e os testes e2e precisam cobrir os dois builds. O mecanismo exato (que campo do conteúdo marca o que é omitido, como `about.method.aiStatement` e o destaque do sddkit) é detalhe da spec da etapa paginas-base.
 - Atenção: definir a variável na Vercel é ação externa (constitution §8) e é do dono. No computador, o valor vem de `.env.local`, que o `.gitignore` já ignora; a etapa paginas-base cria um `.env.example` sem valor sensível. Quem tiver a URL do preview ou da produção vê o site no modo que estiver ligado naquele ambiente.
 - Rever se: o dono quiser alternar sem redeploy, o que exigiria renderização no servidor ou no cliente e mudaria a D-001.
+
+## Amendment 1 — 2026-12-07
+
+- **Currículo:** o modo conservador vale também para o PDF baixado pelo site. Com a variável ligada, `/cv/` recebe a variante sem os trechos sobre IA.
+- **Onde:** etapa 007-curriculo-e-github.

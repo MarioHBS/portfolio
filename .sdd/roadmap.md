@@ -24,7 +24,8 @@
 | 004   | projetos           | done    | —          | Lista com filtros e estudo de caso; cria `/[locale]/projetos/<slug>/` e usa `loadProjects` (modo conservador) |
 | 005   | conteudo-destaques | done    | —          | 5 estudos de caso (Biló, App 60+, Fiado, Hub, sddkit), linha do tempo e stack por evidência |
 | 006   | idioma-esperanto   | done    | —          | Esperanto como 3º idioma (`/eo/`): interface, páginas e os 5 estudos de caso, revisados pelo dono. Q-010 |
-| 007   | curriculo-e-github | pending | —          | PDFs, projetos públicos e secundários. See backlog.md#curriculo-e-github |
+| 007   | curriculo-e-github | done    | —          | Currículo em PDF no Início (pt e en, com variante conservadora), tabela de 6 outros projetos e Python na stack |
+| 008   | seo-a11y-desempenho | pending | —         | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 
 ---
 
@@ -35,7 +36,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| seo-a11y-desempenho | pending | —          | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | publicacao          | pending | —          | Checklist de segurança, domínio, produção. Q-002. See backlog.md#publicacao |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
 
@@ -45,7 +45,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 6    | 0           | 4       | 10    |
+| 7    | 0           | 3       | 10    |
 
 **Last updated:** 2026-12-07 (regenerated from section 5).
 

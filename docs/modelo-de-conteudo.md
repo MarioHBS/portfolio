@@ -12,6 +12,10 @@ content/
   site/pt-BR.json               # textos de Início, Sobre e Contato
   site/en.json
   site/eo.json
+  cv/pt-BR.pdf                  # currículo para download
+  cv/pt-BR.conservador.pdf
+  cv/en.pdf
+  cv/en.conservador.pdf
 public/projects/<slug>/         # capturas do projeto
 ```
 
@@ -132,6 +136,19 @@ Cada problema começa com o arquivo, por exemplo `content/projects/x/en.mdx: o c
 `home` (nome, título, posicionamento, disponibilidade e a ficha resumida em pares `label`/`value`), `about` (resumo, linha do tempo, método e stack por área, com `evidence` apontando para slugs de projetos que existem) e `contact` (disponibilidade, `github`, `linkedin` opcional e `email` opcional).
 
 O e-mail fica **dividido** em `user` (letras, números e `._%+-`) e `domain` (ASCII, com TLD), para que o endereço completo não apareça num arquivo de conteúdo; a página de Contato o codifica no build (`encodeEmail`) e só o navegador monta o `mailto:`. Isso protege contra coleta ingênua, não contra quem decodifica. Em exemplos de documentação use `usuario@dominio`, sem TLD. Os três idiomas precisam ter a mesma estrutura: as mesmas chaves e o mesmo número de itens em cada lista.
+
+## Currículo em PDF
+
+O botão do Início baixa o currículo do idioma: português em `/pt/`, inglês em `/en/` e em `/eo/`. Os PDFs ficam em `content/cv/`, e não em `public/`: o build copia para `/cv/` só a variante do modo (normal ou conservador), então a outra não tem URL.
+
+Para atualizar:
+
+1. Edite o texto público na pasta privada do currículo (`Curriculo_site_PT.md` e `Resume_site_EN.md`), nunca um PDF direto.
+2. Gere os 4 PDFs lá: `pwsh -NoProfile -Command "./scripts/build.ps1 -Arquivos 'Curriculo_site_PT.md','Resume_site_EN.md'"`.
+3. Copie para `content/cv/` (`_conservador` vira `.conservador`) e rode `npm test`.
+4. Leia os PDFs inteiros antes de commitar: o que entra no histórico do git fica.
+
+O `npm test` acusa telefone, e-mail, link `mailto:` ou `tel:`, menção a IA nas variantes conservadoras e cargo diferente do publicado no site. Ele **não** substitui a leitura. Marque com `.ia`, no texto de origem, o que a variante conservadora deve omitir.
 
 ## Esperanto
 
