@@ -1,6 +1,11 @@
 {
   "Metadata": {
-    "title": "Mário Henrique Braga Santos · Desenvolvedor Full-Stack / Backend"
+    "title": "Mário Henrique Braga Santos · Desenvolvedor Full-Stack / Backend",
+    "description": {
+      "projects": "Projetos de Mário Santos, com estudos de caso e decisões técnicas explicadas.",
+      "about": "Trajetória, forma de trabalhar e tecnologias de Mário Santos, com os projetos que as comprovam.",
+      "contact": "Como falar com Mário Santos: e-mail e perfis profissionais."
+    }
   },
   "Common": {
     "siteName": "Mário Santos",
@@ -21,7 +26,9 @@
       "dark": "Escuro"
     },
     "footer": {
-      "copyright": "© {year} {name}"
+      "copyright": "© {year} {name}",
+      "analytics": "As visitas são contadas sem cookies, pelo Vercel Web Analytics.",
+      "analyticsDetails": "O que é coletado"
     },
     "external": "(abre em nova aba)",
     "links": {

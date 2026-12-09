@@ -22,6 +22,16 @@ npx playwright install chromium
 npm run verify
 ```
 
+O `verify` termina no Lighthouse (`npm run test:lighthouse`, mediana de 3 execuções no perfil celular, ≥ 90 nas quatro categorias), sobre o `out/` já construído. Os relatórios ficam em `.lighthouseci/`.
+
+## Variáveis e visitas
+
+- `SITE_URL`: endereço público, usado em canonical, sitemap e Open Graph. Vazio, vale o domínio de produção na Vercel e `http://localhost:3000` fora dela.
+- `SITE_ANALYTICS`: só para teste. Na Vercel não é preciso definir esta variável: a contagem exige o Web Analytics ligado no painel do projeto e as variáveis de sistema expostas no build.
+- `SITE_CONSERVATIVE_MODE`: ver abaixo.
+
+As visitas são contadas pelo Vercel Web Analytics, sem cookies, e aparecem na aba **Analytics** do projeto no painel da Vercel. No plano gratuito, só o último mês fica disponível para consulta.
+
 O site construído fica em `out/` e é servido por `npm start`.
 
 O conteúdo (projetos e textos do site) vive em `content/`; veja [docs/modelo-de-conteudo.md](docs/modelo-de-conteudo.md) para adicionar um projeto e para o **modo conservador** (`SITE_CONSERVATIVE_MODE`, modelo em `.env.example`; lido no build, então mudar exige novo deploy). Antes de escrever um estudo de caso, leia [como ele aparece e o que o corpo aceita](docs/modelo-de-conteudo.md#como-o-estudo-de-caso-aparece).

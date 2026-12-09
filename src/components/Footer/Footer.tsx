@@ -1,8 +1,11 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import ExternalLink from "@/components/ExternalLink/ExternalLink";
+import { isAnalyticsEnabled } from "@/content/analytics";
 import { loadSite } from "@/content/load";
 import type { Locale } from "@/i18n/routing";
 import styles from "./Footer.module.css";
+
+const ANALYTICS_PRIVACY_URL = "https://vercel.com/docs/analytics/privacy-policy";
 
 export default async function Footer() {
   const t = await getTranslations("Common");
@@ -27,6 +30,14 @@ export default async function Footer() {
             </li>
           ) : null}
         </ul>
+        {isAnalyticsEnabled() ? (
+          <p className={styles.note}>
+            {t("footer.analytics")}{" "}
+            <ExternalLink href={ANALYTICS_PRIVACY_URL} className={styles.link}>
+              {t("footer.analyticsDetails")}
+            </ExternalLink>
+          </p>
+        ) : null}
       </div>
     </footer>
   );

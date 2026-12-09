@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -7,6 +8,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import Footer from "@/components/Footer/Footer";
 import Header from "@/components/Header/Header";
 import ThemeScript from "@/components/ThemeScript/ThemeScript";
+import { isAnalyticsEnabled } from "@/content/analytics";
+import { resolveSiteUrl } from "@/content/site-url";
 import { HTML_LANG, routing } from "@/i18n/routing";
 import "@/styles/global.css";
 
@@ -32,7 +35,10 @@ export async function generateMetadata({ params }: Pick<Props, "params">): Promi
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Metadata" });
   const common = await getTranslations({ locale, namespace: "Common" });
-  return { title: { default: t("title"), template: `%s · ${common("siteName")}` } };
+  return {
+    metadataBase: new URL(resolveSiteUrl()),
+    title: { default: t("title"), template: `%s · ${common("siteName")}` },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {
@@ -61,6 +67,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           </main>
           <Footer />
         </NextIntlClientProvider>
+        {isAnalyticsEnabled() ? <Analytics /> : null}
       </body>
     </html>
   );

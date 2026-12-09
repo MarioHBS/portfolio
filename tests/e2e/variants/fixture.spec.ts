@@ -3,6 +3,11 @@ import { expect, test, type Page } from "@playwright/test";
 // Site construído com o conteúdo da fixture, modo normal (porta 3201): ver scripts/build-variant.mjs.
 test.use({ baseURL: "http://localhost:3201" });
 
+// Esta variante liga a contagem de visitas; o script da Vercel não existe fora dela.
+test.beforeEach(async ({ page }) => {
+  await page.route("**/_vercel/**", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+});
+
 /** Erros de página e de console (menos o de recurso que não carregou), para conferir a hidratação. */
 function watchErrors(page: Page): string[] {
   const problems: string[] = [];

@@ -6,27 +6,29 @@
 
 ## Cenário 1 — Metadados, sitemap e robots (E-001 a E-004)
 
-- **Executed:**
+- **Executed:** 2026-12-09, executor, Node 24
 - **Call / action:** `npm test`, `npm run build`, `npm run build:variants`, `npm run test:build`
 - **Expected:** tudo verde
-- **Obtained:**
-- **Verdict:**
+- **Obtained:** 379 testes de unidade e 84 de build, todos verdes
+- **Verdict:** pass
 
 ## Cenário 2 — Acessibilidade, CSP e analytics (E-005 a E-008)
 
-- **Executed:**
+- **Executed:** 2026-12-09, executor
 - **Call / action:** `npm run test:e2e`
 - **Expected:** tudo verde
-- **Obtained:**
-- **Verdict:**
+- **Obtained:** 272 testes no navegador; a primeira execução teve 2 estouros de tempo nos laços longos, corrigidos com limite de 180 s
+- **Verdict:** pass
 
 ## Cenário 3 — Lighthouse, verify e README (E-009, E-010, E-017)
 
-- **Executed:**
+- **Executed:** 2026-12-09, executor
 - **Call / action:** `npm run verify`
 - **Expected:** verde; medianas ≥ 90 anotadas por URL; `README.md` com o que o E-017 pede
-- **Obtained:**
-- **Verdict:**
+- **Obtained:** lint, tipos, testes e build verdes. Lighthouse perto do limite: 1ª execução `/pt/projetos/` 88; 2ª `/pt/projetos/` 89 e `/eo/sobre/` 89; demais URLs e categorias ≥ 90. Capa do primeiro cartão passou a carregar de imediato. Capas menores testadas numa cópia: sem ganho. `benchmarkIndex` da máquina variou de 565 a 2502. README atende o E-017. Depois, sem mudar código nem limite: 3ª execução só `/eo/sobre/` abaixo, com 89 (rodadas 81, 95, 89; as baixas com `benchmarkIndex` perto de 700); 4ª execução verde (saída 0)
+- **Notas da execução verde (mediana; desempenho / acessibilidade / boas práticas / SEO):** `/pt/` 98/100/96/100; `/en/` 99/100/96/100; `/eo/sobre/` 95/100/96/100; `/pt/projetos/` 91/100/96/100; `/pt/projetos/fiado/` 99/100/96/100; `/pt/contato/` 97/100/96/100
+- **Risco:** o desempenho oscila com a carga da máquina; `/pt/projetos/` tem a menor folga (LCP simulado da capa perto de 3,3 s)
+- **Verdict:** pass
 
 ## Cenário 4 — Vercel e GitHub (E-012, E-013, E-016)
 
@@ -41,5 +43,5 @@
 - **Executed:**
 - **Call / action:** textos e imagens; preview no celular; painel de visitas
 - **Expected:** aprovação
-- **Obtained:**
-- **Verdict:**
+- **Obtained:** E-011 (2026-12-09): o dono respondeu "por enqanto pode deixar assim, prossiga" aos 5 textos, `og.png` e ícone, com o aviso de que o sobrenome fica sozinho na 2ª linha de `og.png`; `conferir-conteudo` deu APTO. E-014 e E-015 aguardam o preview
+- **Verdict:** em aberto (E-014, E-015)

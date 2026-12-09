@@ -1,6 +1,11 @@
 {
   "Metadata": {
-    "title": "Mário Henrique Braga Santos · Full-Stack / Backend Developer"
+    "title": "Mário Henrique Braga Santos · Full-Stack / Backend Developer",
+    "description": {
+      "projects": "Mário Santos' projects, with case studies and explained technical decisions.",
+      "about": "Mário Santos' timeline, way of working and technologies, with the projects that prove them.",
+      "contact": "How to reach Mário Santos: email and professional profiles."
+    }
   },
   "Common": {
     "siteName": "Mário Santos",
@@ -21,7 +26,9 @@
       "dark": "Dark"
     },
     "footer": {
-      "copyright": "© {year} {name}"
+      "copyright": "© {year} {name}",
+      "analytics": "Visits are counted without cookies, by Vercel Web Analytics.",
+      "analyticsDetails": "What is collected"
     },
     "external": "(opens in a new tab)",
     "links": {

@@ -17,6 +17,7 @@ export default function NotFound() {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
+        <title>{`${pt.NotFound.title} · ${pt.Common.siteName}`}</title>
         <ThemeScript />
       </head>
       <body>

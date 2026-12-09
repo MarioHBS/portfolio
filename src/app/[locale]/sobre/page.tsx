@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { loadProjects, loadSite } from "@/content/load";
 import { Link } from "@/i18n/navigation";
+import { pageMetadata } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import styles from "./page.module.css";
 
@@ -11,8 +12,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "About" });
-  return { title: t("title") };
+  const meta = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "/sobre/", title: t("title"), description: meta("description.about") });
 }
 
 export default async function AboutPage({ params }: Props) {

@@ -46,4 +46,4 @@
 - **Mode:** delta
 - **Verdict:** READY TO LOCK
 - **Counts:** BLOCKER 0 · MAJOR 0 · MINOR 0
-- **Custo:** cerca de 11 chamadas de ferramenta; 0,9 min
+- **Custo:** cerca de 11 chamadas de ferramenta; 2,3 min

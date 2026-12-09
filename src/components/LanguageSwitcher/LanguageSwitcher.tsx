@@ -30,7 +30,8 @@ export default function LanguageSwitcher() {
           locale={locale}
           lang={locale}
           prefetch={false}
-          aria-label={LANGUAGE_NAMES[locale]}
+          // O nome começa pelo texto visível (WCAG 2.5.3).
+          aria-label={`${locale.toUpperCase()} – ${LANGUAGE_NAMES[locale]}`}
           aria-current={locale === current ? "true" : undefined}
           className={styles.link}
           onClick={() => rememberLocale(locale)}

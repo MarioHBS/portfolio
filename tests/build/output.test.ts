@@ -1,15 +1,10 @@
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { HTML_LANG, routing } from "../../src/i18n/routing";
+import { externalReferences, files, OUTPUTS, siteOrigin } from "./helpers";
 
 const OUT = "out";
-
-function files(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) =>
-    entry.isDirectory() ? files(join(dir, entry.name)) : [join(dir, entry.name)],
-  );
-}
 
 function read(path: string): string {
   return readFileSync(join(OUT, path), "utf8");
@@ -63,28 +58,25 @@ describe("saída do build (out/)", () => {
 
   it("nas três saídas, nada de terceiros em src, action nem url(), e href externo só em link https seguro", () => {
     // Os chunks .js do React e do Next trazem hosts em strings (react.dev, nextjs.org...); não são varridos.
-    // `href` externo vale para qualquer host, mas só em <a> com https:, rel="noopener noreferrer" e
-    // target="_blank": os estudos de caso linkam para onde o conteúdo mandar (a fixture exercita isso).
-    const markup = ["out", "out-conservative", "out-fixture", "out-fixture-conservative"]
-      .flatMap((dir) => files(dir))
-      .filter((file) => /\.(html|css)$/.test(file));
-    for (const file of markup) {
-      const content = readFileSync(file, "utf8");
-      const external: string[] = [];
-      for (const tag of content.matchAll(/<[a-zA-Z][^>]*>/g)) {
-        for (const match of tag[0].matchAll(/(src|href|action)="(https?:\/\/[^"]+)"/g)) {
-          const [, attribute, url] = match;
-          const safeLink =
-            attribute === "href" &&
-            /^<a\s/.test(tag[0]) &&
-            tag[0].includes('rel="noopener noreferrer"') &&
-            tag[0].includes('target="_blank"') &&
-            new URL(url).protocol === "https:";
-          if (!safeLink) external.push(`${attribute}=${url}`);
-        }
+    // `href` externo vale para qualquer host só em <a> seguro: os estudos de caso linkam para onde o
+    // conteúdo mandar (a fixture exercita isso). Canonical e hreflang só para o próprio site.
+    for (const dir of OUTPUTS) {
+      for (const file of files(dir).filter((file) => /\.(html|css)$/.test(file))) {
+        expect(externalReferences(readFileSync(file, "utf8"), siteOrigin(dir)), file).toEqual([]);
       }
-      for (const match of content.matchAll(/url\(\s*["']?(https?:\/\/[^)"']+)/g)) external.push(`url()=${match[1]}`);
-      expect(external, file).toEqual([]);
+    }
+  });
+
+  it("o teste de terceiros reprova outros hosts, inclusive em canonical", () => {
+    const origin = "https://exemplo.test";
+    expect(externalReferences(`<link rel="canonical" href="${origin}/pt/"/>`, origin)).toEqual([]);
+    for (const tag of [
+      '<link rel="canonical" href="https://outro.test/pt/"/>',
+      `<link rel="stylesheet" href="${origin}/a.css"/>`,
+      `<script src="${origin}/a.js">`,
+      '<a href="https://outro.test">',
+    ]) {
+      expect(externalReferences(tag, origin), tag).toHaveLength(1);
     }
   });
 });
