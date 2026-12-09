@@ -2,25 +2,6 @@
 
 > Imported from discovery. Details remain here until `sdd-specify` consumes a stage.
 
-## seo-a11y-desempenho
-
-**Origin.** escopo-original
-**Context.** Metadados, sitemap, acessibilidade WCAG 2.2 AA, Lighthouse ≥ 90 nas quatro categorias no celular e cabeçalhos de segurança.
-**Footprints.** src/app/**, src/components/**, public/**, .github/**, tests/**
-
-**Tasks.**
-
-- [ ] Gerar Open Graph, canonical e hreflang por página e idioma (RF-09), incluindo `eo` (etapa 006); sitemap com as rotas `/eo/`
-- [ ] Gerar sitemap.xml e robots.txt no build (RF-08)
-- [ ] Conferir WCAG 2.2 AA: teclado, contraste nos dois temas e prefers-reduced-motion
-- [ ] Garantir layout responsivo a partir de 360 px
-- [ ] Configurar os cabeçalhos de segurança em vercel.json (CSP, X-Content-Type-Options, Referrer-Policy). O export estático do Next gera 3 scripts inline diferentes por página (verificado na etapa 001), então decidir entre `script-src 'self' 'unsafe-inline'` com as demais diretivas rígidas e um passo de build que gere hashes por rota; o tema usa public/theme-init.js, arquivo próprio
-- [ ] Gerar canonical e hreflang já com a barra final (`/pt/`, `/en/`), pois a etapa 001 usa `trailingSlash: true`; a raiz `/` é só um redirecionamento no cliente (hreflang x-default)
-- [ ] Rodar Lighthouse no CI (lhci) e atingir ≥ 90 nas quatro categorias no celular; D-010 prevê o Lighthouse no CI e a etapa 001 não o inclui
-- [ ] Herdado da 004: excluir do `sitemap.xml` a página sentinela `/[locale]/projetos/_vazio/` enquanto ela existir (só existe quando não há estudo de caso real; é `noindex` e tem conteúdo de 404)
-- [ ] Herdado da 001 (E-020): conseguir o CI verde no GitHub; hoje as Actions estão bloqueadas na conta (HTTP 422) e há 0 execuções do workflow `ci.yml`. Pré-requisito: o dono regularizar a conta
-- [ ] Herdado da 001 (E-021): ligar o projeto da Vercel ao repositório `MarioHBS/portfolio`, fixar Node 24.x no projeto, ter preview por branch e a confirmação visual do dono em `/pt/` e `/en/`; manter Deployment Protection em "All Deployments" até a etapa publicacao (constitution §8)
-
 ## publicacao
 
 **Origin.** escopo-original
@@ -35,6 +16,7 @@
 - [ ] Confirmar que não há dado pessoal de terceiros, telefone nem endereço residencial no site
 - [ ] Conferir os links externos com rel="noopener noreferrer"
 - [ ] Configurar o domínio e publicar em produção
+- [ ] Definir `SITE_URL` com o domínio escolhido, voltar a proteção para "Standard Protection" e medir o Lighthouse na produção (etapa 008)
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
 - [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós e as menções a projeto de cliente sem autorização (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 
