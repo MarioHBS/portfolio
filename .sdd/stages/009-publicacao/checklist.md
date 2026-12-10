@@ -41,5 +41,5 @@
 - **Executed:** 2026-12-10
 - **Call / action:** X6, X7, §4.8
 - **Expected:** público, com cabeçalhos, Lighthouse ≥ 90 e aprovação do dono
-- **Obtained:** público e com os 4 cabeçalhos (E-010). Lighthouse na produção, medianas: 2ª execução (`benchmarkIndex` 1510) desempenho `/pt/` 96, `/en/` 96, `/eo/sobre/` 96, `/pt/projetos/` 95, Fiado 95, contato 97; as outras três categorias 100. 1ª execução (`benchmarkIndex` 972): 89, 95, 75, 92, 88, 97. Falta a conferência do dono (E-012)
-- **Verdict:**
+- **Obtained:** público e com os 4 cabeçalhos (E-010). Lighthouse na produção, medianas: 2ª execução (`benchmarkIndex` 1510) desempenho `/pt/` 96, `/en/` 96, `/eo/sobre/` 96, `/pt/projetos/` 95, Fiado 95, contato 97; as outras três categorias 100. 1ª execução (`benchmarkIndex` 972): 89, 95, 75, 92, 88, 97. Conferência do dono no celular (E-012): "celular ok"
+- **Verdict:** pass

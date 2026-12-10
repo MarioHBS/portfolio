@@ -47,10 +47,11 @@
   - 2026-12-10: o dono autorizou ("pode publicar") e mudou para "Standard Protection" ("salvei a alteração"). Medido às 20:11, sem sessão: o site está público.
 - [x] 13. Conferência pública e Lighthouse na produção (§4.8) — *verified by:* E-010, E-011
   - 2026-12-10: itens 1 a 4 do §4.8 passaram (E-010). Lighthouse: a 1ª execução reprovou no desempenho (`/pt/` 89, `/eo/sobre/` 75, Fiado 88; `benchmarkIndex` mediano 972, máquina lenta); repetida uma vez, como manda o §6, passou (E-011).
-- [ ] 14. **Dono:** conferir no celular, sem login, e o painel de visitas; dizer se o sobrenome na 2ª linha de `og.png` incomoda — *verified by:* E-012
+- [x] 14. **Dono:** conferir no celular, sem login, e o painel de visitas; dizer se o sobrenome na 2ª linha de `og.png` incomoda — *verified by:* E-012
+  - 2026-12-10: o dono respondeu "celular ok". Não pediu mudança em `og.png`.
 
 ## Final check (before closing)
 
-- [ ] Todas as avaliações de `evals.md` resolvidas, com evidência
-- [ ] Ground truth conferida
-- [ ] Nada das etapas anteriores quebrou
+- [x] Todas as avaliações de `evals.md` resolvidas, com evidência
+- [x] Ground truth conferida
+- [x] Nada das etapas anteriores quebrou

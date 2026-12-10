@@ -26,7 +26,8 @@
 | 006   | idioma-esperanto   | done    | —          | Esperanto como 3º idioma (`/eo/`): interface, páginas e os 5 estudos de caso, revisados pelo dono. Q-010 |
 | 007   | curriculo-e-github | done    | —          | Currículo em PDF no Início (pt e en, com variante conservadora), tabela de 6 outros projetos e Python na stack |
 | 008   | seo-a11y-desempenho | done    | —         | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
-| 009   | publicacao          | in progress | —         | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
+| 009   | publicacao          | done    | —          | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
+| 010   | abrir-repositorio  | pending | —          | Checklist no histórico e abertura do repositório. D-009. See backlog.md#abrir-repositorio |
 
 ---
 
@@ -37,7 +38,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| abrir-repositorio   | pending | —          | Checklist no histórico e abertura do repositório. D-009. See backlog.md#abrir-repositorio |
 | dominio-proprio     | pending | —          | Domínio próprio. Q-002. See backlog.md#dominio-proprio |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
 
@@ -47,7 +47,7 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 8    | 1           | 3       | 12    |
+| 9    | 0           | 3       | 12    |
 
 **Last updated:** 2026-12-10 (regenerated from section 5).
 
