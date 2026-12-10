@@ -25,8 +25,14 @@ async function read(file: string) {
     const annotations = await (await pdf.getPage(number)).getAnnotations();
     links.push(...annotations.flatMap((annotation) => (typeof annotation.url === "string" ? [annotation.url] : [])));
   }
-  return { text: squash(text), title: String(info.Title ?? ""), links };
+  return { text: squash(text), title: String(info.Title ?? ""), links, totalPages };
 }
+
+// Endereço público que o currículo leva, no idioma dele (spec 009, §4.2).
+const SITE_LINKS = {
+  "pt-BR": "https://mariohbs.vercel.app/pt/",
+  en: "https://mariohbs.vercel.app/en/",
+} as const;
 
 for (const { source } of CV_FILES) {
   const site = JSON.parse(readFileSync(path.join("content", "site", `${source}.json`), "utf8"));
@@ -42,6 +48,12 @@ for (const { source } of CV_FILES) {
       expect(`${text} ${title}`).not.toMatch(EMAIL);
 
       expect(links.filter((url) => /^(mailto|tel):/i.test(url))).toEqual([]);
+    });
+
+    it("traz o link do site no idioma do currículo e tem 2 páginas", async () => {
+      const { links, totalPages } = await read(file);
+      expect(links).toContain(SITE_LINKS[source]);
+      expect(totalPages).toBe(2);
     });
 
     it("cita o empregador atual uma única vez, com o título e a frase publicados no site", async () => {

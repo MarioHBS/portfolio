@@ -4,18 +4,30 @@
 
 ## Prerequisites
 
-- [ ] Spec está `Status: locked`
-- [ ] Branch `etapa-009-publicacao` ativa
-- [ ] Etapa 008 mesclada na `develop`
+- [x] Spec está `Status: locked`
+- [x] Branch `etapa-009-publicacao` ativa
+- [x] Etapa 008 mesclada na `develop` (`34c3939`)
 
 ## Tasks
 
-- [ ] 1. **Dono, ação externa X1:** adicionar `mariohbs.vercel.app` (§4.6) — *verified by:* E-001
-- [ ] 2. **Dono, ação externa X2:** `SITE_URL` na Vercel (§4.6) — *verified by:* nomes das variáveis no painel; efeito medido na tarefa 8 (E-002)
-- [ ] 3. `LH_BASE_URL` em `lighthouserc.cjs`, provado contra um servidor local (§4.3) — *verified by:* E-006
-- [ ] 4. **Ação externa X3**, PDFs em `content/cv/`, teste do link e leitura do dono (§4.2) — *verified by:* E-003
+- [x] 1. **Dono, ação externa X1:** adicionar `mariohbs.vercel.app` (§4.6) — *verified by:* E-001
+  - 2026-12-10 14:13: o dono adicionou o domínio. `curl -sI https://mariohbs.vercel.app/` → `302` para o login da Vercel; `vercel inspect mariohbs.vercel.app` → deployment de produção `dpl_AwKQEZZPbjWR24vT9ta3vEhoXvcs` (25/11, etapa 001), `Ready`.
+- [x] 2. **Dono, ação externa X2:** `SITE_URL` na Vercel (§4.6) — *verified by:* nomes das variáveis no painel; efeito medido na tarefa 8 (E-002)
+  - 2026-12-10: o dono criou a variável. `vercel env ls --project portfolio` → uma única variável, `SITE_URL`, em Preview e Production.
+- [x] 3. `LH_BASE_URL` em `lighthouserc.cjs`, provado contra um servidor local (§4.3) — *verified by:* E-006
+  - 2026-12-10: com `LH_BASE_URL=http://127.0.0.1:4173/` (barra final de propósito; `python -m http.server` sobre `out/`) mediu `http://127.0.0.1:4173/…` nas 6 URLs e gravou em `.lighthouseci/producao`; sem a variável mediu `out/` e gravou em `.lighthouseci/reports`.
+  - As duas execuções terminaram com `exit 1` por desempenho abaixo de 90. Sem a variável: 80, 74, 84 e 87 em 4 URLs, com `benchmarkIndex` mediano 776 (08/12–09/12 e a execução seguinte: 1221 a 1524), ou seja, máquina lenta no momento. Com a variável: só `/pt/projetos/` (66), em servidor sem compressão. A tarefa 7 precisa do desempenho verde.
+  - `node_modules` não existia na máquina; reinstalado com `npm ci --offline`.
+- [x] 4. **Ação externa X3**, PDFs em `content/cv/`, teste do link e leitura do dono (§4.2) — *verified by:* E-003
+  - 2026-12-10 15:03: X3 autorizada pelo dono. Link inserido na linha 11 de `Curriculo_site_PT.md` e `Resume_site_EN.md`; `build.ps1` com `exit 0`. Por hash, só mudaram esses 2 arquivos e os 8 de `dist/` dos currículos do site. Cópias de antes no scratchpad (`cv-antes/`).
+  - 4 PDFs copiados para `content/cv/` (105715, 93904, 103609 e 91971 bytes). `cv.test.ts`: 16/16; contra os PDFs antigos (`HEAD`), 4 falham. `typecheck` limpo.
+  - 2026-12-10: o dono leu e aprovou os 4 PDFs ("aprovo os quatro, pode commitar").
 - [ ] 5. `npm run build`, conferência de conteúdo, lista do que vai ao ar e links externos (§4.4) — *verified by:* E-004, E-005
-- [ ] 6. `README.md`, `docs/modelo-de-conteudo.md` e ADR-004 Amendment 1 (§4.5) — *verified by:* E-013
+  - 2026-12-10: `conferir-conteudo` **APTO**, sem achado que bloqueie ou peça correção; duas observações (um trecho da página da Biló; capturas do sddkit acessíveis por URL no modo conservador, limitação já registrada).
+  - `out/` só tem o que o §4.4 lista; em `cv/`, os 2 PDFs do modo normal, iguais aos de `content/cv/`.
+  - Links externos das páginas e dos PDFs: 4 com `200` (GitHub ×3, editorabilo.com.br); LinkedIn `999` para cliente automático. Falta o dono conferir o LinkedIn.
+- [x] 6. `README.md`, `docs/modelo-de-conteudo.md` e ADR-004 Amendment 1 (§4.5) — *verified by:* E-013
+  - 2026-12-10: os três atualizados. No ADR-004 a emenda saiu como **Amendment 2**, porque a Amendment 1 já existia (2026-11-26).
 - [ ] 7. `npm run verify` verde — *verified by:* E-007
 - [ ] 8. **Ação externa X4:** push da branch e conferência do preview (canonical, `og:url`, sitemap) — *verified by:* E-002
 - [ ] 9. **Dono:** confirmar que a única variável é `SITE_URL`; mesclar na `develop`; **ação externa X5:** atualizar e enviar a `main` — *verified by:* E-008

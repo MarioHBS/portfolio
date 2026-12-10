@@ -24,6 +24,21 @@ npm run verify
 
 O `verify` termina no Lighthouse (`npm run test:lighthouse`, mediana de 3 execuções no perfil celular, ≥ 90 nas quatro categorias), sobre o `out/` já construído. Os relatórios ficam em `.lighthouseci/`.
 
+## Publicação
+
+- Endereço público: <https://mariohbs.vercel.app>.
+- Na Vercel, `SITE_URL` vale `https://mariohbs.vercel.app` em Production e Preview.
+- Push na `main` publica em produção; push em outra branch gera um preview, que pede login.
+- **Para tirar o site do ar:** no painel da Vercel, em Settings → Deployment Protection → Vercel Authentication, escolha **All Deployments**. O site passa a pedir login. Cópias e páginas já indexadas por terceiros continuam existindo.
+- **Lighthouse na produção** (mesmos limites do `verify`; os relatórios ficam em `.lighthouseci/producao/`):
+
+  ```text
+  Git Bash:    LH_BASE_URL=https://mariohbs.vercel.app npm run test:lighthouse
+  PowerShell:  $env:LH_BASE_URL='https://mariohbs.vercel.app'; npm run test:lighthouse; Remove-Item Env:LH_BASE_URL
+  ```
+
+  Não deixe `LH_BASE_URL` definida na sessão: o `verify` seguinte mediria a produção em vez do `out/`.
+
 ## Variáveis e visitas
 
 - `SITE_URL`: endereço público, usado em canonical, sitemap e Open Graph. Vazio, vale o domínio de produção na Vercel e `http://localhost:3000` fora dela.
