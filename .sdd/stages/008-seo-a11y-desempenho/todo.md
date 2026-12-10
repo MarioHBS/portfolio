@@ -19,10 +19,14 @@
 - [x] 8. Lighthouse no `verify` e no CI; `README.md` (§4.7, §4.8) — *verified by:* E-009, E-017
 - [x] 9. **Dono:** aprovar textos, `og.png` e ícone; rodar `conferir-conteudo` — *verified by:* E-011
 - [x] 10. `npm run verify` verde — *verified by:* E-010
-- [ ] 11. **Dono:** conferir se as variáveis de sistema estão expostas; se não, **ação externa X0** — *verified by:* painel
-- [ ] 12. **Ação externa X1** (dono): ligar o Web Analytics — *verified by:* confirmação do dono
-- [ ] 13. **Ação externa X2** (dono): Node 24.x — *verified by:* `vercel project inspect`
-- [ ] 14. **Ação externa X3** (dono): ligar ao GitHub — *verified by:* Settings → Git, `vercel ls` e `curl` da proteção
+- [x] 11. **Dono:** conferir se as variáveis de sistema estão expostas; se não, **ação externa X0** — *verified by:* painel
+  - Conferido em 2026-12-09 por print do dono: "Enable access to System Environment Variables" já marcada. X0 não foi necessária; nenhuma variável de ambiente cadastrada no projeto
+- [x] 12. **Ação externa X1** (dono): ligar o Web Analytics — *verified by:* confirmação do dono
+  - Ação externa (2026-12-09): painel → Analytics → Enable · executada pelo dono · evidência: resposta "ativei". A coleta só é medida no preview (§4.10)
+- [x] 13. **Ação externa X2** (dono): Node 24.x — *verified by:* `vercel project inspect`
+  - Ação externa (2026-12-09): painel → Node.js Version → 24.x · executada pelo dono · evidência: `vercel project inspect portfolio` mostra `Node.js Version 24.x` (antes, 26.x)
+- [x] 14. **Ação externa X3** (dono): ligar ao GitHub — *verified by:* Settings → Git, `vercel ls` e `curl` da proteção
+  - Ação externa (2026-12-09): painel → Settings → Git → Connect `MarioHBS/portfolio` · executada pelo dono · evidência: API do projeto (só leitura) mostra `type github`, `MarioHBS/portfolio`, `productionBranch main`, `ssoProtection all`, Node 24.x, Web Analytics ligado; `vercel ls` sem deploy novo; os 3 endereços de produção respondem 302 sem sessão
 - [ ] 15. **Ação externa X4:** push da branch — *verified by:* `git ls-remote`, `vercel ls`, log do build, `curl`, `gh run list` (E-012, E-016)
 - [ ] 16. Conferência no preview (§4.10) — *verified by:* E-013
 - [ ] 17. **Dono:** conferir o preview no celular e o painel de visitas — *verified by:* E-014, E-015
