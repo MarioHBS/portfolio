@@ -9,7 +9,7 @@ const FIXTURE_ROOT = "tests/fixtures/content-valid";
 // `content` fixa a pasta de conteúdo de cada variante: nenhuma herda `SITE_CONTENT_DIR` do shell.
 // `fixturePublic`: só a fixture traz capturas fora de `public/`; o conteúdo real usa as de `public/`.
 const VARIANTS = {
-  fixture: { dist: "out-fixture", conservative: "false", content: `${FIXTURE_ROOT}/content`, fixturePublic: true },
+  fixture: { analytics: "true", dist: "out-fixture", conservative: "false", content: `${FIXTURE_ROOT}/content`, fixturePublic: true },
   "fixture-conservative": {
     dist: "out-fixture-conservative",
     conservative: "true",
@@ -32,6 +32,11 @@ const result = spawnSync(process.execPath, ["node_modules/next/dist/bin/next", "
   stdio: "inherit",
   env: {
     ...process.env,
+    // Fixos para o resultado não depender do shell (spec 008, §4.5).
+    VERCEL: "",
+    VERCEL_PROJECT_PRODUCTION_URL: "",
+    SITE_URL: "https://exemplo.test",
+    SITE_ANALYTICS: variant.analytics ?? "false",
     SITE_CONTENT_DIR: variant.content,
     SITE_CONSERVATIVE_MODE: variant.conservative,
     NEXT_DIST_DIR: variant.dist,

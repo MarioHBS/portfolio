@@ -44,9 +44,9 @@
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
 - **State:** SPECIFYING
-- **Active stage:** 008-seo-a11y-desempenho
-- **Next action:** load the sdd-specify skill (antes: o dono confirma a criação da skill de ação externa)
-- **Last updated:** 2026-12-07
+- **Active stage:** 009-publicacao
+- **Next action:** load the sdd-specify skill
+- **Last updated:** 2026-12-10
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -121,6 +121,7 @@
 | D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação em todos os idiomas, Lighthouse ≥ 90). | 2026-11-25 |  |
 | D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
 | D-012 | Modo conservador do site | Padrão: não conservador (frase sobre IA na página Sobre e sddkit em destaque). A variável de ambiente `SITE_CONSERVATIVE_MODE=true`, definida na Vercel e lida no build, omite a frase sobre IA e o destaque do sddkit; mudar exige redeploy (detalhe no ADR-007) | O dono quer poder ligar e desligar a versão conservadora sem mexer no código, mantendo o site estático; resolve a Q-006. | 2026-11-26 | [ADR-007](decisions/ADR-007-modo-conservador-do-site-por-variavel-de-ambiente-site-conse.md) |
+| D-013 | Métrica de acesso | Vercel Web Analytics: sem cookies, servido pelo próprio domínio, só em build na Vercel e declarado no rodapé (spec 008, §4.5) | O dono quer ver as visitas (Q-008); compatível com a D-011. | 2026-12-08 |  |
 
 ---
 
@@ -141,9 +142,9 @@
 | Q-005 | (bloqueia a etapa conteudo-destaques) Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro. | no | resolved (2026-11-27: PIBIC 2011–2014; Smart Mobile Pro: Android 06–10/2018 e CTO do K Entre Nós desde 01/2026; App 60+ 2023–2024) |
 | Q-006 | (bloqueia a etapa paginas-base) Versão conservadora do site (sem destaque a IA e ao sddkit) ou isso fica só no currículo? | no | resolved (D-012) |
 | Q-007 | (bloqueia a etapa conteudo-destaques) Haverá demonstrações ao vivo (APK, site no ar) para K Entre Nós, Fiado e Biló? | no | resolved (2026-11-27: demo do Biló em editorabilo.com.br; Fiado sem endereço, com capturas) |
-| Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | open |
+| Q-008 | (bloqueia a etapa seo-a11y-desempenho) Métrica de acesso: nenhuma, ou uma solução sem cookies declarada na página? | no | resolved (2026-12-08: o dono quer ver as visitas; D-013) |
 | Q-009 | (bloqueia a etapa publicacao) Qual e-mail público de contato e qual URL do LinkedIn o site deve exibir? | no | resolved (informados pelo dono em 2026-11-26; Emenda 1 da 003) |
-| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? | no | resolved (2026-12-04: o dono revisa e eu faço o rascunho e as checagens; tudo vira eo, sem fallback; botão EO com nome "Esperanto"; a raiz detecta eo; ADR-008 supera o ADR-006) |
+| Q-010 | (bloqueia a etapa idioma-esperanto) O dono quer o Esperanto como 3º idioma do site (2026-12-04). Quem revisa a tradução, tudo vira eo ou só o essencial, e como o seletor nomeia o idioma? | no | resolved (2026-12-04: o dono revisa e eu faço o rascunho e as checagens; tudo vira eo, sem fallback; botão EO com nome "Esperanto"; a raiz detecta eo; ADR-008 supera o ADR-006; 2026-12-08: nome acessível passa a 'EO – Esperanto', ADR-008 Amendment 1) |
 
 ---
 
@@ -206,7 +207,8 @@
 | 005 | conteudo-destaques | done | — | |
 | 006 | idioma-esperanto | done | — | |
 | 007 | curriculo-e-github | done | — | |
-| 008 | seo-a11y-desempenho | pending | — | |
+| 008 | seo-a11y-desempenho | done | — | |
+| 009 | publicacao | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -230,7 +232,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| publicacao | pending | — | Publicação; Origin: escopo-original | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 
 ---
@@ -250,6 +251,7 @@
 | 2026-11-27         | 2026-11-27   | Q-003, Q-004, Q-005 e Q-007 resolvidas; composição dos destaques mudou | `CHANGELOG.md`  |
 | 2026-12-04         | 2026-12-04   | Esperanto como 3º idioma: Q-010 resolvida; D-002, D-003 e D-010 ajustadas; ADR-008 supera o ADR-006 | `CHANGELOG.md`  |
 | 2026-12-07         | 2026-12-07   | Currículo entra no modelo de conteúdo e no modo conservador (ADR-002 e ADR-007) | `CHANGELOG.md`  |
+| 2026-12-08         | 2026-12-08   | Q-008 resolvida e D-013 (métrica de acesso) | `CHANGELOG.md`  |
 
 ---
 

@@ -45,3 +45,7 @@ Escolhas do dono em 2026-12-04 (Q-010):
 - Fica mais difícil: cada texto novo passa a ter três versões e uma delas depende de revisão humana do dono; toda etapa futura que lista idiomas (PDFs do currículo, `hreflang`, `canonical`, sitemap, Open Graph) precisa incluir `eo` ou decidir por escrito o que fazer com ele; o 404 estático e a raiz passam a listar três idiomas.
 - Rever se: a revisão do Esperanto se mostrar um custo contínuo alto (então reduzir o escopo com um novo registro que supere este) ou se o Esperanto virar obrigação de manutenção de todo texto novo sem alguém que o revise.
 - Efeito sobre outras decisões: D-003 passa a listar `eo` nos arquivos por idioma; D-010 ("dois idiomas") lê-se "todos os idiomas do site".
+
+## Amendment 1 — 2026-12-08 (etapa 008)
+
+O nome acessível dos botões de idioma passa a começar pelo texto visível: "PT – Português", "EN – English" e "EO – Esperanto". Motivo: WCAG 2.5.3 (o nome precisa conter o rótulo visível). Escolha do dono em 2026-12-08. O texto visível, o `lang` do link e o resto da decisão não mudam.

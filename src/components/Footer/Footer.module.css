@@ -20,6 +20,11 @@
   margin: 0;
 }
 
+.note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;

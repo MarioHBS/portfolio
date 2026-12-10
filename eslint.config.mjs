@@ -21,6 +21,8 @@ const config = [
       "node_modules/**",
       "next-env.d.ts",
       "playwright-report/**",
+      ".lighthouseci/**",
+      "lighthouserc.cjs",
       "test-results/**",
     ],
   },

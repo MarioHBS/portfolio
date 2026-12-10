@@ -7,6 +7,7 @@ import ProjectRow from "@/components/ProjectRow/ProjectRow";
 import ProjectsExplorer, { type ExplorerItem } from "@/components/ProjectsExplorer/ProjectsExplorer";
 import { loadProjects } from "@/content/load";
 import type { Project } from "@/content/schema";
+import { pageMetadata } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import styles from "./page.module.css";
 
@@ -14,16 +15,18 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Projects" });
-  return { title: t("title") };
+  const meta = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "/projetos/", title: t("title"), description: meta("description.projects") });
 }
 
-function toItem(project: Project): ExplorerItem {
+function toItem(project: Project, eager = false): ExplorerItem {
   return {
     id: project.slug,
     areas: project.areas,
     type: project.type,
-    node: project.featured ? <ProjectCard project={project} /> : <ProjectRow project={project} />,
+    node: project.featured ? <ProjectCard project={project} eager={eager} /> : <ProjectRow project={project} />,
   };
 }
 
@@ -44,8 +47,8 @@ export default async function ProjectsPage({ params }: Props) {
         <>
           <p>{t("intro")}</p>
           <ProjectsExplorer
-            cards={projects.filter((project) => project.featured).map(toItem)}
-            rows={projects.filter((project) => !project.featured).map(toItem)}
+            cards={projects.filter((project) => project.featured).map((project, index) => toItem(project, index === 0))}
+            rows={projects.filter((project) => !project.featured).map((project) => toItem(project))}
           />
         </>
       )}

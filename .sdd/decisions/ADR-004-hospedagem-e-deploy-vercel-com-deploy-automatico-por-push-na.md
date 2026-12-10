@@ -1,12 +1,12 @@
 ---
 id: ADR-004
-status: aceita
+status: implementada
 date: 2026-11-25
 stage:
 decision: D-005
 supersedes: []
 superseded_by: []
-implemented_in:
+implemented_in: 008-seo-a11y-desempenho
 reconstructed: false
 source: discovery.json
 ---

@@ -4,8 +4,14 @@ import type { Project } from "@/content/schema";
 import { Link } from "@/i18n/navigation";
 import styles from "./ProjectCard.module.css";
 
+type Props = {
+  project: Project;
+  /** Capa visível já na abertura da página: carrega de imediato, para não atrasar o LCP. */
+  eager?: boolean;
+};
+
 /** Cartão de projeto: capa, título (que é o link para o estudo de caso), resumo, áreas e stack. */
-export default async function ProjectCard({ project }: { project: Project }) {
+export default async function ProjectCard({ project, eager = false }: Props) {
   const areas = await getTranslations("Areas");
   const cover = project.screenshots[0];
 
@@ -17,6 +23,8 @@ export default async function ProjectCard({ project }: { project: Project }) {
           width={cover.width}
           height={cover.height}
           alt={cover.alt}
+          loading={eager ? "eager" : "lazy"}
+          fetchPriority={eager ? "high" : undefined}
           sizes="(min-width: 48rem) 22rem, 100vw"
           className={styles.cover}
         />

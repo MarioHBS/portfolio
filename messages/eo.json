@@ -1,6 +1,11 @@
 {
   "Metadata": {
-    "title": "Mário Henrique Braga Santos · Programisto Full-Stack / Backend"
+    "title": "Mário Henrique Braga Santos · Programisto Full-Stack / Backend",
+    "description": {
+      "projects": "Projektoj de Mário Santos, kun kazesploradoj kaj klarigitaj teknikaj decidoj.",
+      "about": "Kronologio, labormaniero kaj teknologioj de Mário Santos, kun la projektoj, kiuj ilin pruvas.",
+      "contact": "Kiel kontakti Mário Santos: retpoŝto kaj profesiaj profiloj."
+    }
   },
   "Common": {
     "siteName": "Mário Santos",
@@ -21,7 +26,9 @@
       "dark": "Malhela"
     },
     "footer": {
-      "copyright": "© {year} {name}"
+      "copyright": "© {year} {name}",
+      "analytics": "Vizitoj estas kalkulataj sen kuketoj, per Vercel Web Analytics.",
+      "analyticsDetails": "Kio estas kolektata"
     },
     "external": "(malfermiĝas en nova langeto)",
     "links": {

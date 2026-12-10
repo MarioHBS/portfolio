@@ -6,6 +6,7 @@ import EmailLink from "@/components/EmailLink/EmailLink";
 import ExternalLink from "@/components/ExternalLink/ExternalLink";
 import { encodeEmail } from "@/content/email";
 import { loadSite } from "@/content/load";
+import { pageMetadata } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
 import styles from "./page.module.css";
 
@@ -13,8 +14,10 @@ type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Contact" });
-  return { title: t("title") };
+  const meta = await getTranslations({ locale, namespace: "Metadata" });
+  return pageMetadata({ locale, path: "/contato/", title: t("title"), description: meta("description.contact") });
 }
 
 export default async function ContactPage({ params }: Props) {

@@ -9,6 +9,7 @@ import { loadProjects } from "@/content/load";
 import { describePeriod } from "@/content/period";
 import type { Project } from "@/content/schema";
 import { splitBody } from "@/content/sections";
+import { pageMetadata } from "@/i18n/metadata";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import styles from "./page.module.css";
@@ -48,7 +49,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const project = await findCaseStudy(locale, slug);
-  return project ? { title: project.title } : {};
+  if (!project) return {};
+  return pageMetadata({ locale, path: `/projetos/${slug}/`, title: project.title, description: project.summary });
 }
 
 export default async function CaseStudyPage({ params }: Props) {
