@@ -43,9 +43,9 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 009-publicacao
-- **Next action:** implement the active stage following stages/009-publicacao/spec.md
+- **State:** SPECIFYING
+- **Active stage:** 010-abrir-repositorio
+- **Next action:** load the sdd-specify skill
 - **Last updated:** 2026-12-10
 
 > States and flow are in `README.md`. No production code while the state is
@@ -208,7 +208,8 @@
 | 006 | idioma-esperanto | done | — | |
 | 007 | curriculo-e-github | done | — | |
 | 008 | seo-a11y-desempenho | done | — | |
-| 009 | publicacao | in progress | — | |
+| 009 | publicacao | done | — | |
+| 010 | abrir-repositorio | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -232,7 +233,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| abrir-repositorio | pending | — | Checklist no histórico e abertura do repositório; depois da 009 | |
 | dominio-proprio | pending | — | Domínio próprio (Q-002); depois da 009 | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 

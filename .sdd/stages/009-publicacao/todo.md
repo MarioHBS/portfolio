@@ -35,15 +35,23 @@
 - [x] 8. **Ação externa X4:** push da branch e conferência do preview (canonical, `og:url`, sitemap) — *verified by:* E-002
   - 2026-12-10: o dono informou o push e o preview. `git ls-remote` → `ad82450` na branch; `main` remota sem mudança (`aa20933`). Preview `https://portfolio-kg5dmik6c-mariohbs-projects.vercel.app` (`dpl_EQBmf7qXq9t2ToCZ9QE5FgJL4FVr`), `Ready`, `302` sem login.
   - No navegador do dono: canonical, `og:url`, `og:image`, hreflang, sitemap (27 URLs) e robots em `https://mariohbs.vercel.app`; PDF novo (105715 bytes) baixa; a página da Biló traz a frase nova.
-- [ ] 9. **Dono:** confirmar que a única variável é `SITE_URL`; mesclar na `develop`; **ação externa X5:** atualizar e enviar a `main` — *verified by:* E-008
-- [ ] 10. Conferência da produção ainda protegida (§4.7) — *verified by:* E-009
-- [ ] 11. **Dono, ação externa X6:** redirecionar o domínio antigo — *verified by:* `curl -sI` no domínio antigo (E-010)
-- [ ] 12. **Dono, ação externa X7:** responder `publicar` e mudar para "Standard Protection" — *verified by:* E-010
-- [ ] 13. Conferência pública e Lighthouse na produção (§4.8) — *verified by:* E-010, E-011
-- [ ] 14. **Dono:** conferir no celular, sem login, e o painel de visitas; dizer se o sobrenome na 2ª linha de `og.png` incomoda — *verified by:* E-012
+- [x] 9. **Dono:** confirmar que a única variável é `SITE_URL`; mesclar na `develop`; **ação externa X5:** atualizar e enviar a `main` — *verified by:* E-008
+  - 2026-12-10: o dono autorizou ("sim, pode atualizar a main e fazer o push"), com a única variável `SITE_URL` (conferida por `vercel env ls`). Mesclada na `develop` e `main` por fast-forward: **SHA enviado `0b2012b9af0121896a268425b7bfa775fdf64b64`** (antes `aa20933`).
+  - Produção `dpl_FFnJQasfr3UxDDGS6pyABUosQVPC`, `Ready`, commit `0b2012b`, com `npm ci` no log. `mariohbs.vercel.app` e `portfolio-mariohbs-projects.vercel.app` → `302` sem login.
+  - Divergência: `portfolio-steel-omega-94.vercel.app` responde `404 DEPLOYMENT_NOT_FOUND` e não está mais entre os domínios do deployment.
+- [x] 10. Conferência da produção ainda protegida (§4.7) — *verified by:* E-009
+  - 2026-12-10: as 6 passaram, no navegador do dono (checklist, cenário 4).
+- [x] 11. **Dono, ação externa X6:** redirecionar o domínio antigo — *verified by:* `curl -sI` no domínio antigo (E-010)
+  - 2026-12-10: como o domínio antigo tinha saído do projeto, o dono o adicionou de novo com redirecionamento 308 para `mariohbs.vercel.app` (print do painel). Medido: `302` para o login enquanto protegido, como o §4.8 prevê; o `308` é conferido depois da X7.
+- [x] 12. **Dono, ação externa X7:** responder `publicar` e mudar para "Standard Protection" — *verified by:* E-010
+  - 2026-12-10: o dono autorizou ("pode publicar") e mudou para "Standard Protection" ("salvei a alteração"). Medido às 20:11, sem sessão: o site está público.
+- [x] 13. Conferência pública e Lighthouse na produção (§4.8) — *verified by:* E-010, E-011
+  - 2026-12-10: itens 1 a 4 do §4.8 passaram (E-010). Lighthouse: a 1ª execução reprovou no desempenho (`/pt/` 89, `/eo/sobre/` 75, Fiado 88; `benchmarkIndex` mediano 972, máquina lenta); repetida uma vez, como manda o §6, passou (E-011).
+- [x] 14. **Dono:** conferir no celular, sem login, e o painel de visitas; dizer se o sobrenome na 2ª linha de `og.png` incomoda — *verified by:* E-012
+  - 2026-12-10: o dono respondeu "celular ok". Não pediu mudança em `og.png`.
 
 ## Final check (before closing)
 
-- [ ] Todas as avaliações de `evals.md` resolvidas, com evidência
-- [ ] Ground truth conferida
-- [ ] Nada das etapas anteriores quebrou
+- [x] Todas as avaliações de `evals.md` resolvidas, com evidência
+- [x] Ground truth conferida
+- [x] Nada das etapas anteriores quebrou

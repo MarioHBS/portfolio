@@ -212,7 +212,7 @@ See evals.md.
 | `lhci` mede um endereço sem `staticDistDir` (testar contra servidor local) | executor | tarefa 3 | sim, 2026-12-10 |
 | O build do preview usa `SITE_URL` | executor | após X4 | sim, 2026-12-10 |
 | Os 4 PDFs continuam com 2 páginas | executor | após X3 | sim, 2026-12-10 |
-| "Standard Protection" deixa os domínios de produção públicos e o resto protegido | executor | após X7 | |
+| "Standard Protection" deixa os domínios de produção públicos e o resto protegido | executor | após X7 | `mariohbs.vercel.app` público; o resto `302`, inclusive `portfolio-mariohbs-projects.vercel.app`, 2026-12-10 |
 
 ---
 

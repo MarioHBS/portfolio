@@ -16,11 +16,16 @@
   - 2026-12-10: com a variável, URLs `http://127.0.0.1:4173/…` e relatórios em `.lighthouseci/producao`; sem ela, `out/` e `.lighthouseci/reports`. Os limites de desempenho falharam nas duas (detalhe no `todo.md`, tarefa 3); eles são cobrados em E-007 e E-011.
 - [x] E-007 — `npm run verify` verde em Node 24, de `P:\` — type: test — phase: build — evidence: saída
   - 2026-12-10: `exit 0` sobre `8fca1a3` (números no `todo.md`, tarefa 7).
-- [ ] E-008 — `origin/main` está no SHA mesclado em X5 (registrado no `todo.md`) e a produção está `Ready` desse commit, com `npm ci` no log — type: inspection — phase: close — evidence: `git ls-remote`, `vercel ls`, log do build
-- [ ] E-009 — antes de publicar, as 6 conferências do §4.7 passam — type: inspection — phase: close — evidence: anotada no checklist
-- [ ] E-010 — depois de publicar, os itens 1 a 4 do §4.8 passam — type: inspection — phase: close — evidence: saída do `curl` e `vercel ls`
-- [ ] E-011 — Lighthouse na produção: mediana ≥ 90 nas quatro categorias nas 6 URLs — type: test — phase: close — evidence: saída e notas no checklist
-- [ ] E-012 — o dono confere no celular, sem login, os 3 idiomas, o currículo, o e-mail, o LinkedIn e a visita no painel — type: inspection — phase: close — evidence: confirmação do dono
+- [x] E-008 — `origin/main` está no SHA mesclado em X5 (registrado no `todo.md`) e a produção está `Ready` desse commit, com `npm ci` no log — type: inspection — phase: close — evidence: `git ls-remote`, `vercel ls`, log do build
+  - 2026-12-10: `git ls-remote` → `0b2012b`; produção `Ready` desse commit; `npm ci` no log do build.
+- [x] E-009 — antes de publicar, as 6 conferências do §4.7 passam — type: inspection — phase: close — evidence: anotada no checklist
+  - 2026-12-10: as 6 passaram (checklist, cenário 4).
+- [x] E-010 — depois de publicar, os itens 1 a 4 do §4.8 passam — type: inspection — phase: close — evidence: saída do `curl` e `vercel ls`
+  - 2026-12-10 20:11, sem sessão: `/`, `/pt/`, `/en/`, `/eo/`, sitemap, robots e os 2 PDFs `200`; os 4 cabeçalhos, sem `X-Robots-Tag`; previews, deploys (inclusive o da etapa 001) e apelidos `git-*` e do time `302`; `portfolio-steel-omega-94` → `308` para `mariohbs.vercel.app`.
+- [x] E-011 — Lighthouse na produção: mediana ≥ 90 nas quatro categorias nas 6 URLs — type: test — phase: close — evidence: saída e notas no checklist
+  - 2026-12-10, 2ª execução (`exit 0`): desempenho 95 a 97, acessibilidade, boas práticas e SEO 100 nas 6 URLs (checklist, cenário 5).
+- [x] E-012 — o dono confere no celular, sem login, os 3 idiomas, o currículo, o e-mail, o LinkedIn e a visita no painel — type: inspection — phase: close — evidence: confirmação do dono
+  - 2026-12-10: o dono conferiu no celular, sem login, e respondeu "celular ok".
 - [x] E-013 — `README.md`, `docs/modelo-de-conteudo.md` e o ADR-004 trazem o que o §4.5 pede — type: inspection — phase: build — evidence: leitura dos arquivos
   - 2026-12-10: README, seção "Publicação"; modelo de conteúdo, "Currículo em PDF"; ADR-004, Amendment 2.
 - [x] E-014 (added during implementation) — a página da Biló, nos 3 idiomas, não menciona o trecho retirado, e o dono leu a frase nova, inclusive em Esperanto — type: inspection — phase: build — evidence: `git diff`, `out/` e resposta do dono
