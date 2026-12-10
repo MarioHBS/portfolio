@@ -43,9 +43,9 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** SPECIFYING
+- **State:** IMPLEMENTING
 - **Active stage:** 009-publicacao
-- **Next action:** load the sdd-specify skill
+- **Next action:** implement the active stage following stages/009-publicacao/spec.md
 - **Last updated:** 2026-12-10
 
 > States and flow are in `README.md`. No production code while the state is
@@ -91,7 +91,7 @@
 - **Authentication / authorization:** não se aplica; não há login nem área privada (D-011).
 - **Error handling and logging:** não se aplica no servidor (site estático); a página 404 é amigável e não há log de acesso com dado pessoal (D-011).
 - **Testing — minimum policy:** Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI com ≥ 90 nas quatro categorias no celular, ESLint e markdownlint (D-010).
-- **External constraints (budget, deadlines, compliance, locale):** hospedagem gratuita na Vercel (D-005); sem cookies de rastreio nem scripts ou fontes de terceiros por padrão; WCAG 2.2 AA nos dois temas; layout a partir de 360 px; repositório privado até a etapa publicacao (D-009); sem prazo nem orçamento definidos.
+- **External constraints (budget, deadlines, compliance, locale):** hospedagem gratuita na Vercel (D-005); sem cookies de rastreio nem scripts ou fontes de terceiros por padrão; WCAG 2.2 AA nos dois temas; layout a partir de 360 px; repositório privado até a etapa abrir-repositorio (D-009); sem prazo nem orçamento definidos.
 
 ---
 
@@ -117,7 +117,7 @@
 | D-006 | Tema claro e escuro | Segue a preferência do sistema na primeira visita, com botão para alternar entre claro, escuro e sistema, e escolha lembrada; sem flash de tema errado no carregamento; contraste WCAG AA conferido nos dois temas; paleta, tipografia e layout vêm da direção C (decisão de direção visual) | Cumpre o RF-07 (respeitar o sistema) e dá controle ao visitante. | 2026-11-25 |  |
 | D-007 | Direção visual do MVP (design system) | Direção C, faixa azul: faixa azul cheia no topo do Início com posicionamento e Ficha resumida ao lado; resto neutro, botões em pílula, cantos de 12 px; Space Grotesk e Inter autohospedadas. Paletas e valores completos no ADR-005 | Escolhida entre três direções prototipadas; mantém o azul do currículo, é sóbria para recrutadores; contraste AA nos dois temas. | 2026-11-25 | [ADR-005](decisions/ADR-005-direcao-visual-do-mvp-design-system-direcao-c-faixa-azul-fai.md) |
 | D-008 | Contato | Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio | Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve a questão do formulário de contato (Q-004 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
-| D-009 | Visibilidade do repositório | Repositório privado até a etapa publicacao; só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
+| D-009 | Visibilidade do repositório | Repositório privado até a etapa abrir-repositorio (emenda 2026-12-10); só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
 | D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação em todos os idiomas, Lighthouse ≥ 90). | 2026-11-25 |  |
 | D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
 | D-012 | Modo conservador do site | Padrão: não conservador (frase sobre IA na página Sobre e sddkit em destaque). A variável de ambiente `SITE_CONSERVATIVE_MODE=true`, definida na Vercel e lida no build, omite a frase sobre IA e o destaque do sddkit; mudar exige redeploy (detalhe no ADR-007) | O dono quer poder ligar e desligar a versão conservadora sem mexer no código, mantendo o site estático; resolve a Q-006. | 2026-11-26 | [ADR-007](decisions/ADR-007-modo-conservador-do-site-por-variavel-de-ambiente-site-conse.md) |
@@ -136,7 +136,7 @@
 | ID    | Question                     | Blocks the gate? | Status |
 |-------|------------------------------|------------------|--------|
 | Q-001 | (bloqueia a etapa vitrine-dinamica) Pós-MVP: qual será o conjunto de recursos dinâmicos da vitrine (animações de entrada, interações, demonstrações vivas dos projetos)? Fica para a etapa vitrine-dinamica, depois do MVP, e precisa respeitar prefers-reduced-motion, Lighthouse ≥ 90 e WCAG AA. | no | open |
-| Q-002 | (bloqueia a etapa publicacao) Domínio próprio (ex.: nome.dev) ou o subdomínio da Vercel? | no | open |
+| Q-002 | (bloqueia a etapa publicacao) Domínio próprio (ex.: nome.dev) ou o subdomínio da Vercel? | no | resolved (2026-12-10: publica em mariohbs.vercel.app; domínio próprio depois, mariohbs.dev.br ou mariohbs.dev) |
 | Q-003 | (bloqueia a etapa conteudo-destaques) Quais projetos de cliente têm autorização para aparecer (Antologias Biló? App 60+?) | no | resolved (2026-11-27: autorizados Antologias Biló, App 60+, IESM e Reserva Lugar. K Entre Nós fora dos projetos: só o cargo de CTO na linha do tempo, sem código, arquitetura, funcionalidade não lançada, dado comercial ou material não público, e com o texto mostrado antes à empresa. 5º destaque: sddkit) |
 | Q-004 | (bloqueia a etapa conteudo-destaques) Entram os trabalhos de ML/dados (Article CO2, Moodle ML XAI, InterSCity)? Dependem do contexto (pós, laboratório, curso) e de haver artigo publicado. | no | resolved (2026-11-27: ficam fora por ora) |
 | Q-005 | (bloqueia a etapa conteudo-destaques) Anos exatos de PIBIC, App 60+ (Centelha) e vínculo atual com a Smart Mobile Pro. | no | resolved (2026-11-27: PIBIC 2011–2014; Smart Mobile Pro: Android 06–10/2018 e CTO do K Entre Nós desde 01/2026; App 60+ 2023–2024) |
@@ -208,7 +208,7 @@
 | 006 | idioma-esperanto | done | — | |
 | 007 | curriculo-e-github | done | — | |
 | 008 | seo-a11y-desempenho | done | — | |
-| 009 | publicacao | pending | — | |
+| 009 | publicacao | in progress | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -232,6 +232,8 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
+| abrir-repositorio | pending | — | Checklist no histórico e abertura do repositório; depois da 009 | |
+| dominio-proprio | pending | — | Domínio próprio (Q-002); depois da 009 | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 
 ---
@@ -252,6 +254,7 @@
 | 2026-12-04         | 2026-12-04   | Esperanto como 3º idioma: Q-010 resolvida; D-002, D-003 e D-010 ajustadas; ADR-008 supera o ADR-006 | `CHANGELOG.md`  |
 | 2026-12-07         | 2026-12-07   | Currículo entra no modelo de conteúdo e no modo conservador (ADR-002 e ADR-007) | `CHANGELOG.md`  |
 | 2026-12-08         | 2026-12-08   | Q-008 resolvida e D-013 (métrica de acesso) | `CHANGELOG.md`  |
+| 2026-12-10         | 2026-12-10   | Publicação separada da abertura do repositório (D-009 emendada); Q-002 resolvida | `CHANGELOG.md`  |
 
 ---
 
