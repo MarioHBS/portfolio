@@ -43,5 +43,5 @@
 - **Executed:**
 - **Call / action:** textos e imagens; preview no celular; painel de visitas
 - **Expected:** aprovação
-- **Obtained:** E-011 (2026-12-09): o dono respondeu "por enqanto pode deixar assim, prossiga" aos 5 textos, `og.png` e ícone, com o aviso de que o sobrenome fica sozinho na 2ª linha de `og.png`; `conferir-conteudo` deu APTO. E-014 e E-015 aguardam o preview
-- **Verdict:** em aberto (E-014, E-015)
+- **Obtained:** E-011 (2026-12-09): o dono respondeu "por enqanto pode deixar assim, prossiga" aos 5 textos, `og.png` e ícone, com o aviso de que o sobrenome fica sozinho na 2ª linha de `og.png`; `conferir-conteudo` deu APTO. E-014 e E-015 (2026-12-10): pedida a conferência de `/pt/`, `/en/` e `/eo/` no celular, do download do currículo e das visitas no painel (filtro Preview); o dono respondeu "ok"
+- **Verdict:** pass

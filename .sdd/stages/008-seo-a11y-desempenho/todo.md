@@ -31,10 +31,11 @@
   - Ação externa (2026-12-10): `git push -u origin etapa-008-seo-a11y-desempenho` · pedida ao dono; o push não foi executado pelo executor, o dono informou o preview gerado · evidência: `git ls-remote` igual ao local (`1c43587`); preview `https://portfolio-idr77awhs-mariohbs-projects.vercel.app` Ready; log com `npm ci`; preview e produção 302 sem sessão; `gh run list` vazio. A linha `Co-Authored-By` não bloqueou o deploy
 - [x] 16. Conferência no preview (§4.10) — *verified by:* E-013
   - 2026-12-10, pelo navegador do dono (Brave): ver cenário 4 do checklist
-- [ ] 17. **Dono:** conferir o preview no celular e o painel de visitas — *verified by:* E-014, E-015
+- [x] 17. **Dono:** conferir o preview no celular e o painel de visitas — *verified by:* E-014, E-015
+  - Confirmado pelo dono em 2026-12-10 ("ok")
 
 ## Final check (before closing)
 
-- [ ] Todas as avaliações de `evals.md` resolvidas, com evidência
-- [ ] Ground truth conferida
-- [ ] Nada das etapas anteriores quebrou
+- [x] Todas as avaliações de `evals.md` resolvidas, com evidência
+- [x] Ground truth conferida
+- [x] Nada das etapas anteriores quebrou

@@ -17,6 +17,8 @@
 - [ ] Conferir os links externos com rel="noopener noreferrer"
 - [ ] Configurar o domínio e publicar em produção
 - [ ] Definir `SITE_URL` com o domínio escolhido, voltar a proteção para "Standard Protection" e medir o Lighthouse na produção (etapa 008)
+- [ ] GitHub Actions bloqueado na conta (etapa 008, E-016): liberar ou registrar que o `verify` local é a barreira; ao rodar, conferir o `lhci` no `ubuntu-latest`
+- [ ] Conferir se o sobrenome sozinho na 2ª linha de `og.png` incomoda (aceito "por enquanto" na etapa 008)
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
 - [ ] Antes de abrir o repositório, tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós e as menções a projeto de cliente sem autorização (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 

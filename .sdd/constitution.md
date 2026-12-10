@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 008-seo-a11y-desempenho
-- **Next action:** implement the active stage following stages/008-seo-a11y-desempenho/spec.md
-- **Last updated:** 2026-12-09
+- **State:** SPECIFYING
+- **Active stage:** 009-publicacao
+- **Next action:** load the sdd-specify skill
+- **Last updated:** 2026-12-10
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -207,7 +207,8 @@
 | 005 | conteudo-destaques | done | — | |
 | 006 | idioma-esperanto | done | — | |
 | 007 | curriculo-e-github | done | — | |
-| 008 | seo-a11y-desempenho | in progress | — | |
+| 008 | seo-a11y-desempenho | done | — | |
+| 009 | publicacao | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -231,7 +232,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| publicacao | pending | — | Publicação; Origin: escopo-original | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 
 ---
