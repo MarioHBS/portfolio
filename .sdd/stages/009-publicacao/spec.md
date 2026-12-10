@@ -209,9 +209,9 @@ See evals.md.
 | Measurement | Owner | When | Outcome |
 | --- | --- | --- | --- |
 | `mariohbs.vercel.app` está livre | dono | em X1 | 404 `DEPLOYMENT_NOT_FOUND` em 2026-12-10 |
-| `lhci` mede um endereço sem `staticDistDir` (testar contra servidor local) | executor | tarefa 3 | |
-| O build do preview usa `SITE_URL` | executor | após X4 | |
-| Os 4 PDFs continuam com 2 páginas | executor | após X3 | |
+| `lhci` mede um endereço sem `staticDistDir` (testar contra servidor local) | executor | tarefa 3 | sim, 2026-12-10 |
+| O build do preview usa `SITE_URL` | executor | após X4 | sim, 2026-12-10 |
+| Os 4 PDFs continuam com 2 páginas | executor | após X3 | sim, 2026-12-10 |
 | "Standard Protection" deixa os domínios de produção públicos e o resto protegido | executor | após X7 | |
 
 ---

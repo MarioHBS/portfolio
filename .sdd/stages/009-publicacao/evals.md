@@ -4,7 +4,8 @@
 
 - [x] E-001 — `mariohbs.vercel.app` está no projeto como domínio de produção e, antes de publicar, não responde 200 sem sessão — type: inspection — phase: build — evidence: `vercel inspect` e `curl -sI`
   - 2026-12-10: `302` para o login; `vercel inspect` resolve o domínio para o deployment de produção `dpl_AwKQEZZPbjWR24vT9ta3vEhoXvcs`.
-- [ ] E-002 — o preview da branch usa `https://mariohbs.vercel.app` em canonical, `og:url`, `og:image` e sitemap — type: inspection — phase: build — evidence: navegador do dono
+- [x] E-002 — o preview da branch usa `https://mariohbs.vercel.app` em canonical, `og:url`, `og:image` e sitemap — type: inspection — phase: build — evidence: navegador do dono
+  - 2026-12-10: no preview de `ad82450`, em `/pt/`, `/en/`, `/eo/`, página da Biló, sitemap e robots, todos os endereços absolutos são de `https://mariohbs.vercel.app`.
 - [x] E-003 — os 4 PDFs trazem o link do site (`/pt/` ou `/en/`), têm 2 páginas (testado) e até 300 KB, os originais não mudaram e o dono leu e aprovou — type: test — phase: build — evidence: `npm test`, datas e tamanhos, resposta do dono
   - 2026-12-10: `cv.test.ts` 16/16 (link e 2 páginas); 92 a 106 KB; por hash, os currículos originais não mudaram; o dono leu e aprovou os 4.
 - [x] E-004 — `conferir-conteudo` deu APTO e nada fora da lista do §4.4 vai ao ar — type: inspection — phase: build — evidence: saída do agente e lista de `out/`

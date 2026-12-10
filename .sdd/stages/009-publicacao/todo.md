@@ -32,7 +32,9 @@
   - 2026-12-10, sobre `8fca1a3`, Node 24, de `P:\`: `exit 0` — 383 testes de unidade, 84 de build, 272 e2e; Lighthouse (medianas de desempenho) `/pt/` 99, `/en/` 99, `/eo/sobre/` 94, `/pt/projetos/` 91, fiado 97, contato 96; acessibilidade 100, boas práticas 96, SEO 100.
 - [x] 7a. Emenda 1: tirar da página da Biló a menção a esse ponto, repetir o `verify` e a conferência dos 3 arquivos — *verified by:* E-014, E-007, E-004
   - 2026-12-10: expressão retirada nos 3 idiomas; o dono leu as frases ("frases ok"); `conferir-conteudo` APTO nos 3 arquivos; `verify` `exit 0` (383 unidade, 84 build, 272 e2e; desempenho mínimo 91 no Lighthouse).
-- [ ] 8. **Ação externa X4:** push da branch e conferência do preview (canonical, `og:url`, sitemap) — *verified by:* E-002
+- [x] 8. **Ação externa X4:** push da branch e conferência do preview (canonical, `og:url`, sitemap) — *verified by:* E-002
+  - 2026-12-10: o dono informou o push e o preview. `git ls-remote` → `ad82450` na branch; `main` remota sem mudança (`aa20933`). Preview `https://portfolio-kg5dmik6c-mariohbs-projects.vercel.app` (`dpl_EQBmf7qXq9t2ToCZ9QE5FgJL4FVr`), `Ready`, `302` sem login.
+  - No navegador do dono: canonical, `og:url`, `og:image`, hreflang, sitemap (27 URLs) e robots em `https://mariohbs.vercel.app`; PDF novo (105715 bytes) baixa; a página da Biló traz a frase nova.
 - [ ] 9. **Dono:** confirmar que a única variável é `SITE_URL`; mesclar na `develop`; **ação externa X5:** atualizar e enviar a `main` — *verified by:* E-008
 - [ ] 10. Conferência da produção ainda protegida (§4.7) — *verified by:* E-009
 - [ ] 11. **Dono, ação externa X6:** redirecionar o domínio antigo — *verified by:* `curl -sI` no domínio antigo (E-010)
