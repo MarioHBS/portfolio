@@ -148,6 +148,8 @@ Para atualizar:
 3. Copie para `content/cv/` (`_conservador` vira `.conservador`) e rode `npm test`.
 4. Leia os PDFs inteiros antes de commitar: o que entra no histórico do git fica.
 
+A linha de contato de cada currículo leva o endereço do site no idioma dele: `https://mariohbs.vercel.app/pt/` em `Curriculo_site_PT.md` e `https://mariohbs.vercel.app/en/` em `Resume_site_EN.md`. O `npm test` exige esse link e 2 páginas em cada PDF. Se o endereço mudar, atualize os dois textos, gere os PDFs de novo e ajuste `SITE_LINKS` em `tests/unit/cv.test.ts`.
+
 O `npm test` acusa telefone, e-mail, link `mailto:` ou `tel:`, menção a IA nas variantes conservadoras e cargo diferente do publicado no site. Ele **não** substitui a leitura. Marque com `.ia`, no texto de origem, o que a variante conservadora deve omitir.
 
 ## Esperanto
