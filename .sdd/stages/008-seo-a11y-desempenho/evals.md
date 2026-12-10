@@ -13,9 +13,9 @@
 - [x] E-009 — `npm run test:lighthouse` passa: mediana ≥ 90 nas quatro categorias nas 6 URLs — type: test — phase: build — evidence: saída do comando, com as notas anotadas no checklist
 - [x] E-010 — `npm run verify` verde em Node 24, de `P:\` — type: test — phase: close — evidence: saída
 - [x] E-011 — o dono aprovou os 5 textos novos nos 3 idiomas, `og.png` e o ícone; `conferir-conteudo` deu APTO — type: inspection — phase: build — evidence: resposta do dono e saída do agente
-- [ ] E-012 — projeto ligado ao GitHub, Node 24.x, preview da branch `Ready` gerado pelo push, com `npm ci` no log do build; sem sessão, produção e preview não dão 200 — type: inspection — phase: close — evidence: Settings → Git, `vercel project inspect`, `vercel ls`, log do build, `curl`
-- [ ] E-013 — no preview, as 4 conferências da §4.10 passam (CSP, analytics, canonical e nota, cabeçalhos) — type: inspection — phase: close — evidence: saída do console e da rede anotada no checklist
+- [x] E-012 — projeto ligado ao GitHub, Node 24.x, preview da branch `Ready` gerado pelo push, com `npm ci` no log do build; sem sessão, produção e preview não dão 200 — type: inspection — phase: close — evidence: Settings → Git, `vercel project inspect`, `vercel ls`, log do build, `curl`
+- [x] E-013 — no preview, as 4 conferências da §4.10 passam (CSP, analytics, canonical e nota, cabeçalhos) — type: inspection — phase: close — evidence: saída do console e da rede anotada no checklist
 - [ ] E-014 — com o analytics ligado, o dono visita o preview e vê a visita no painel — type: inspection — phase: close — evidence: confirmação do dono
 - [ ] E-015 — o dono confere `/pt/`, `/en/` e `/eo/` no preview, pelo celular, e baixa e abre o currículo — type: inspection — phase: close — evidence: confirmação do dono
-- [ ] E-016 — CI verde na branch da etapa; se a conta seguir bloqueada, marcar `[!]` com a evidência — type: inspection — phase: close — evidence: `gh run list`
+- [!] E-016 — CI verde na branch da etapa; se a conta seguir bloqueada, marcar `[!]` com a evidência — type: inspection — phase: close — evidence: `gh run list` vazio em 2026-12-10, após o push, com `ci.yml` disparando em todo push: GitHub Actions bloqueado na conta; o `verify` local é a barreira
 - [x] E-017 — `README.md` documenta `SITE_URL`, `SITE_ANALYTICS` (só teste), `test:lighthouse` e onde ver as visitas — type: inspection — phase: build — evidence: leitura do arquivo

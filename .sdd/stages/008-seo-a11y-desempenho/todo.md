@@ -27,8 +27,10 @@
   - Ação externa (2026-12-09): painel → Node.js Version → 24.x · executada pelo dono · evidência: `vercel project inspect portfolio` mostra `Node.js Version 24.x` (antes, 26.x)
 - [x] 14. **Ação externa X3** (dono): ligar ao GitHub — *verified by:* Settings → Git, `vercel ls` e `curl` da proteção
   - Ação externa (2026-12-09): painel → Settings → Git → Connect `MarioHBS/portfolio` · executada pelo dono · evidência: API do projeto (só leitura) mostra `type github`, `MarioHBS/portfolio`, `productionBranch main`, `ssoProtection all`, Node 24.x, Web Analytics ligado; `vercel ls` sem deploy novo; os 3 endereços de produção respondem 302 sem sessão
-- [ ] 15. **Ação externa X4:** push da branch — *verified by:* `git ls-remote`, `vercel ls`, log do build, `curl`, `gh run list` (E-012, E-016)
-- [ ] 16. Conferência no preview (§4.10) — *verified by:* E-013
+- [x] 15. **Ação externa X4:** push da branch — *verified by:* `git ls-remote`, `vercel ls`, log do build, `curl`, `gh run list` (E-012, E-016)
+  - Ação externa (2026-12-10): `git push -u origin etapa-008-seo-a11y-desempenho` · pedida ao dono; o push não foi executado pelo executor, o dono informou o preview gerado · evidência: `git ls-remote` igual ao local (`1c43587`); preview `https://portfolio-idr77awhs-mariohbs-projects.vercel.app` Ready; log com `npm ci`; preview e produção 302 sem sessão; `gh run list` vazio. A linha `Co-Authored-By` não bloqueou o deploy
+- [x] 16. Conferência no preview (§4.10) — *verified by:* E-013
+  - 2026-12-10, pelo navegador do dono (Brave): ver cenário 4 do checklist
 - [ ] 17. **Dono:** conferir o preview no celular e o painel de visitas — *verified by:* E-014, E-015
 
 ## Final check (before closing)

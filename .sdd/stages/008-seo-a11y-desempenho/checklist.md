@@ -32,11 +32,11 @@
 
 ## Cenário 4 — Vercel e GitHub (E-012, E-013, E-016)
 
-- **Executed:**
-- **Call / action:** ações X0 a X4, medições da skill `acao-externa` e conferência da §4.10
+- **Executed:** 2026-12-09 e 2026-12-10, dono e executor
+- **Call / action:** ações X1 a X4, medições da skill `acao-externa` e conferência da §4.10 pelo navegador do dono (Brave)
 - **Expected:** preview `Ready`, protegido, com os 4 cabeçalhos
-- **Obtained:**
-- **Verdict:**
+- **Obtained:** preview `Ready` do commit `1c43587`, `npm ci` no build, 302 sem sessão. Os 4 cabeçalhos da §4.6 presentes. Canonical no domínio de produção; nota de visitas no rodapé. Script de analytics 200 e envio da visita 200, ambos no próprio domínio. Navegação interna, 9 filtros, páginas de projeto, 3 temas e 3 idiomas sem violação de CSP (evento `securitypolicyviolation` e `ReportingObserver`) e sem resposta 4xx, inclusive nos `__PAGE__.txt`. O navegador registrou pedidos a `use.typekit.net`, que não está no build nem nas folhas de estilo da página: não vem do site (provável extensão; não confirmado). `gh run list` vazio
+- **Verdict:** pass (E-016 `[!]`: Actions bloqueado na conta)
 
 ## Cenário 5 — Conferência do dono (E-011, E-014, E-015)
 
