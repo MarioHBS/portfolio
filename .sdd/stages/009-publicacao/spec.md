@@ -3,6 +3,7 @@
 - **Status:** locked
 - **Locked-by-audit:** round 2 · 2026-12-10 · fixed 1/4 · dismissed 0
 - **Created:** 2026-12-10
+- **Amendment 1:** 2026-12-10 · Origin: mudanca-do-cliente · o dono tirou da página da Biló a menção a um trecho do texto; ver "Emenda 1" no fim. Critérios afetados: E-004, E-007 e E-014 (novo)
 - **Origin:** escopo-original
 - **Depends on:** 008 · **Enables:** abrir-repositorio, dominio-proprio, vitrine-dinamica
 - **Touches:**
@@ -212,3 +213,12 @@ See evals.md.
 | O build do preview usa `SITE_URL` | executor | após X4 | |
 | Os 4 PDFs continuam com 2 páginas | executor | após X3 | |
 | "Standard Protection" deixa os domínios de produção públicos e o resto protegido | executor | após X7 | |
+
+---
+
+## Emenda 1 — 2026-12-10
+
+- **Origin:** mudanca-do-cliente. **Motivo:** o dono pediu para tirar um trecho da página do cliente antes de publicar.
+- **Mudança:** em `content/projects/antologias-bilo/{pt-BR,en,eo}.mdx`, na seção "O que faria diferente hoje", sai só a expressão sobre esse ponto. É exceção ao "não mudar texto do site" do §3, e esses 3 arquivos entram em Touches.
+- **Critérios:** E-004 passa a valer sobre o texto novo; E-007 é refeito; E-014 prova que a expressão saiu nos 3 idiomas.
+- **Sem nova rodada de auditoria:** a emenda só apaga uma expressão e não cria mecanismo.

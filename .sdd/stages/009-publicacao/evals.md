@@ -9,10 +9,12 @@
   - 2026-12-10: `cv.test.ts` 16/16 (link e 2 páginas); 92 a 106 KB; por hash, os currículos originais não mudaram; o dono leu e aprovou os 4.
 - [x] E-004 — `conferir-conteudo` deu APTO e nada fora da lista do §4.4 vai ao ar — type: inspection — phase: build — evidence: saída do agente e lista de `out/`
   - 2026-12-10: veredito APTO; `out/` conferido contra a lista.
-- [ ] E-005 — todo link externo das páginas e dos PDFs, fora o do próprio site, responde 2xx ou 3xx; o LinkedIn é conferido pelo dono — type: inspection — phase: build — evidence: saída do `curl` e resposta do dono
+- [x] E-005 — todo link externo das páginas e dos PDFs, fora o do próprio site, responde 2xx ou 3xx; o LinkedIn é conferido pelo dono — type: inspection — phase: build — evidence: saída do `curl` e resposta do dono
+  - 2026-12-10: GitHub (3 endereços) e editorabilo.com.br com `200`; LinkedIn confirmado pelo dono.
 - [x] E-006 — `LH_BASE_URL` mede o endereço dado; sem ela, `npm run test:lighthouse` mede `out/` como antes — type: test — phase: build — evidence: saída dos dois comandos
   - 2026-12-10: com a variável, URLs `http://127.0.0.1:4173/…` e relatórios em `.lighthouseci/producao`; sem ela, `out/` e `.lighthouseci/reports`. Os limites de desempenho falharam nas duas (detalhe no `todo.md`, tarefa 3); eles são cobrados em E-007 e E-011.
-- [ ] E-007 — `npm run verify` verde em Node 24, de `P:\` — type: test — phase: build — evidence: saída
+- [x] E-007 — `npm run verify` verde em Node 24, de `P:\` — type: test — phase: build — evidence: saída
+  - 2026-12-10: `exit 0` sobre `8fca1a3` (números no `todo.md`, tarefa 7).
 - [ ] E-008 — `origin/main` está no SHA mesclado em X5 (registrado no `todo.md`) e a produção está `Ready` desse commit, com `npm ci` no log — type: inspection — phase: close — evidence: `git ls-remote`, `vercel ls`, log do build
 - [ ] E-009 — antes de publicar, as 6 conferências do §4.7 passam — type: inspection — phase: close — evidence: anotada no checklist
 - [ ] E-010 — depois de publicar, os itens 1 a 4 do §4.8 passam — type: inspection — phase: close — evidence: saída do `curl` e `vercel ls`
@@ -20,3 +22,5 @@
 - [ ] E-012 — o dono confere no celular, sem login, os 3 idiomas, o currículo, o e-mail, o LinkedIn e a visita no painel — type: inspection — phase: close — evidence: confirmação do dono
 - [x] E-013 — `README.md`, `docs/modelo-de-conteudo.md` e o ADR-004 trazem o que o §4.5 pede — type: inspection — phase: build — evidence: leitura dos arquivos
   - 2026-12-10: README, seção "Publicação"; modelo de conteúdo, "Currículo em PDF"; ADR-004, Amendment 2.
+- [x] E-014 (added during implementation) — a página da Biló, nos 3 idiomas, não menciona o trecho retirado, e o dono leu a frase nova, inclusive em Esperanto — type: inspection — phase: build — evidence: `git diff`, `out/` e resposta do dono
+  - 2026-12-10: o dono leu as frases novas ("frases ok"); `conferir-conteudo` releu os 3 arquivos e deu APTO. `verify` com `exit 0`; no `out/`, nenhum arquivo traz a expressão antiga nos 3 idiomas.

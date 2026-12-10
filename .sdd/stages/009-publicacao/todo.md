@@ -22,13 +22,16 @@
   - 2026-12-10 15:03: X3 autorizada pelo dono. Link inserido na linha 11 de `Curriculo_site_PT.md` e `Resume_site_EN.md`; `build.ps1` com `exit 0`. Por hash, só mudaram esses 2 arquivos e os 8 de `dist/` dos currículos do site. Cópias de antes no scratchpad (`cv-antes/`).
   - 4 PDFs copiados para `content/cv/` (105715, 93904, 103609 e 91971 bytes). `cv.test.ts`: 16/16; contra os PDFs antigos (`HEAD`), 4 falham. `typecheck` limpo.
   - 2026-12-10: o dono leu e aprovou os 4 PDFs ("aprovo os quatro, pode commitar").
-- [ ] 5. `npm run build`, conferência de conteúdo, lista do que vai ao ar e links externos (§4.4) — *verified by:* E-004, E-005
+- [x] 5. `npm run build`, conferência de conteúdo, lista do que vai ao ar e links externos (§4.4) — *verified by:* E-004, E-005
   - 2026-12-10: `conferir-conteudo` **APTO**, sem achado que bloqueie ou peça correção; duas observações (um trecho da página da Biló; capturas do sddkit acessíveis por URL no modo conservador, limitação já registrada).
   - `out/` só tem o que o §4.4 lista; em `cv/`, os 2 PDFs do modo normal, iguais aos de `content/cv/`.
-  - Links externos das páginas e dos PDFs: 4 com `200` (GitHub ×3, editorabilo.com.br); LinkedIn `999` para cliente automático. Falta o dono conferir o LinkedIn.
+  - Links externos das páginas e dos PDFs: 4 com `200` (GitHub ×3, editorabilo.com.br); LinkedIn `999` para cliente automático; o dono abriu no navegador e confirmou ("linkedin ok").
 - [x] 6. `README.md`, `docs/modelo-de-conteudo.md` e ADR-004 Amendment 1 (§4.5) — *verified by:* E-013
   - 2026-12-10: os três atualizados. No ADR-004 a emenda saiu como **Amendment 2**, porque a Amendment 1 já existia (2026-11-26).
-- [ ] 7. `npm run verify` verde — *verified by:* E-007
+- [x] 7. `npm run verify` verde — *verified by:* E-007
+  - 2026-12-10, sobre `8fca1a3`, Node 24, de `P:\`: `exit 0` — 383 testes de unidade, 84 de build, 272 e2e; Lighthouse (medianas de desempenho) `/pt/` 99, `/en/` 99, `/eo/sobre/` 94, `/pt/projetos/` 91, fiado 97, contato 96; acessibilidade 100, boas práticas 96, SEO 100.
+- [x] 7a. Emenda 1: tirar da página da Biló a menção a esse ponto, repetir o `verify` e a conferência dos 3 arquivos — *verified by:* E-014, E-007, E-004
+  - 2026-12-10: expressão retirada nos 3 idiomas; o dono leu as frases ("frases ok"); `conferir-conteudo` APTO nos 3 arquivos; `verify` `exit 0` (383 unidade, 84 build, 272 e2e; desempenho mínimo 91 no Lighthouse).
 - [ ] 8. **Ação externa X4:** push da branch e conferência do preview (canonical, `og:url`, sitemap) — *verified by:* E-002
 - [ ] 9. **Dono:** confirmar que a única variável é `SITE_URL`; mesclar na `develop`; **ação externa X5:** atualizar e enviar a `main` — *verified by:* E-008
 - [ ] 10. Conferência da produção ainda protegida (§4.7) — *verified by:* E-009
