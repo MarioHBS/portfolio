@@ -21,6 +21,7 @@
      Keep the date format, the em dashes and the "affected stages:" label as-is;
      write the entry text in the project language. -->
 
+- [2026-12-21] — Pedido do dono: programar as 4 limitações do app Placar (README publicado em 2026-12-20) como etapa provisória placar-limitacoes, primeira da fila, depois da 010. O código é de outro repositório; nenhuma decisão travada mudou — affected stages: [placar-limitacoes]
 - [2026-12-10] — Ao especificar a 009, o dono separou a publicação do site da abertura do repositório: D-009 passa a manter o repositório privado até a nova etapa provisória abrir-repositorio, e o domínio próprio vira a provisória dominio-proprio (Q-002: por ora, mariohbs.vercel.app) — affected stages: [009]
 - [2026-12-08] — Q-008 resolvida pelo dono (quer ver as visitas) e nova decisão D-013: Vercel Web Analytics, sem cookies, no próprio domínio e declarado no rodapé. Na mesma spec, o nome acessível dos botões de idioma da 006 passa a incluir o texto visível (WCAG 2.5.3), por escolha do dono; ADR-008 ganha o Amendment 1 e a Q-010, uma nota. Criada a skill de projeto `acao-externa` — affected stages: [006, 008]
 - [2026-12-07] — Currículo em PDF: `content/cv/` entra no modelo de conteúdo (ADR-002, Amendment 6) e o modo conservador passa a valer também para o PDF baixado (ADR-007, Amendment 1) — affected stages: 007

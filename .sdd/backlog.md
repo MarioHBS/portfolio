@@ -15,6 +15,23 @@
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
 - [ ] GitHub Actions bloqueado na conta (etapa 008, E-016): liberar ou registrar que o `verify` local é a barreira; ao rodar, conferir o `lhci` no `ubuntu-latest`
 
+## placar-limitacoes
+
+**Origin.** mudanca-do-cliente
+**Context.** O README do app Placar Interativo foi publicado em 2026-12-20 com a seção "Limitações conhecidas"; esta etapa corrige as quatro. O código é **de outro repositório** (app Flutter, `MarioHBS/placar_iterativo_app`, em clone separado). A pasta local do dono (`p:\ProjectsFlutter\PUBLICACAO\placar_iterativo_app`, branch `developer`, com trabalho não commitado) **não pode ser tocada**. A `developer` está 40 commits à frente da `main`, não compila e já cobre parte do trabalho: inventariar antes de refazer. Fora do escopo: levar a `developer` inteira para a `main`. A verificação é `flutter analyze`, `flutter test` e a execução no aparelho, não `npm run verify`. Push no repositório do app é ação externa (§8).
+**Footprints.** (repositório do app, não este) lib/screens/home_screen.dart, lib/screens/scoreboard_screen.dart, lib/screens/teams_screen.dart, README.md, test/**
+
+**Tasks.**
+
+- [ ] Inventariar a `developer` (só leitura): quais das 4 limitações ela já resolve e o que dá para reaproveitar na `main`
+- [ ] Tela inicial: usar `_buildTournamentCard` e `_buildRecentTournamentCard` (definidas e nunca chamadas) para listar torneios e permitir reabrir um
+- [ ] Placar em retrato: descontar a SafeArea (estoura 28 px no celular de teste, Android 14)
+- [ ] Diálogo de novo time: "Escolher Imagem" estoura a largura em 31 px (usar `Wrap` ou `Expanded`)
+- [ ] Imagem do time no placar: hoje `Image.asset` com caminho de arquivo; usar `Image.file`
+- [ ] Um teste de widget por correção (na `main`, 47 de 88 testes já falham: decidir se esta etapa os conserta)
+- [ ] Atualizar "Limitações conhecidas" do README do app
+- [ ] Ação externa: push na `main` do app, com os quatro itens da §8, e conferência do README publicado
+
 ## dominio-proprio
 
 **Origin.** mudanca-do-cliente

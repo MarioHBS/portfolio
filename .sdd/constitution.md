@@ -233,6 +233,7 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
+| placar-limitacoes | pending | — | Corrige 4 limitações do app Placar (repo à parte); Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes | |
 | dominio-proprio | pending | — | Domínio próprio (Q-002); depois da 009 | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
 

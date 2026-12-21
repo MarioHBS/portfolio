@@ -1,8 +1,10 @@
 # Propostas de melhoria do kit
 
-Atritos sentidos ao usar o kit SDD neste projeto. Observados em 2026-11-26 e 2026-11-27 e
-conferidos em 2026-11-27 contra o `sdd-cli` v4.10.0 (`main`, `cddba2b`). Os caminhos `src/...`
-são do repositório do `sdd-cli`.
+Atritos sentidos ao usar o kit SDD neste projeto. Observados em 2026-11-26, 2026-11-27,
+2026-12-20 e 2026-12-21. IP-001 a IP-008 foram conferidas em 2026-11-27 contra o `sdd-cli` v4.10.0
+(`main`, `cddba2b`); **IP-009 a IP-012 não foram conferidas contra o código do `sdd-cli`** (o
+checkout não estava nesta máquina), por isso estão como `proposta`. Os caminhos `src/...` são do
+repositório do `sdd-cli`.
 
 ## IP-001 — `fix --dry-run` diz qual arquivo mudaria, mas não mostra a mudança
 
@@ -123,3 +125,67 @@ são do repositório do `sdd-cli`.
   `src/sdd_cli/content/shims/claude-global-skill.md:11`.
 - **Solução provável:** uma frase junto da marca ("versão da última mudança deste atalho, não do
   kit"). Prioridade baixa; descartar também é uma saída aceitável.
+
+## IP-009 — `acao-externa` só dispara depois da autorização e não diz se vale para outro repositório
+
+- **Data:** 2026-12-20
+- **Status:** proposta
+- **Fase afetada:** ações externas (skill de projeto `acao-externa` e §8 da constituição; não é do
+  `sdd-cli`)
+- **O que aconteceu:** ao publicar o README de outro repositório do dono (um app Flutter), o agente
+  propôs o push, recebeu "pode publicar" e só então carregou a skill. Os itens "o que fica
+  público" e "reversão" foram escritos **depois** da autorização, não antes. Nada além do
+  autorizado foi publicado. A descrição da skill dispara com as palavras do dono ("publica",
+  "sobe", "faz o push"), não quando o agente vai propor a ação. A §8 e a skill falam do portfólio:
+  não dizem se um push em outro repositório entra, e "registre no `todo.md` da etapa ativa" não
+  tem lugar quando a ação não pertence a nenhuma tarefa (aqui, a etapa ativa era a 010).
+- **Esperado:** a skill disparar também quando o agente for propor push, deploy ou mudança de
+  visibilidade; dizer se vale para outros repositórios; dizer onde registrar quando não há tarefa
+  correspondente.
+- **No código:** não conferido (o texto está em `.claude/skills/acao-externa/SKILL.md` e na §8 do
+  projeto).
+- **Solução provável:** ampliar a descrição da skill ("antes de pedir autorização para qualquer
+  ação externa") e acrescentar à §8 uma linha sobre outros repositórios e sobre o registro fora de
+  tarefa (por exemplo, o `CHANGELOG.md`).
+
+## IP-010 — backlog, spec e verificação supõem um único repositório
+
+- **Data:** 2026-12-21
+- **Status:** proposta
+- **Fase afetada:** roadmap, `sdd-specify` e `sdd-implement`
+- **O que aconteceu:** a etapa `placar-limitacoes` corrige um app que vive em outro repositório.
+  Os `Footprints` não existem neste repositório, a verificação padrão do projeto (`npm run verify`,
+  §7 e D-010) não se aplica, e não há campo para dizer onde o trabalho acontece nem como
+  verificá-lo. A seção do backlog precisou carregar isso em texto livre no `Context`.
+- **Esperado:** campo opcional `Target repo` e um comando de verificação na seção do backlog e na
+  spec.
+- **No código:** não conferido.
+- **Solução provável:** `sdd-specify` pedir a verificação do alvo quando o campo existir, e
+  `doctor` e `sddkit track check` não tratarem como erro um footprint de outro repositório.
+
+## IP-011 — o modelo de backlog não traz `Origin` nem `Footprints`, que o projeto usa
+
+- **Data:** 2026-12-21
+- **Status:** proposta
+- **Fase afetada:** roadmap (`templates/backlog.template.md`)
+- **O que aconteceu:** o modelo tem só `Context` e `Tasks`; as seções reais do backlog do projeto
+  usam `Origin`, `Context` e `Footprints`. Ao criar a seção nova, a referência foi o backlog do
+  projeto, não o modelo.
+- **Esperado:** o modelo trazer `Origin` e `Footprints` (e dizer onde mora o `Weight`, que hoje
+  fica na fila), ou a skill dizer que esses campos não existem.
+- **No código:** não conferido (o arquivo do projeto é `.sdd/templates/backlog.template.md`).
+- **Solução provável:** acrescentar os campos ao modelo, marcados como opcionais.
+
+## IP-012 — acrescentar uma etapa provisória exige editar cinco lugares à mão
+
+- **Data:** 2026-12-21
+- **Status:** proposta
+- **Fase afetada:** roadmap
+- **O que aconteceu:** uma etapa nova mexe na fila da §5, na tabela do `roadmap.md`, nas contagens
+  do Summary (Pending e Total, feitas à mão), na seção do backlog e no `CHANGELOG.md`. As linhas da
+  §5 do projeto também não trazem o `See backlog.md#slug` que as do `roadmap.md` trazem (010,
+  dominio-proprio e vitrine-dinamica), embora o modelo do backlog o peça.
+- **Esperado:** um comando que escreva os lugares de forma coerente, e o `doctor` conferir as
+  contagens do Summary e o ponteiro.
+- **No código:** não conferido.
+- **Solução provável:** por exemplo `sddkit roadmap add <slug> --after <slug> --note "..."`.

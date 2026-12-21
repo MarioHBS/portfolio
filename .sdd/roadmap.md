@@ -38,6 +38,7 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
+| placar-limitacoes   | pending | —          | Corrige 4 limitações do app Placar (repo à parte). Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes |
 | dominio-proprio     | pending | —          | Domínio próprio. Q-002. See backlog.md#dominio-proprio |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
 
@@ -47,9 +48,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 9    | 0           | 3       | 12    |
+| 9    | 0           | 4       | 13    |
 
-**Last updated:** 2026-12-10 (regenerated from section 5).
+**Last updated:** 2026-12-21 (regenerated from section 5).
 
 ## Legend
 
