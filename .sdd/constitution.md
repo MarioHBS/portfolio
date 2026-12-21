@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** SPECIFYING
-- **Active stage:** 010-abrir-repositorio
-- **Next action:** load the sdd-specify skill
-- **Last updated:** 2026-12-10
+- **State:** IMPLEMENTING
+- **Active stage:** 010-A-cv-no-repositorio
+- **Next action:** implement the active stage following stages/010-A-cv-no-repositorio/spec.md
+- **Last updated:** 2026-12-21
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -209,6 +209,7 @@
 | 007 | curriculo-e-github | done | — | |
 | 008 | seo-a11y-desempenho | done | — | |
 | 009 | publicacao | done | — | |
+| 010-A | cv-no-repositorio | in progress | — | |
 | 010 | abrir-repositorio | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's

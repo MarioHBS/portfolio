@@ -27,6 +27,7 @@
 | 007   | curriculo-e-github | done    | —          | Currículo em PDF no Início (pt e en, com variante conservadora), tabela de 6 outros projetos e Python na stack |
 | 008   | seo-a11y-desempenho | done    | —         | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | 009   | publicacao          | done    | —          | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
+| 010-A | cv-no-repositorio  | in progress | —          | Fontes públicas do currículo e `npm run cv:build` dentro do repositório; pasta pai `portfolio-e-curriculo`. See stages/010-A-cv-no-repositorio/spec.md |
 | 010   | abrir-repositorio  | pending | —          | Checklist no histórico e abertura do repositório. D-009. See backlog.md#abrir-repositorio |
 
 ---
