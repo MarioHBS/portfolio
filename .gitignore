@@ -22,3 +22,6 @@ next-env.d.ts
 
 # Saídas locais do Claude (scripts e arquivos de apoio, fora do projeto)
 /Claude outputs/
+
+# PDFs intermediários do currículo (os 4 finais vão para content/cv/)
+/cv/dist/
