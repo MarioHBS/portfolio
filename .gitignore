@@ -19,3 +19,6 @@ next-env.d.ts
 
 # Estado local da sessão do kit (muda a cada sync/resume)
 /.sdd/.session.json
+
+# Saídas locais do Claude (scripts e arquivos de apoio, fora do projeto)
+/Claude outputs/

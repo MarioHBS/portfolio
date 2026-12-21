@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "ClaudeInChromeDomain(portfolio-idr77awhs-mariohbs-projects.vercel.app)",
+      "ClaudeInChromeDomain(portfolio-kg5dmik6c-mariohbs-projects.vercel.app)",
+      "ClaudeInChromeDomain(mariohbs.vercel.app)",
+      "ClaudeInChromeDomain(github.com)"
+    ]
+  }
+}
