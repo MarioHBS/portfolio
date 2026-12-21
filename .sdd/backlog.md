@@ -13,6 +13,7 @@
 - [ ] Varrer todo o histórico em busca de segredos (.env, google-services.json, local.properties, keystores, chaves) com gitleaks (não está instalado: baixar pede autorização)
 - [ ] Tirar dos arquivos **e do histórico** os detalhes internos do K Entre Nós e as menções a projeto de cliente sem autorização (`BRIEFING.md`, `discovery.md`, `discovery.json`, `.sdd/`), que passam do limite da Q-003, ou publicar com histórico limpo
 - [ ] Decidir como abrir o repositório (histórico limpo ou repositório novo)
+- [ ] Varrer `cv/` (textos, CSS, filtro e script) e os 4 PDFs de `content/cv/` no histórico, e decidir o que fazer com os caminhos antigos da pasta privada que sobram nas specs 007 e 009 e no checklist da 004 (etapa 010-A)
 - [ ] GitHub Actions bloqueado na conta (etapa 008, E-016): liberar ou registrar que o `verify` local é a barreira; ao rodar, conferir o `lhci` no `ubuntu-latest`
 
 ## placar-limitacoes
@@ -36,12 +37,12 @@
 
 **Origin.** mudanca-do-cliente
 **Context.** Domínio próprio depois da publicação no subdomínio da Vercel (Q-002): `mariohbs.dev.br` ou `mariohbs.dev`.
-**Footprints.** content/cv/**, tests/unit/cv.test.ts, README.md
+**Footprints.** cv/**, content/cv/**, tests/unit/cv.test.ts, README.md
 
 **Tasks.**
 
 - [ ] Registrar o domínio (dono) e ligar na Vercel, mantendo `mariohbs.vercel.app` redirecionando
-- [ ] Trocar `SITE_URL`, gerar os 4 PDFs com o endereço novo e repetir a leitura do dono
+- [ ] Trocar `SITE_URL`, trocar o endereço nos textos de `cv/`, gerar os 4 PDFs com `npm run cv:build` e repetir a leitura do dono
 - [ ] Cadastrar o domínio no Search Console
 
 ## vitrine-dinamica
