@@ -143,9 +143,9 @@ O botão do Início baixa o currículo do idioma: português em `/pt/`, inglês 
 
 Para atualizar:
 
-1. Edite o texto público na pasta privada do currículo (`Curriculo_site_PT.md` e `Resume_site_EN.md`), nunca um PDF direto.
-2. Gere os 4 PDFs lá: `pwsh -NoProfile -Command "./scripts/build.ps1 -Arquivos 'Curriculo_site_PT.md','Resume_site_EN.md'"`.
-3. Copie para `content/cv/` (`_conservador` vira `.conservador`) e rode `npm test`.
+1. Edite o texto público em `cv/Curriculo_site_PT.md` e `cv/Resume_site_EN.md`, nunca um PDF direto.
+2. Gere os 4 PDFs com `npm run cv:build` (precisa de `pwsh`, `pandoc` e Chrome). O script confere os 4 e só então os copia para `content/cv/` (`_conservador` vira `.conservador`); se algo falhar, `content/cv/` não muda.
+3. Rode `npm test`.
 4. Leia os PDFs inteiros antes de commitar: o que entra no histórico do git fica.
 
 A linha de contato de cada currículo leva o endereço do site no idioma dele: `https://mariohbs.vercel.app/pt/` em `Curriculo_site_PT.md` e `https://mariohbs.vercel.app/en/` em `Resume_site_EN.md`. O `npm test` exige esse link e 2 páginas em cada PDF. Se o endereço mudar, atualize os dois textos, gere os PDFs de novo e ajuste `SITE_LINKS` em `tests/unit/cv.test.ts`.

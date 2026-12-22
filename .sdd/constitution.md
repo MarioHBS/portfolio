@@ -45,8 +45,8 @@
 
 - **State:** SPECIFYING
 - **Active stage:** 010-abrir-repositorio
-- **Next action:** load the sdd-specify skill
-- **Last updated:** 2026-12-10
+- **Next action:** load the sdd-specify skill (stage 010-A closed; report at stages/010-A-cv-no-repositorio/report.md)
+- **Last updated:** 2026-12-22
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -209,6 +209,7 @@
 | 007 | curriculo-e-github | done | — | |
 | 008 | seo-a11y-desempenho | done | — | |
 | 009 | publicacao | done | — | |
+| 010-A | cv-no-repositorio | done | — | |
 | 010 | abrir-repositorio | pending | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's

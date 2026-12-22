@@ -2,7 +2,7 @@
 
 > Documento de partida para o levantamento (discovery) do SDD. Descreve **o que o projeto precisa ser**; as decisões técnicas aqui são **propostas**, para virarem ADRs depois de confirmadas.
 > Este arquivo pode ir para um repositório público: não contém senhas, chaves, telefone nem dados de clientes sob sigilo.
-> Criado em 23/11/2026. Origem do conteúdo: `P:\Projects\PERSONAL\gerenciamento_curriculo` (pasta privada de trabalho do currículo).
+> Criado em 23/11/2026. Origem do conteúdo: a pasta irmã privada `gerenciamento-curriculo` (trabalho do currículo, fora deste repositório).
 
 ---
 
@@ -85,7 +85,7 @@ O dono usa assistentes de IA no desenvolvimento. O site deve ser **honesto e sem
 
 ## 5. Catálogo de projetos
 
-Fonte do rascunho: `gerenciamento_curriculo\portfolio_projetos.md`. Papel do dono em todos: desenvolvedor único, salvo indicação.
+Fonte do rascunho: `portfolio_projetos.md`, na pasta irmã privada `gerenciamento-curriculo`. Papel do dono em todos: desenvolvedor único, salvo indicação.
 
 ### Destaques (estudo de caso completo)
 
@@ -226,8 +226,8 @@ portfolio/
 
 ## 14. Materiais de origem (fora deste repositório)
 
-- `P:\Projects\PERSONAL\gerenciamento_curriculo\portfolio_projetos.md` — rascunho do conteúdo, por projeto.
-- `P:\Projects\PERSONAL\gerenciamento_curriculo\Curriculo_Mario_Henrique_PT.md` e `Resume_Mario_Henrique_EN.md` — currículo (fonte dos PDFs; `scripts/build.ps1` gera os arquivos).
-- `P:\Projects\PERSONAL\gerenciamento_curriculo\entrevista.md` — fatos confirmados (pasta **privada**, não copiar para cá).
+- `portfolio_projetos.md`, na pasta irmã privada `gerenciamento-curriculo` — rascunho do conteúdo, por projeto.
+- `Curriculo_Mario_Henrique_PT.md` e `Resume_Mario_Henrique_EN.md`, na pasta irmã privada `gerenciamento-curriculo` — currículo pessoal completo. Os PDFs **do site** saem de `cv/` por `npm run cv:build`.
+- `entrevista.md`, na pasta irmã privada `gerenciamento-curriculo` — fatos confirmados (pasta **privada**, não copiar para cá).
 - `P:\ProjectsWEB\PESSOAL\hub-gestao-projetos` — repositório do Hub: README com capturas (`docs/capturas`), estrutura `messages/`, configuração de testes e o método SDD aplicado (`.sdd/`).
 - GitHub: `github.com/MarioHBS`.

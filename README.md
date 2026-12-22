@@ -39,6 +39,16 @@ O `verify` termina no Lighthouse (`npm run test:lighthouse`, mediana de 3 execu�
 
   Não deixe `LH_BASE_URL` definida na sessão: o `verify` seguinte mediria a produção em vez do `out/`.
 
+## Currículo
+
+Os PDFs que o site oferece (`content/cv/`, 4 arquivos: `pt-BR`, `en` e as variantes `.conservador`) saem dos textos de `cv/`:
+
+- `cv/Curriculo_site_PT.md` e `cv/Resume_site_EN.md`: o texto público, em Markdown do pandoc. O que a variante conservadora deve omitir vai marcado com `.ia`.
+- `cv/resume.css` e `cv/filtro_conservador.lua`: estilo da página e filtro que tira os trechos `.ia`. São a cópia usada pelo site; o currículo pessoal, em uma pasta irmã privada (`gerenciamento-curriculo`), tem a sua.
+- `cv/build.ps1`: gera os PDFs em `cv/dist/` (ignorado pelo git) e, só se os 4 saírem bons, copia para `content/cv/`.
+
+Para atualizar, edite o texto em `cv/`, rode `npm run cv:build` e leia os PDFs antes de commitar (o que entra no histórico do git fica). O comando precisa de Windows, `pwsh` 7, `pandoc` 3.9 e Google Chrome; o CI e a Vercel não o rodam, usam os PDFs já versionados. Os detalhes de conteúdo estão em `docs/modelo-de-conteudo.md`.
+
 ## Variáveis e visitas
 
 - `SITE_URL`: endereço público, usado em canonical, sitemap e Open Graph. Vazio, vale o domínio de produção na Vercel e `http://localhost:3000` fora dela.
