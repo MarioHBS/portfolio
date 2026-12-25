@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** SPECIFYING
+- **State:** IMPLEMENTING
 - **Active stage:** 010-abrir-repositorio
-- **Next action:** load the sdd-specify skill (stage 010-A closed; report at stages/010-A-cv-no-repositorio/report.md)
-- **Last updated:** 2026-12-22
+- **Next action:** implement the active stage following stages/010-abrir-repositorio/spec.md
+- **Last updated:** 2026-12-23
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -210,7 +210,7 @@
 | 008 | seo-a11y-desempenho | done | — | |
 | 009 | publicacao | done | — | |
 | 010-A | cv-no-repositorio | done | — | |
-| 010 | abrir-repositorio | pending | — | |
+| 010 | abrir-repositorio | in progress | — | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -234,6 +234,12 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
+| recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio; Origin: mudanca-do-cliente. See backlog.md#recomendacoes-ia-curriculo | |
+| linkedin-perfil | pending | recomendacoes-ia-curriculo | Analisar e corrigir o perfil do LinkedIn; Origin: mudanca-do-cliente. See backlog.md#linkedin-perfil | |
+| melhorias-pagina-principal | pending | recomendacoes-ia-curriculo | Foto na página principal, botão de detalhes e páginas dos 6 projetos sem detalhe; Origin: mudanca-do-cliente. See backlog.md#melhorias-pagina-principal | |
+| projeto-vaquinha-familiar | pending | — | Estudo de caso da Vaquinha Familiar; Origin: mudanca-do-cliente. See backlog.md#projeto-vaquinha-familiar | |
+| pagina-publico-geral | pending | — | Página em linguagem simples e visual, de início sem link na principal; Origin: mudanca-do-cliente. See backlog.md#pagina-publico-geral | |
+| projetos-em-espera | pending | — | Adiciona os projetos prontos e registra uma etapa para cada um dos demais; Origin: mudanca-do-cliente. See backlog.md#projetos-em-espera | |
 | placar-limitacoes | pending | — | Corrige 4 limitações do app Placar (repo à parte); Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes | |
 | dominio-proprio | pending | — | Domínio próprio (Q-002); depois da 009 | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
