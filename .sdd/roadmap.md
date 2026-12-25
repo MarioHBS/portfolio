@@ -28,7 +28,7 @@
 | 008   | seo-a11y-desempenho | done    | —         | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | 009   | publicacao          | done    | —          | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
 | 010-A | cv-no-repositorio  | done    | —          | Fontes públicas do currículo e `npm run cv:build` dentro do repositório; pasta pai `portfolio-e-curriculo`. See stages/010-A-cv-no-repositorio/spec.md |
-| 010   | abrir-repositorio  | pending | —          | Checklist no histórico e abertura do repositório. D-009. See backlog.md#abrir-repositorio |
+| 010   | abrir-repositorio  | in progress | —          | Histórico reescrito, repositório novo e abertura do repositório. D-009. See stages/010-abrir-repositorio/spec.md |
 
 ---
 
@@ -39,6 +39,12 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
+| recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio. See backlog.md#recomendacoes-ia-curriculo |
+| linkedin-perfil | pending | recomendacoes-ia-curriculo | Analisar e corrigir o perfil do LinkedIn. See backlog.md#linkedin-perfil |
+| melhorias-pagina-principal | pending | recomendacoes-ia-curriculo | Foto na página principal, botão de detalhes e páginas dos 6 projetos sem detalhe. See backlog.md#melhorias-pagina-principal |
+| projeto-vaquinha-familiar | pending | — | Estudo de caso da Vaquinha Familiar. See backlog.md#projeto-vaquinha-familiar |
+| pagina-publico-geral | pending | —          | Página em linguagem simples e visual, de início sem link na principal. See backlog.md#pagina-publico-geral |
+| projetos-em-espera | pending | — | Adiciona os projetos prontos e registra uma etapa para cada um dos demais. See backlog.md#projetos-em-espera |
 | placar-limitacoes   | pending | —          | Corrige 4 limitações do app Placar (repo à parte). Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes |
 | dominio-proprio     | pending | —          | Domínio próprio. Q-002. See backlog.md#dominio-proprio |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
@@ -49,9 +55,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 10   | 0           | 4       | 14    |
+| 10   | 1           | 9       | 20    |
 
-**Last updated:** 2026-12-22 (regenerated from section 5).
+**Last updated:** 2026-12-25 (regenerated from section 5).
 
 ## Legend
 
