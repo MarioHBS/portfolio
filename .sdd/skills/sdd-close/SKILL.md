@@ -54,6 +54,9 @@ Write all artifacts in the language set in
    (rounds, `fixed B/M`, dismissed) next to what the stage actually delivered, and note any
    gap the audit missed that surfaced during implementation: that is what shows whether
    the audit paid for itself.
+   If the report describes how to go back, keep **three rollbacks apart**: the code of this
+   stage, the data this stage changed, and the switch an earlier stage made. A way back that
+   mixes them can undo work this stage never touched.
 
 4. **Verify `todo.md` is fully checked off.** Walk the stage's `todo.md` and
    confirm every task is resolved: `- [x]` done, `- [-]` not applicable (with
@@ -126,6 +129,9 @@ Write all artifacts in the language set in
    lighten a stage just to go faster. Then pick the next stage with satisfied
    dependencies — normally the next row in the Provisional queue, in order,
    unless the user asks to fast-track a different independent one instead.
+   **Before promoting it, read its section in `backlog.md`** for a blocker (a `Blocked by`,
+   a precondition, a decision still open): a stage whose section says it cannot start yet is
+   not promoted, and the report says why the queue moved to another one.
    **Promote it:** assign it the next free canonical `NNN` (the same shared
    pool a track incorporation draws from — see §5), append its row to the
    canonical table (status `pending`, carrying over its slug, `Depends
@@ -171,9 +177,11 @@ Write all artifacts in the language set in
     `DECIDING`). With the Documentation feature off, a line is only needed
     when a divergence actually exists.
 
-13. **Evaluation feedback (optional).** When the stage exposed kit friction,
-    run `sddkit evaluate --write` and record a sanitized observation in
-    `.sdd/kit-evaluation/README.md`; this local directory is normally ignored.
+13. **Kit feedback (optional).** When the stage exposed friction with the kit, record it
+    as one entry in `.sdd/improvement-proposals.md` (`## IP-NNN — title`: the episode,
+    the evidence, the probable fix), never with client data. `sddkit evaluate --write`
+    saves a snapshot to `.sdd/kit-evaluation/snapshot.json` (a local folder, normally
+    ignored); `sddkit proposals send --snapshot` can attach it.
 
 After the stage state leaves IMPLEMENTING, run `sddkit session sync` to clear the
 formal interruption context (or use `sddkit session close` after the report exists).

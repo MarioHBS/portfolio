@@ -42,7 +42,7 @@ Evidência de `E-001` a `E-013` em `checklist.md` e na §2. Todos atendidos.
 ## 5. Local decisions made during implementation
 
 - O inglês usa o identificador `#experience` no título de experiência, para não cair na quebra forçada do `resume.css` do dono; o bloco `.ia` do sddkit leva `break-inside: avoid`.
-- "Gemini CLI" fica no PDF normal, como um dos agentes que o sddkit atende; não é a integração com a API, que saiu.
+- "Gemini CLI" fica no PDF normal, como um dos agentes que o sddkit atende.
 - O botão do Início passou a centralizar o texto e ter folga vertical, porque o rótulo em Esperanto quebra em duas linhas.
 - `cv.test.ts` usa limite de 30 s: a primeira leitura de PDF passa dos 5 s padrão.
 

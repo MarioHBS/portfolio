@@ -3,6 +3,7 @@
 - **Status:** locked
 - **Locked-by-audit:** round 5 · 2026-12-23 · fixed 6/13 · dismissed 0
 - **Created:** 2026-12-22
+- **Amendment 1:** 2026-12-25 · Origin: mudanca-do-cliente · mais itens a neutralizar no histórico; ver "Emenda 1" no fim. Critérios afetados: E-004, E-005, E-014 e E-021 (novo)
 - **Origin:** escopo-original
 - **Depends on:** 010-A · **Enables:** dominio-proprio
 - **Supersedes (partially):** (1) a regra da linha 32 do `BRIEFING.md` ("nunca esconder nem reescrever histórico de commits que mostrem coautoria de IA"): abre-se a exceção de reescrever **texto de arquivos e metadados de autor**, mantendo commits, mensagens e trailers, por decisão do dono em 2026-12-22; (2) o texto de ~19 arquivos de etapas fechadas (005, 006, 007, 009, 010-A), onde só as frases neutras do §4.3 substituem os detalhes internos; (3) os hashes de commit citados nos reports de etapas fechadas, que deixam de existir no repositório novo (§4.4); (4) a D-009 ganha uma nota de que a visibilidade mudou, sem alterar a decisão. Continua valendo tudo o mais.
@@ -287,3 +288,19 @@ See evals.md.
 | Q-A: repositório novo | dono | decidido | repositório novo (2026-12-22) |
 | Q-B: e-mail `noreply` | dono | decidido | `noreply` (2026-12-22) |
 | Q-C: licença | dono | decidido | depois, fora da etapa (2026-12-22) |
+
+---
+
+## Emenda 1 (2026-12-25)
+
+- **Origin:** mudanca-do-cliente. **Motivo:** a tarefa 4 e a conferência da tarefa 5 acharam, no histórico, material fora das duas classes do §4.3; o dono decidiu neutralizar tudo e informou outros projetos de cliente sem autorização.
+- **Entra também na reescrita**, sempre com frase neutra aprovada pelo dono:
+  - (a) detalhe de um cliente autorizado que o dono pediu para tirar, e o resumo do backlog privado dele;
+  - (b) a única mensagem de commit que repete (a), por `--replace-message`; os trailers `Co-Authored-By` e as demais mensagens não mudam;
+  - (c) um dado de terceiro já apontado numa auditoria anterior;
+  - (d) um dado pessoal do dono no backlog;
+  - (e) detalhes do repositório privado de um cliente nos documentos da etapa 005;
+  - (f) dois outros projetos de cliente sem autorização; como um dos nomes está em `tests/unit/cv.test.ts`, a asserção que o vigiava sai do teste (um disfarce da expressão continuaria legível); aprovado pelo dono em 2026-12-26.
+- **Muda no §3:** as exclusões de mudar testes (só o arquivo de (f)) e de reescrever mensagem (só a de (b)).
+- **Critérios afetados:** E-004 (o hash das mensagens difere só na linha de (b)), E-005 e E-014 (o diff passa a incluir `tests/unit/cv.test.ts`) e E-021 (novo).
+- **Sem nova rodada de auditoria** da spec; a porta continua a ser a conferência da tarefa 5 e a aprovação do diff completo (tarefa 11).

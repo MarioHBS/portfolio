@@ -19,6 +19,49 @@
 - [ ] Atualizar "Limitações conhecidas" do README do app
 - [ ] Ação externa: push na `main` do app, com os quatro itens da §8, e conferência do README publicado
 
+## licenca-do-repositorio
+
+**Origin.** mudanca-do-cliente
+**Context.** O repositório é público desde a etapa 010 e não tem arquivo de licença. O dono decidiu escolher a licença depois (2026-12-22). Textos, capturas e currículos são conteúdo pessoal e de clientes: a licença do código pode não valer para eles.
+**Footprints.** LICENSE, README.md
+
+**Tasks.**
+
+- [ ] O dono escolhe a licença (ou manter sem licença) e o que ela cobre
+- [ ] Criar o arquivo e a seção no README
+
+## apagar-portfolio-privado
+
+**Origin.** mudanca-do-cliente
+**Context.** O repositório anterior à reescrita ficou privado como `MarioHBS/portfolio-privado`, como reserva. Apagar é irreversível e pede confirmação própria (constituição §8).
+**Footprints.** (conta do GitHub, fora do repositório)
+
+**Tasks.**
+
+- [ ] Decidir se e quando apagar
+- [ ] Ação externa irreversível: apagar pela interface do GitHub, ou dar ao token o escopo `delete_repo` (outra ação externa)
+
+## apagar-backup-010
+
+**Origin.** mudanca-do-cliente
+**Context.** A pasta `_backup-010/`, ao lado do repositório, guarda o espelho anterior à reescrita, a pasta de trabalho antiga e as listas privadas da etapa 010. Nada dela pode entrar em repositório. Só é apagada com autorização do dono.
+**Footprints.** (pasta local, fora do repositório)
+
+**Tasks.**
+
+- [ ] O dono decide se e quando apagar, e o que guardar antes (o `commit-map`, por exemplo)
+
+## github-actions-bloqueado
+
+**Origin.** mudanca-do-cliente
+**Context.** A conta bloqueia as execuções do GitHub Actions, então `.github/workflows/ci.yml` nunca roda e a barreira de qualidade é o `npm run verify` local.
+**Footprints.** .github/workflows/ci.yml, README.md
+
+**Tasks.**
+
+- [ ] Liberar o Actions na conta, ou manter o `verify` local como barreira
+- [ ] Se rodar: conferir o `lhci` no `ubuntu-latest` e atualizar o README
+
 ## dominio-proprio
 
 **Origin.** mudanca-do-cliente

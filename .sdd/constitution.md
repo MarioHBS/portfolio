@@ -43,10 +43,10 @@
      instead of trying to cram more than one active stage into the fields
      above -- each track's own detail lives in tracks/<slug>/state.md. -->
 
-- **State:** IMPLEMENTING
-- **Active stage:** 010-abrir-repositorio
-- **Next action:** implement the active stage following stages/010-abrir-repositorio/spec.md
-- **Last updated:** 2026-12-23
+- **State:** SPECIFYING
+- **Active stage:** 011-recomendacoes-ia-curriculo
+- **Next action:** load the sdd-specify skill
+- **Last updated:** 2026-12-26
 
 > States and flow are in `README.md`. No production code while the state is
 > `INITIALIZING` or `DECIDING`. §5 is the canonical index; `roadmap.md` derives
@@ -117,7 +117,7 @@
 | D-006 | Tema claro e escuro | Segue a preferência do sistema na primeira visita, com botão para alternar entre claro, escuro e sistema, e escolha lembrada; sem flash de tema errado no carregamento; contraste WCAG AA conferido nos dois temas; paleta, tipografia e layout vêm da direção C (decisão de direção visual) | Cumpre o RF-07 (respeitar o sistema) e dá controle ao visitante. | 2026-11-25 |  |
 | D-007 | Direção visual do MVP (design system) | Direção C, faixa azul: faixa azul cheia no topo do Início com posicionamento e Ficha resumida ao lado; resto neutro, botões em pílula, cantos de 12 px; Space Grotesk e Inter autohospedadas. Paletas e valores completos no ADR-005 | Escolhida entre três direções prototipadas; mantém o azul do currículo, é sóbria para recrutadores; contraste AA nos dois temas. | 2026-11-25 | [ADR-005](decisions/ADR-005-direcao-visual-do-mvp-design-system-direcao-c-faixa-azul-fai.md) |
 | D-008 | Contato | Somente mailto com e-mail ofuscado contra coleta automática, mais links para GitHub e LinkedIn; sem formulário de envio | Mantém o site 100% estático, sem backend nem script de terceiros, coerente com as regras de privacidade e segurança; resolve a questão do formulário de contato (Q-004 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
-| D-009 | Visibilidade do repositório | Repositório privado até a etapa abrir-repositorio (emenda 2026-12-10); só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
+| D-009 | Visibilidade do repositório | Repositório privado até a etapa abrir-repositorio (emenda 2026-12-10); só é aberto depois da checklist de segurança, varrendo todo o histórico em busca de segredos (nota: público desde 2026-12-26, etapa 010) | Evita vazar capturas ou dados de clientes antes de a checklist estar cumprida; resolve a questão da visibilidade do repositório (Q-009 do BRIEFING.md; sem ID nesta tabela). | 2026-11-25 |  |
 | D-010 | Ferramentas de teste e qualidade | Vitest (unidade e validação de conteúdo), Playwright (navegação em todos os idiomas do site), Lighthouse no CI, ESLint, TypeScript estrito e markdownlint | Mesmo conjunto do Hub; cobre os critérios de aceite mensuráveis (chaves iguais, navegação em todos os idiomas, Lighthouse ≥ 90). | 2026-11-25 |  |
 | D-011 | Fronteira do escopo (MVP) | MVP sóbrio e estático: sem carrossel nem animação decorativa, sem login, backend, banco, blog, newsletter, formulário com envio, analytics invasivo nem código de projetos privados; sem cookies de rastreio nem scripts de terceiros por padrão. Depois da etapa publicacao, a etapa vitrine-dinamica torna o visual mais chamativo | Site barato de manter e honesto quanto a privacidade; a lista completa do que fica fora está em §2 e no `discovery.md`. | 2026-11-25 |  |
 | D-012 | Modo conservador do site | Padrão: não conservador (frase sobre IA na página Sobre e sddkit em destaque). A variável de ambiente `SITE_CONSERVATIVE_MODE=true`, definida na Vercel e lida no build, omite a frase sobre IA e o destaque do sddkit; mudar exige redeploy (detalhe no ADR-007) | O dono quer poder ligar e desligar a versão conservadora sem mexer no código, mantendo o site estático; resolve a Q-006. | 2026-11-26 | [ADR-007](decisions/ADR-007-modo-conservador-do-site-por-variavel-de-ambiente-site-conse.md) |
@@ -210,7 +210,8 @@
 | 008 | seo-a11y-desempenho | done | — | |
 | 009 | publicacao | done | — | |
 | 010-A | cv-no-repositorio | done | — | |
-| 010 | abrir-repositorio | in progress | — | |
+| 010 | abrir-repositorio | done | — | |
+| 011 | recomendacoes-ia-curriculo | pending | 010 | |
 
 <!-- With Eval Driven Development, add a `Milestone` column and keep each milestone's
      stages contiguous. There are no Spec/Report columns: the paths are conventional.
@@ -234,7 +235,6 @@
 
 | Slug   | Status  | Depends on | Notes | Weight |
 |--------|---------|------------|-------|--------|
-| recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio; Origin: mudanca-do-cliente. See backlog.md#recomendacoes-ia-curriculo | |
 | linkedin-perfil | pending | recomendacoes-ia-curriculo | Analisar e corrigir o perfil do LinkedIn; Origin: mudanca-do-cliente. See backlog.md#linkedin-perfil | |
 | melhorias-pagina-principal | pending | recomendacoes-ia-curriculo | Foto na página principal, botão de detalhes e páginas dos 6 projetos sem detalhe; Origin: mudanca-do-cliente. See backlog.md#melhorias-pagina-principal | |
 | projeto-vaquinha-familiar | pending | — | Estudo de caso da Vaquinha Familiar; Origin: mudanca-do-cliente. See backlog.md#projeto-vaquinha-familiar | |
@@ -243,6 +243,10 @@
 | placar-limitacoes | pending | — | Corrige 4 limitações do app Placar (repo à parte); Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes | |
 | dominio-proprio | pending | — | Domínio próprio (Q-002); depois da 009 | |
 | vitrine-dinamica | pending | — | Vitrine dinâmica (pós-MVP); Origin: mudanca-do-cliente | |
+| licenca-do-repositorio | pending | — | Escolher a licença do repositório; Origin: mudanca-do-cliente. See backlog.md#licenca-do-repositorio | |
+| apagar-portfolio-privado | pending | — | Decidir se apaga o repositório anterior (irreversível); Origin: mudanca-do-cliente. See backlog.md#apagar-portfolio-privado | |
+| apagar-backup-010 | pending | — | Decidir se apaga a pasta privada da etapa 010; Origin: mudanca-do-cliente. See backlog.md#apagar-backup-010 | |
+| github-actions-bloqueado | pending | — | Liberar o Actions ou manter o verify local como barreira; Origin: mudanca-do-cliente. See backlog.md#github-actions-bloqueado | |
 
 ---
 
@@ -263,6 +267,7 @@
 | 2026-12-07         | 2026-12-07   | Currículo entra no modelo de conteúdo e no modo conservador (ADR-002 e ADR-007) | `CHANGELOG.md`  |
 | 2026-12-08         | 2026-12-08   | Q-008 resolvida e D-013 (métrica de acesso) | `CHANGELOG.md`  |
 | 2026-12-10         | 2026-12-10   | Publicação separada da abertura do repositório (D-009 emendada); Q-002 resolvida | `CHANGELOG.md`  |
+| 2026-12-21 a 26    | 2026-12      | Currículo no repositório (010-A); repositório aberto com o histórico reescrito | `CHANGELOG.md`  |
 
 ---
 

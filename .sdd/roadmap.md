@@ -28,7 +28,8 @@
 | 008   | seo-a11y-desempenho | done    | —         | Metadados, sitemap, WCAG AA, Lighthouse ≥ 90, CSP. Herda E-020 e E-021 da 001. Q-008. See backlog.md#seo-a11y-desempenho |
 | 009   | publicacao          | done    | —          | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
 | 010-A | cv-no-repositorio  | done    | —          | Fontes públicas do currículo e `npm run cv:build` dentro do repositório; pasta pai `portfolio-e-curriculo`. See stages/010-A-cv-no-repositorio/spec.md |
-| 010   | abrir-repositorio  | in progress | —          | Histórico reescrito, repositório novo e abertura do repositório. D-009. See stages/010-abrir-repositorio/spec.md |
+| 010   | abrir-repositorio  | done    | —          | Histórico reescrito, repositório novo e abertura do repositório. D-009. See stages/010-abrir-repositorio/spec.md |
+| 011   | recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio. See backlog.md#recomendacoes-ia-curriculo |
 
 ---
 
@@ -39,7 +40,6 @@
 
 | Slug                | Status  | Depends on | Notes |
 |---------------------|---------|------------|-------|
-| recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio. See backlog.md#recomendacoes-ia-curriculo |
 | linkedin-perfil | pending | recomendacoes-ia-curriculo | Analisar e corrigir o perfil do LinkedIn. See backlog.md#linkedin-perfil |
 | melhorias-pagina-principal | pending | recomendacoes-ia-curriculo | Foto na página principal, botão de detalhes e páginas dos 6 projetos sem detalhe. See backlog.md#melhorias-pagina-principal |
 | projeto-vaquinha-familiar | pending | — | Estudo de caso da Vaquinha Familiar. See backlog.md#projeto-vaquinha-familiar |
@@ -48,6 +48,10 @@
 | placar-limitacoes   | pending | —          | Corrige 4 limitações do app Placar (repo à parte). Origin: mudanca-do-cliente. See backlog.md#placar-limitacoes |
 | dominio-proprio     | pending | —          | Domínio próprio. Q-002. See backlog.md#dominio-proprio |
 | vitrine-dinamica    | pending | —          | Pós-MVP: visual mais chamativo com alternativa estática. Q-001. See backlog.md#vitrine-dinamica |
+| licenca-do-repositorio | pending | — | Escolher a licença do repositório. See backlog.md#licenca-do-repositorio |
+| apagar-portfolio-privado | pending | — | Decidir se apaga o repositório anterior (irreversível). See backlog.md#apagar-portfolio-privado |
+| apagar-backup-010 | pending | — | Decidir se apaga a pasta privada da etapa 010. See backlog.md#apagar-backup-010 |
+| github-actions-bloqueado | pending | — | Liberar o Actions ou manter o verify local como barreira. See backlog.md#github-actions-bloqueado |
 
 ---
 
@@ -55,9 +59,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 10   | 1           | 9       | 20    |
+| 11   | 0           | 13      | 24    |
 
-**Last updated:** 2026-12-25 (regenerated from section 5).
+**Last updated:** 2026-12-26 (regenerated from section 5).
 
 ## Legend
 

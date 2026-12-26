@@ -22,6 +22,8 @@ npx playwright install chromium
 npm run verify
 ```
 
+A verificação antes de publicar é o `npm run verify`, local: o CI do GitHub está bloqueado nesta conta, então o workflow de `.github/workflows/ci.yml` não roda.
+
 O `verify` termina no Lighthouse (`npm run test:lighthouse`, mediana de 3 execuções no perfil celular, ≥ 90 nas quatro categorias), sobre o `out/` já construído. Os relatórios ficam em `.lighthouseci/`.
 
 ## Publicação

@@ -1,5 +1,5 @@
 {
-  "kit_version": "v4.12.1",
+  "kit_version": "v4.12.2",
   "language": "pt-BR",
   "providers": [
     "claude",
@@ -15,7 +15,7 @@
   "managed_files": {
     ".sdd/README.md": "e4fb1174d0457b61",
     ".sdd/skills/sdd-audit/SKILL.md": "47a20cbe95fa84b2",
-    ".sdd/skills/sdd-close/SKILL.md": "b1ae9495ab593a6c",
+    ".sdd/skills/sdd-close/SKILL.md": "f1c11aa569385252",
     ".sdd/skills/sdd-decide/SKILL.md": "900ea46ed77da298",
     ".sdd/skills/sdd-discover/SKILL.md": "0658fb14b7dcc482",
     ".sdd/skills/sdd-document/SKILL.md": "207db498a5cdc5c4",
@@ -49,5 +49,5 @@
   },
   "created_at": "2026-11-25",
   "dashboard_renderer": "static",
-  "updated_at": "2026-12-10"
+  "updated_at": "2026-12-26"
 }
