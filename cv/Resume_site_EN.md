@@ -20,34 +20,32 @@ Software developer with a B.Sc. in Computer Science (UFMA, 2018) and a backgroun
 - **Languages:** TypeScript/JavaScript, Python, SQL, Kotlin, Java, Dart (PHP and Flask at a working level)
 - **Web and backend:** Next.js, React, Vite, FastAPI, Spring Boot, REST
 - **Data:** PostgreSQL (RLS, RPC, PostgREST, migrations), Supabase, Neon, Firebase/Firestore, MySQL
-- **Mobile:** Flutter, Android (Jetpack, Jetpack Compose, RxJava, Retrofit)
-- **Quality and delivery:** Git/GitHub, Vercel, Google Cloud Run, Docker, Scrum
+- **Mobile:** Flutter, Android (Jetpack, Jetpack Compose, RxJava, Retrofit), mobile security, automated testing and app store release
+- **Quality and delivery:** Git/GitHub, CI/CD, Vercel, Google Cloud Run, Docker, Scrum
 - **Method:** spec-driven development (SDD), ADRs, Google Apps Script
 
 ## Selected Projects
 
 **Project Management Hub — private site for client projects** · *Solo developer · Next.js 16, TypeScript, PostgreSQL (Neon) · 2026, in development*
 
-- A site to manage projects built for third parties: each project has its own address and Google sign-in restricted to authorized e-mails. It works in Portuguese and English.
+- A site to manage projects built for third parties: each project has its own address and Google sign-in restricted to authorized e-mails. It works in Portuguese and English. It includes payments with a statement for the client.
 - Isolation between clients is enforced in the database, with RLS and separate roles for data and authentication, not only in the application code.
-- Automated tests, including database tests for isolation between clients. Two-step verification for the administrator is the planned next step.
+- Automated tests, including database tests for isolation between clients, and two-step verification for the administrator.
 
 **Antologias Biló — author management platform — [editorabilo.com.br](https://www.editorabilo.com.br/)** · *Solo developer · Web, Supabase · 2026*
 
 - Contracted by Editora Biló to build the website, system and visual identity. Handles author registration with text submission, payments, editorial status tracking and an admin dashboard.
+- Brings financial operations and the text submission process together in a single platform.
 
 **Fiado — credit-sales tracker for small shops** · *Solo developer · Flutter, Firebase · 2022–2026*
 
-- App to track customers, purchases, payments, balances and per-customer history. Tested informally by one person, in a small shop, from 2022 until mid-2025.
-- Three generations: the first in Flutter, then a prototype and a native version in Kotlin with Jetpack Compose, and the current one in Flutter again, in development.
+- App that replaces the credit-sales notebook: centralizes the records, keeps the full history, finds a customer by name and shows the total owed without adding it up by hand. The first version has been in use in a small shop since 2022, with hundreds of transactions recorded per month.
+- Three generations: the first, in Flutter, stopped evolving because of library conflicts; the second, in Kotlin with Jetpack Compose, did not deliver the same look and features; the current one, in Flutter again, adds cloud sync, PDF statements, a Pix key and PIN or biometric lock.
+- Current version in testing: 134 unit and widget tests and 10 integration tests on a physical device.
 
 **IESM Attendance Control** · *Solo developer · React, TypeScript, Vite, Firebase · 2024*
 
 - Teacher and administrator dashboards for attendance and grades per class, with real-time data.
-
-**Smart Rebalancing — investment portfolio tool** · *Solo developer · Python, PySide6, Firestore · 2026*
-
-- Desktop and CLI application for allocating and rebalancing contributions, with dynamic scores and safety locks. Firestore as the main source and local JSON as an alternative.
 
 **App 60+ Conexão Babaçu — adult literacy app** · *Developer, with design by a contracted designer · Flutter/Dart · 2023–2024*
 
@@ -59,7 +57,7 @@ Software developer with a B.Sc. in Computer Science (UFMA, 2018) and a backgroun
 - Open-source CLI that installs a spec-driven development method for working with AI agents (Claude Code, Copilot, Cursor, Codex, Gemini CLI): constitution, stages with specifications, state machine and audit (`doctor`). I use it in my own projects.
 :::
 
-**Other:** *Reserva Lugar* (freelance Flutter app for table sales at an annual party, 2022) · *Pac-Man Party* (site with a game for my birthday party, React/TypeScript, 2025)
+**Other:** *Reserva Lugar* (freelance Flutter app for table sales at an annual party, 2022)
 
 ## Professional Experience {#experience}
 

@@ -36,9 +36,9 @@ Fiado estis pensita por anstataŭigi la kajeron, en kiu etaj butikoj kaj servopr
 
 ## Kunteksto kaj problemo
 
-La aplikaĵo naskiĝis el la ideo de unu persono, kiu testis ĝin en eta butiko, de 2022 ĝis la mezo de 2025. La problemo: kiu vendas je kredito, tiu bezonas scii, kiom ĉiu kliento ŝuldas kaj kion li aŭ ŝi jam pagis.
+La aplikaĵo naskiĝis el la ideo de unu persono, kiu uzas ĝin en eta butiko ekde 2022. Antaŭe la vendoj estis notataj sur kajeraj folioj. La ĉiutaga laboro de la butiko estas tre dinamika, kaj la informo devas aperi rapide: kiom ĉiu kliento ŝuldas kaj kion li aŭ ŝi jam pagis. La aplikaĵo kunigis la notojn en unu lokon, komencis konservi la plenan historion, multe plibonigis la serĉadon laŭ nomo kaj montras la sumon de la ŝuldoj sen mana adiciado.
 
-La aplikaĵo havis tri generaciojn. La unua, en Flutter, daŭris de 09/2022 ĝis 03/2023. Poste venis prototipo kaj indiĝena versio en Kotlin kun Jetpack Compose, kun commit-oj en 2023, 2025 kaj 2026. De 05/2026 mi programas la duan version en Flutter, la nunan.
+La aplikaĵo havis tri generaciojn. La unua, en Flutter, estis programita de 09/2022 ĝis 03/2023. Poste venis prototipo kaj indiĝena versio en Kotlin kun Jetpack Compose, kun commit-oj en 2023, 2025 kaj 2026. De 05/2026 mi programas la duan version en Flutter, la nunan, kiu aldonas nuban sinkronigon kun ensaluto, kontoeltiron en PDF, Pix-ŝlosilon kaj ŝlosadon per PIN-kodo aŭ biometrio.
 
 ## Mia rolo
 
@@ -46,7 +46,7 @@ Mi estas la sola programisto de Fiado.
 
 ## Teknikaj decidoj kaj iliaj kialoj
 
-- **Reveni al Flutter.** La unua versio haltis pro konflikto inter bibliotekoj. Compose ne liveris la saman aspekton kaj la samajn funkciojn, kaj tial la dua versio revenis al Flutter.
+- **Reveni al Flutter.** La unua versio ĉesis evolui pro konflikto inter bibliotekoj. Compose ne liveris la saman aspekton kaj la samajn funkciojn, kaj tial la nuna versio revenis al Flutter.
 - **Loka aŭ Nuba.** La aplikaĵo funkcias sen konto (loka reĝimo) aŭ sinkronigite (nuba reĝimo), kun abstrakta deponejo por ĉiu funkcio. Tiel la sperto estas la sama en ambaŭ reĝimoj. En la unua versio la datumoj estis konservataj loke, en Hive, ĉar la testanto ne volis retan sinkronigon; Hive montriĝis malstabila kaj ĝia arkitekturo ne helpis konstrui kompleksajn rilatojn. Mi ankaŭ anstataŭigis SQLite per Hive kaj Cloudinary per Firebase Storage, ĉiufoje pro limoj de la bibliotekoj, kiuj ne sufiĉis por la projekto.
 - **Saldo en kaŝmemoro.** La saldo de ĉiu kliento estas konservata kaj ĝisdatigata en atoma aro de skriboj, anstataŭ esti rekalkulata el la tuta historio.
 - **Enskriboj en la kolekto de la butiko.** Ili troviĝas en unu kolekto de la butiko, ne ene de ĉiu kliento, por ne duobligi datumojn kaj por ebligi ĝeneralan historion.
@@ -60,7 +60,7 @@ Ekster la aŭtomataj testoj restas la nuba reĝimo, la biometrio, la kontaktoj, 
 
 ## Rezulto kaj stato
 
-En programado. Unu persono neformale testis la aplikaĵon, en eta butiko, de 2022 ĝis la mezo de 2025. La 27-an de novembro 2026, ne ekzistis registro pri uzado de la nova versio, nek pri publikigo en aplikaĵvendejo. La intenco estas fari ĝin pli vasta produkto, por aliaj homoj.
+En programado. La unua versio estas uzata en eta butiko ekde 2022, kun centoj da registritaj transakcioj monate. La nova versio estas en testa fazo kaj ankoraŭ ne anstataŭis ĝin; la 27-an de novembro 2026 ne ekzistis registro pri publikigo en aplikaĵvendejo. La intenco estas fari ĝin pli vasta produkto, por aliaj homoj.
 
 ## Teknologioj, ligiloj kaj ekrankopioj
 

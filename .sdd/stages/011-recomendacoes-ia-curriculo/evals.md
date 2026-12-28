@@ -1,0 +1,17 @@
+# Evals — Stage 011: recomendacoes-ia-curriculo
+
+## Acceptance evaluations
+
+- [x] E-001 — Os status das três páginas do Hub são os textos da spec §4; nenhum texto de `content/` ou `cv/` chama a verificação em duas etapas de próximo passo; os dois currículos têm os itens 1 e 2 da spec §4; nenhum texto novo diz "no ar", "em produção" ou data do histórico do Hub — type: inspection — phase: build — evidence: `conferir-conteudo` (2026-12-27): ok; busca por "próximo passo" nos três idiomas sem resultado
+- [x] E-002 — Os dois currículos e as três páginas do Fiado citam centenas de transações por mês só para o período até meados de 2025 e dizem que a versão atual ainda tem pouco uso (nos currículos, no item das gerações) (vale o texto da Emenda 1 da spec) — type: inspection — phase: build — evidence: `conferir-conteudo` (2026-12-28): `APTO`, 5 arquivos com o texto da Emenda 1
+- [x] E-003 — Os dois currículos têm o item de centralização do Antologias Biló, com o texto da spec §4 — type: inspection — phase: build — evidence: `conferir-conteudo` (2026-12-27): texto igual ao da spec §4 nos dois currículos
+- [x] E-004 — Nos dois currículos, a linha Mobile cita segurança mobile, testes automatizados e publicação em loja, e a linha de qualidade cita CI/CD, sem nomear projeto — type: inspection — phase: build — evidence: `conferir-conteudo` (2026-12-27): as duas linhas completas, sem nome de projeto
+- [x] E-005 — A linha "Outros" dos currículos tem só o Reserva Lugar; `content/projects/` não perde nenhum projeto — type: inspection — phase: build — evidence: `conferir-conteudo` (2026-12-27): só o Reserva Lugar; os 11 projetos seguem em `content/projects/`
+- [ ] E-006 — Nenhuma frase nova que descreva o cargo, a empresa ou o produto K Entre Nós em `content/`, `cv/`, `messages/` e `.sdd/` (as menções à regra em `.sdd/stages/011-*` não contam); com a aprovação da empresa confirmada, a frase aprovada é a única exceção, igual nos três `content/site/*.json` e nos dois currículos — type: inspection — phase: close — evidence:
+- [ ] E-007 — Título, resumo e posicionamento de vaga júnior inalterados — type: inspection — phase: close — evidence:
+- [x] E-008 — Os 4 PDFs foram gerados depois da última edição, têm 2 páginas e até 300 KB — type: test — phase: build — evidence: `npm run cv:build` (2026-12-28 10:25): 4 linhas OK; 2 páginas cada, lidas pelo `conferir-conteudo`
+- [x] E-009 — `npm run verify` sai com 0 em Node 24 — type: test — phase: close — evidence: `npm run verify` com saída 0 (2026-12-28), Node 24.22.1, depois de reiniciar o computador; rodadas anteriores falharam no desempenho e estão no `todo.md`
+- [x] E-010 — `conferir-conteudo` dá `APTO`, com o mesmo sentido em pt-BR, en e eo — type: inspection — phase: close — evidence: `conferir-conteudo` (2026-12-28): `APTO` sobre o conjunto final, antes do commit
+- [x] E-011 — O dono leu os 4 PDFs e as páginas alteradas e aprovou antes do commit — type: inspection — phase: close — evidence: o dono aprovou em 2026-12-28, depois da Emenda 2
+- [ ] E-012 — Os dois currículos pessoais, em pt e en, mostram a Quatro Consultoria em 07/2018 – 11/2019, com uma linha alterada em cada um — type: inspection — phase: close — evidence:
+- [ ] E-013 — Depois da publicação autorizada, os dois PDFs de produção são iguais a `content/cv/pt-BR.pdf` e `content/cv/en.pdf` e as páginas mostram os textos novos — type: test — phase: close — evidence:

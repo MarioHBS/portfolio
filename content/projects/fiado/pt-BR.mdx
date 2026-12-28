@@ -36,9 +36,9 @@ O Fiado foi pensado para substituir o caderno em que pequenos comércios e prest
 
 ## Contexto e problema
 
-O app nasceu da ideia de uma pessoa, que o testou em um pequeno comércio, de 2022 até meados de 2025. O problema: quem vende fiado precisa saber quanto cada cliente deve e o que já pagou.
+O app nasceu da ideia de uma pessoa, que o usa em um pequeno comércio desde 2022. Antes, as vendas eram anotadas em folhas de caderno. O dia a dia do negócio é muito dinâmico, e a informação precisa aparecer rápido: quanto cada cliente deve e o que já pagou. O app centralizou as anotações, passou a guardar o histórico completo, melhorou bastante a busca por nome e mostra o total devido sem precisar somar à mão.
 
-O app teve três gerações. A primeira, em Flutter, é de 09/2022 a 03/2023. Depois vieram um protótipo e uma versão nativa em Kotlin com Jetpack Compose, com commits em 2023, 2025 e 2026. Desde 05/2026 desenvolvo a segunda versão em Flutter, a atual.
+O app teve três gerações. A primeira, em Flutter, foi desenvolvida de 09/2022 a 03/2023. Depois vieram um protótipo e uma versão nativa em Kotlin com Jetpack Compose, com commits em 2023, 2025 e 2026. Desde 05/2026 desenvolvo a segunda versão em Flutter, a atual, que acrescenta sincronização na nuvem com login, extrato em PDF, chave Pix e bloqueio por PIN ou biometria.
 
 ## Meu papel
 
@@ -46,7 +46,7 @@ Sou o único desenvolvedor do Fiado.
 
 ## Decisões técnicas e o porquê
 
-- **Voltar ao Flutter.** A primeira versão parou por conflito de bibliotecas. O Compose não entregou o mesmo visual e as mesmas funcionalidades, e por isso a segunda versão voltou ao Flutter.
+- **Voltar ao Flutter.** A primeira versão parou de evoluir por conflito de bibliotecas. O Compose não entregou o mesmo visual e as mesmas funcionalidades, e por isso a versão atual voltou ao Flutter.
 - **Local ou Nuvem.** O app funciona sem conta (modo Local) ou sincronizado (modo Nuvem), com um repositório abstrato por funcionalidade. Assim a experiência é a mesma nos dois modos. Na primeira versão o armazenamento era local, em Hive, porque quem testava não queria sincronização online; o Hive se mostrou instável e sua arquitetura não ajudava a montar relações complexas. Troquei também o SQLite pelo Hive e o Cloudinary pelo Firebase Storage, em cada caso por limitações das bibliotecas, que não atendiam ao projeto.
 - **Saldo em cache.** O saldo de cada cliente fica guardado e é atualizado em lote atômico, em vez de ser recalculado a partir de todo o histórico.
 - **Lançamentos na coleção do comércio.** Eles ficam em uma coleção do comércio, e não dentro de cada cliente, para não duplicar dados e permitir um histórico global.
@@ -60,7 +60,7 @@ Ficam fora dos testes automatizados o modo Nuvem, a biometria, os contatos, a ga
 
 ## Resultado e status
 
-Em desenvolvimento. O app foi testado informalmente por uma pessoa, em um pequeno comércio, de 2022 até meados de 2025. Em 27/11/2026, não havia registro de uso da nova versão nem de publicação em loja. A intenção é torná-lo um produto mais amplo, para outras pessoas.
+Em desenvolvimento. A primeira versão está em uso em um pequeno comércio desde 2022, com centenas de transações registradas por mês. A nova versão está em fase de testes e ainda não a substituiu; em 27/11/2026, não havia registro de publicação em loja. A intenção é torná-lo um produto mais amplo, para outras pessoas.
 
 ## Stack, links e capturas
 

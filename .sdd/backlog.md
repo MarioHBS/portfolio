@@ -118,24 +118,16 @@
 - [ ] Adicionar os projetos que cumprem a condição (pt-BR, en e eo, no molde de `content/projects/fiado/`) e rodar `conferir-conteudo`
 - [ ] Registrar uma etapa para cada projeto que não cumpre a condição (backlog, §5 e roadmap)
 
-## recomendacoes-ia-curriculo
+## hub-capturas-novas
 
 **Origin.** mudanca-do-cliente
-**Context.** **É a próxima etapa depois da 010** (2026-12-25): as decisões dela mudam o que as etapas seguintes escrevem. Em 2026-12-23 o dono rodou o currículo/portfólio numa IA especializada em currículos (Parakeet AI, ferramenta de terceiros) e guardou três capturas de tela das alterações sugeridas. **Não analisar antes do fecho da etapa 010 (abrir-repositorio):** o dono pediu só registrar e agendar. As capturas ficam **fora deste repositório**, que vai ser aberto na 010, na pasta irmã `gerenciamento-curriculo/recomendacoes-ia/` (3 arquivos `parakeet-*.png`, ainda sem commit lá). Os textos abaixo são só a transcrição do que aparece nas imagens, sem avaliação. As duas telas de "métricas" vêm de execuções diferentes (1/4 com 4 sugestões; 0/3 com 3 sugestões); a pontuação é a da própria ferramenta.
-**Footprints.** content/projects/**, content/cv/**, cv/**, messages/**
-
-**Sugestões registradas (transcrição).**
-
-1. **"Adicionar métricas e resultados nos projetos e experiências"** (categoria "Impacto mensurável", +6 pts). Motivo dado: as descrições listam tarefas (ou "focam no que foi construído") sem métricas quantitativas de impacto, desempenho ou uso, volume de dados ou impacto gerado. Pede dois campos: (a) métricas de uso ou escala do Hub de Gestão de Projetos ou das Antologias Biló (exemplo da ferramenta: "+500 autores cadastrados, 100% de cobertura nos testes de RLS"); (b) impacto ou uso do app Fiado ou da ferramenta de Rebalanceamento (exemplo da ferramenta: "50+ transações diárias registradas"). Os exemplos são da ferramenta, **não** são fatos do dono.
-2. **"Condensar ou priorizar a seção de projetos"** (categoria "Legibilidade", +2 pts). Motivo dado: há 9 projetos listados, incluindo projetos pessoais menores (como o Pac-Man Party), o que estende a leitura sem adicionar valor técnico proporcional.
-3. As outras sugestões (1/4 e 0/3 mostram 4 e 3 no total) **não aparecem nas capturas**: pedir ao dono para reabrir a ferramenta e capturar as restantes.
+**Context.** Achado em 2026-12-27, na especificação da etapa 011: as 5 capturas do Hub em `public/projects/hub-gestao-projetos/` são anteriores ao visual atual do Hub e não mostram pagamentos nem a verificação em duas etapas. Vale a resposta H-02 da etapa 005 e o sigilo de clientes: só dados fictícios, sem valor real.
+**Footprints.** public/projects/hub-gestao-projetos/**, content/projects/hub-gestao-projetos/**
 
 **Tasks.**
 
-- [ ] Depois do fecho da 010: ler as três capturas e conferir cada sugestão contra o `BRIEFING.md` e a constituição (modo conservador: nenhum número que o dono não possa provar; limite do K Entre Nós e sigilo de clientes valem)
-- [ ] Para a sugestão de métricas: perguntar ao dono quais números reais existem (Hub, Antologias Biló, Fiado, Rebalanceamento) e se cada um pode ser público. Nada de usar os exemplos da ferramenta
-- [ ] Para a sugestão de condensar projetos: decidir com o dono se algum projeto sai da lista ou perde destaque (hoje 11 pastas em `content/projects/`, com Pac-Man Party entre elas); respeitar os "destaques" já definidos
-- [ ] Capturar as sugestões que faltam e decidir quais viram etapa (e rodar `conferir-conteudo` em qualquer texto alterado, nos três idiomas)
+- [ ] Decidir com o dono quais telas mostrar e gerar capturas novas com dados fictícios
+- [ ] Atualizar o texto alternativo nos três idiomas e rodar `conferir-conteudo`
 
 ## linkedin-perfil
 
@@ -162,7 +154,7 @@
 - [ ] Copiar a foto do LinkedIn de `gerenciamento-curriculo/fotos/perfil-linkedin.jpg` (pasta irmã) para `public/`; ela fica pública no repositório
 - [ ] Colocar a foto no topo da página principal, ao lado do nome, nos três idiomas
 - [ ] Botão visível "Ver detalhes" nos cartões dos 5 destaques
-- [ ] Antes de escrever as páginas novas, aplicar a decisão sobre condensar projetos (backlog.md#recomendacoes-ia-curriculo)
+- [ ] Antes de escrever as páginas novas, aplicar a decisão sobre condensar projetos (stages/011-recomendacoes-ia-curriculo/spec.md, D2)
 - [ ] Levantar quais fotos existem dos 6 projetos sem página; o dono fornece o que faltar
 - [ ] Página de detalhes, com fotos e explicações, para honeypot-labsac, iesm-controle-frequencia, pacman-party, placar-interativo, rebalanceamento-inteligente e reserva-lugar, com acesso pela tabela
 - [ ] Conferir com `conferir-conteudo`

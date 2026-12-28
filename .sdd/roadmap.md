@@ -29,7 +29,7 @@
 | 009   | publicacao          | done    | —          | Site público em mariohbs.vercel.app, currículos com o endereço e Lighthouse na produção |
 | 010-A | cv-no-repositorio  | done    | —          | Fontes públicas do currículo e `npm run cv:build` dentro do repositório; pasta pai `portfolio-e-curriculo`. See stages/010-A-cv-no-repositorio/spec.md |
 | 010   | abrir-repositorio  | done    | —          | Histórico reescrito, repositório novo e abertura do repositório. D-009. See stages/010-abrir-repositorio/spec.md |
-| 011   | recomendacoes-ia-curriculo | pending | 010 | Avaliar as sugestões de IA para currículo e portfólio. See backlog.md#recomendacoes-ia-curriculo |
+| 011   | recomendacoes-ia-curriculo | in progress | 010 | Avaliar as sugestões de IA para currículo e portfólio. See stages/011-recomendacoes-ia-curriculo/spec.md |
 
 ---
 
@@ -42,6 +42,7 @@
 |---------------------|---------|------------|-------|
 | linkedin-perfil | pending | recomendacoes-ia-curriculo | Analisar e corrigir o perfil do LinkedIn. See backlog.md#linkedin-perfil |
 | melhorias-pagina-principal | pending | recomendacoes-ia-curriculo | Foto na página principal, botão de detalhes e páginas dos 6 projetos sem detalhe. See backlog.md#melhorias-pagina-principal |
+| hub-capturas-novas | pending | — | Capturas novas do Hub. See backlog.md#hub-capturas-novas |
 | projeto-vaquinha-familiar | pending | — | Estudo de caso da Vaquinha Familiar. See backlog.md#projeto-vaquinha-familiar |
 | pagina-publico-geral | pending | —          | Página em linguagem simples e visual, de início sem link na principal. See backlog.md#pagina-publico-geral |
 | projetos-em-espera | pending | — | Adiciona os projetos prontos e registra uma etapa para cada um dos demais. See backlog.md#projetos-em-espera |
@@ -59,9 +60,9 @@
 
 | Done | In progress | Pending | Total |
 |------|-------------|---------|-------|
-| 11   | 0           | 13      | 24    |
+| 11   | 1           | 13      | 25    |
 
-**Last updated:** 2026-12-26 (regenerated from section 5).
+**Last updated:** 2026-12-27 (regenerated from section 5).
 
 ## Legend
 

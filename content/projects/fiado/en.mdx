@@ -36,9 +36,9 @@ Fiado is meant to replace the notebook where small shops and service providers w
 
 ## Context and problem
 
-The app grew out of one person's idea; that person tested it in a small shop, from 2022 until mid-2025. The problem: whoever sells on credit needs to know how much each customer owes and what they have already paid.
+The app grew out of one person's idea; that person has used it in a small shop since 2022. Before that, sales were written down on notebook pages. The business moves fast, and the information has to show up quickly: how much each customer owes and what they have already paid. The app centralized the records, started keeping the full history, made searching by name much better and shows the total owed without adding it up by hand.
 
-The app has had three generations. The first, in Flutter, runs from 09/2022 to 03/2023. Then came a prototype and a native version in Kotlin with Jetpack Compose, with commits in 2023, 2025 and 2026. Since 05/2026 I have been building the second Flutter version, the current one.
+The app has had three generations. The first, in Flutter, was developed from 09/2022 to 03/2023. Then came a prototype and a native version in Kotlin with Jetpack Compose, with commits in 2023, 2025 and 2026. Since 05/2026 I have been building the second Flutter version, the current one, which adds cloud sync with sign-in, PDF statements, a Pix key and PIN or biometric lock.
 
 ## My role
 
@@ -46,7 +46,7 @@ I am the only developer of Fiado.
 
 ## Technical decisions and why
 
-- **Going back to Flutter.** The first version stopped because of library conflicts. Compose did not deliver the same look and the same features, which is why the second version went back to Flutter.
+- **Going back to Flutter.** The first version stopped evolving because of library conflicts. Compose did not deliver the same look and the same features, which is why the current version went back to Flutter.
 - **Local or Cloud.** The app works without an account (Local mode) or synced (Cloud mode), with an abstract repository for each feature. That way the experience is the same in both modes. In the first version storage was local, in Hive, because the person testing did not want online sync; Hive proved unstable and its architecture did not help to build complex relations. I also swapped SQLite for Hive and Cloudinary for Firebase Storage, in each case because of library limitations that did not meet the project's needs.
 - **Cached balance.** Each customer's balance is stored and updated in an atomic batch, instead of being recalculated from the whole history.
 - **Entries in the shop's collection.** They live in one collection of the shop, not inside each customer, to avoid duplicated data and allow a global history.
@@ -60,7 +60,7 @@ Cloud mode, biometrics, contacts, the gallery, sharing and CSV export are outsid
 
 ## Result and status
 
-Under development. The app was tested informally by one person, in a small shop, from 2022 until mid-2025. As of 27 Nov 2026, there was no record of use of the new version or of publication in a store. The intention is to make it a broader product, for other people.
+Under development. The first version has been in use in a small shop since 2022, with hundreds of transactions recorded per month. The new version is in testing and has not replaced it yet; as of 27 Nov 2026, there was no record of publication in a store. The intention is to make it a broader product, for other people.
 
 ## Stack, links and screenshots
 
