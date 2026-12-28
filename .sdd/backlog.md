@@ -157,6 +157,7 @@
 - [ ] Antes de escrever as páginas novas, aplicar a decisão sobre condensar projetos (stages/011-recomendacoes-ia-curriculo/spec.md, D2)
 - [ ] Levantar quais fotos existem dos 6 projetos sem página; o dono fornece o que faltar
 - [ ] Página de detalhes, com fotos e explicações, para honeypot-labsac, iesm-controle-frequencia, pacman-party, placar-interativo, rebalanceamento-inteligente e reserva-lugar, com acesso pela tabela
+- [ ] Reduzir a capa servida nos cartões: em `/pt/projetos/` ela aparece em 3,2 s no perfil simulado (etapa 011, report §8)
 - [ ] Conferir com `conferir-conteudo`
 
 ## pagina-publico-geral

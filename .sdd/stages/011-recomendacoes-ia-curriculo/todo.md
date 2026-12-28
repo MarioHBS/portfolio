@@ -28,10 +28,11 @@
   - Evidência: o dono aprovou os textos dos PDFs e das páginas em 2026-12-28, depois da Emenda 2.
 - [x] 9. Currículos pessoais (repositório irmão), `Curriculo_Mario_Henrique_PT.md` e `Resume_Mario_Henrique_EN.md`: período da Quatro Consultoria para 07/2018 – 11/2019, sem regenerar PDF nem DOCX — *verified by:* diff de uma linha em cada arquivo; sem commit sem pedido
   - Evidência (2026-12-27): uma linha em cada arquivo no repositório irmão; sem commit.
-- [ ] 10. (externa) Publicar, conforme spec §4, com autorização própria — *verified by:* `git ls-remote` igual ao local, deploys `Preview` e `Production` `Ready`, os dois PDFs iguais byte a byte e as 6 páginas com os textos novos, registrado aqui
+- [x] 10. (externa) Publicar, conforme spec §4, com autorização própria — *verified by:* `git ls-remote` igual ao local, deploys `Preview` e `Production` `Ready`, os dois PDFs iguais byte a byte e as 6 páginas com os textos novos, registrado aqui
+  - Ação externa (2026-12-28): `git push origin develop main` · autorizada pelo dono ("autorizo os dois commits e a publicação em develop e main") · evidência: `git ls-remote` com `develop` e `main` em `7eb1c18`, iguais aos locais; deploys `Preview` e `Production` `Ready`; os dois PDFs de produção iguais byte a byte; as 6 páginas do Hub e do Fiado com 200 e o texto novo.
 
 ## Final check (before closing)
 
-- [ ] All evaluations in `evals.md` resolved, with evidence
-- [ ] Ground truth confirmed (claimed artifacts actually exist)
-- [ ] Nothing delivered by earlier stages was broken
+- [x] All evaluations in `evals.md` resolved, with evidence
+- [x] Ground truth confirmed (claimed artifacts actually exist)
+- [x] Nothing delivered by earlier stages was broken
