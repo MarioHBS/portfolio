@@ -189,3 +189,23 @@ repositório do `sdd-cli`.
   contagens do Summary e o ponteiro.
 - **No código:** não conferido.
 - **Solução provável:** por exemplo `sddkit roadmap add <slug> --after <slug> --note "..."`.
+
+## IP-013 — critério que depende de medição instável só tem "passou" ou "não passou"
+
+- **Data:** 2026-12-28
+- **Status:** proposta
+- **Fase afetada:** `sdd-specify` (evals) e `sdd-close`; skill `sdd-qa`
+- **O que aconteceu:** na etapa 011, que só mudou textos, o desempenho do Lighthouse reprovou em
+  várias rodadas, em páginas diferentes a cada vez, com o índice de velocidade da máquina variando
+  de 540 a 1.590. Em `/en/`, sem mudança nenhuma, o tempo travado foi de 0,2 s a 3 s. O kit só
+  oferece `[x]`, `[!]` e `[-]`: nada distingue "o código piorou" de "o medidor não estava em
+  condição de medir", e a saída fácil é repetir até passar.
+- **Esperado:** o kit dizer como tratar esse tipo de critério: a spec declara quem mede, em que
+  perfil e como calibrar o medidor; existe o resultado "inconclusivo", que não fecha o item; todas
+  as rodadas ficam registradas; o mínimo não muda para passar.
+- **No código:** não conferido.
+- **Solução provável:** uma seção na skill `sdd-qa` (ou uma skill própria) e um campo opcional no
+  modelo de evals. Exemplo neste projeto: `.claude/skills/medir-desempenho/SKILL.md`, que também
+  cobre a medição em aparelho Android (executada em 2026-12-28). Depois de reiniciar o computador,
+  a mesma suíte passou: o medidor era o problema nas outras páginas. Vale além do Lighthouse:
+  tempo de resposta, teste intermitente e qualquer limite numérico.
